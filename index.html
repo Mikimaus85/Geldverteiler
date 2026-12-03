@@ -144,7 +144,7 @@ function sdbGet(){return sdb().then(function(db){return new Promise(function(res
 var _pend=0,_st=null;
 function save(){_pend=1;clearTimeout(_st);_st=setTimeout(flush,300)}
 function flush(){
- if(!_pend||!S)return Promise.resolve();_pend=0;var j=JSON.stringify(S);
+ if(!_pend||!S)return Promise.resolve();_pend=0;if(GD.snap&&gdTrack())gdKick();var j=JSON.stringify(S);
  var fail=function(){var t=$('toast');if(t){t.textContent='Speichern auf dem Gerät fehlgeschlagen';t.style.display='block'}};
  if(META&&KEY)return encStr(KEY,j).then(sdbPut).catch(fail);
  if(META)return Promise.resolve();
@@ -390,7 +390,7 @@ function tpSave(){
 }
 
 /* ===== Info & Rechtliches ===== */
-var APPV='40';
+var APPV='41';
 /* Für eine veröffentlichte Version (App Store, Google Play, Webseite) hier die Anbieterangaben eintragen: */
 var APPINFO={anbieter:'',anschrift:'',email:'',telefon:'',web:''};
 function infoSec(t,body,open){return '<details class="card"'+(open?' open':'')+'><summary><b>'+t+'</b></summary><div class="note" style="color:var(--tx);font-size:14px;line-height:1.5">'+body+'</div></details>'}
@@ -400,7 +400,7 @@ VIEWS.info=function(){
  var ds='<p><b>Kurz gesagt:</b> Die App enthält keine Werbung, keine Analyse- oder Tracking-Dienste und gibt keine Daten an Dritte weiter. Alles, was du einträgst, bleibt in deinem Speicher.</p>'
  +'<p><b>Welche Daten?</b> Einnahmen, Ausgaben, Rechnungen, Quittungen, Kundinnen (Name, Anschrift, Telefon, Notizen), Termine, Belege (Fotos, PDFs), Firmendaten, Logo und Unterschrift.</p>'
  +'<p><b>Wo gespeichert?</b> Im Speicher dieses Geräts (Browser-Speicher). Mit Passwortschutz verschlüsselt die App die Daten mit AES-256-GCM; der Schlüssel wird aus deinem Passwort abgeleitet (PBKDF2, 600.000 Durchläufe) und verlässt das Gerät nie.</p>'
- +(SA?'<p><b>Internetverbindungen:</b> Nur beim ersten Öffnen und bei Updates lädt das Gerät die App vom Webserver'+(A.web?' ('+esc(A.web)+')':'')+' und zwei PDF-Programmbibliotheken von cdnjs (Cloudflare). Dabei wird technisch bedingt deine IP-Adresse an diese Server übermittelt (Protokolle der Anbieter). Deine eingetragenen Daten werden dabei nicht übertragen. Danach arbeitet die App ohne Internet.</p>'
+ +(SA?'<p><b>Internetverbindungen:</b> Nur beim ersten Öffnen und bei Updates lädt das Gerät die App vom Webserver'+(A.web?' ('+esc(A.web)+')':'')+' und zwei PDF-Programmbibliotheken von cdnjs (Cloudflare). Dabei wird technisch bedingt deine IP-Adresse an diese Server übermittelt (Protokolle der Anbieter). Deine eingetragenen Daten werden dabei nicht übertragen. Danach arbeitet die App ohne Internet.</p>'+(gdOn()?'<p><b>Abgleich über Google Drive:</b> Du hast den Abgleich zwischen deinen Geräten eingeschaltet. Dafür meldest du dich bei Google an; die App speichert eine mit deinem Abgleich-Passwort verschlüsselte Kopie (AES-256-GCM) in einem versteckten App-Ordner deines Google Drive. Google kann den Inhalt nicht lesen. Ausschalten und Löschen: Einstellungen → Daten.</p>':'')
      :'<p><b>Betrieb über Claude:</b> Die App läuft auf claude.ai (Anthropic) und setzt ein Claude-Konto voraus. Die optionale Cloud-Kopie liegt in einem privaten, nur für dein Konto lesbaren Speicher bei Anthropic, mit Passwortschutz verschlüsselt. Tippst du auf „Daten aus Beleg auslesen“, wird dieser eine Beleg zur Auswertung an Claude übermittelt. Es gelten zusätzlich die Datenschutzbestimmungen von Anthropic.</p>')
  +'<p><b>Daten deiner Kundinnen:</b> Für diese Daten bist du als Unternehmerin verantwortlich (DSGVO). Name und Anschrift für Rechnungen sind durch die Rechnungspflicht gedeckt. Hinweise zu Allergien oder Gesundheit sind besonders geschützte Daten: nur mit ausdrücklicher Einwilligung der Kundin notieren.</p>'
  +'<p><b>Aufbewahren und Löschen:</b> Rechnungen und Belege müssen in der Regel 8 Jahre, Aufzeichnungen wie das Kassenbuch 10 Jahre aufbewahrt werden (bitte mit der Steuerberatung abstimmen). Alles löschen: Einstellungen → Daten → „Gerät komplett bereinigen“.</p>'
@@ -419,6 +419,7 @@ VIEWS.set=function(){
  h+='<p class="note">Einkommensteuer-Satz, Hebesatz und weitere Prozentwerte findest du unten unter „Steuerwerte pro Jahr“.</p><button class="gr" style="margin-top:16px" onclick="setSave()">Einstellungen speichern</button></div>';
  P.t=h+tpCard()+'<p class="note">Fehlt der Hebesatz, wird keine Gewerbesteuer berechnet. Die Werte sind Planungsannahmen und ersetzen keine Steuerberatung.</p>';P.r=invSettings();P.f=fxSettings();h='';
  h+='<h2>Speicher</h2><div class="card" id="stm"></div><div class="card"><b>Cloud-Kopie (privat)</b><p class="note">Zusätzlich zum Gerät speichert die App eine Kopie in deinem privaten App-Speicher. Sie ist nur für dich lesbar. Ist ein Passwort gesetzt, liegt sie verschlüsselt dort. Geht der Gerätespeicher verloren, stellt die App die Daten selbst wieder her. Belege (lokale Dateien) sind nicht enthalten.</p><div id="cl2" class="hint"></div><button class="sec" style="margin-top:10px" onclick="cloudNow()">Jetzt in die Cloud speichern</button></div>';
+ h+=gdCard();
  h+='<h2>Datensicherung (verschlüsselt)</h2><p class="note"><b>Letzte Sicherung: '+bkInfo()+'.</b> Die Daten liegen nur auf diesem Gerät. Erstelle regelmäßig eine verschlüsselte Sicherung: Passwort eingeben, Sicherung erstellen, Text kopieren und in Notizen oder Dateien ablegen. Lokale Belege sind nicht enthalten.</p>'+fld('Passwort der Sicherung (mind. 10 Zeichen)','<input type="password" id="bkpw" autocomplete="off">')+'<div class="btns"><button class="gr" onclick="bkMake()">Sicherung erstellen</button><button class="sec" onclick="bkLoad()">Sicherung einlesen</button></div><div class="btns"><button class="sec" onclick="bkCopy()">Text kopieren</button><button class="sec" onclick="bkShare()">Teilen (Notizen, Mail)</button></div><textarea id="bk" onclick="this.select()" placeholder="Hier erscheint die verschlüsselte Sicherung. Zum Einlesen den Text hier einfügen."></textarea><div class="card" style="margin-top:10px"><b>Sicherung als Datei</b><p class="note" style="margin:4px 0 8px">Mit allen Belegen, verschlüsselt mit dem Passwort oben. Ideal zum Ablegen in iCloud Drive oder zum Umziehen auf ein anderes Gerät.</p><div class="btns"><button class="gr" onclick="bkFile()">Als Datei speichern</button><label class="sec fbtn" style="justify-content:center">Datei einlesen<input type="file" class="vh" accept=".gvb,application/octet-stream" onchange="bkFileLoad(this)"></label></div></div><div class="btns"><button class="sec" onclick="bkReset()">Daten zurücksetzen</button><button class="sec" onclick="wipeAll()">Gerät komplett bereinigen</button></div>';
  P.d=h;
  var T=[['s','🔒','Sicherheit'],['t','🧮','Steuern'],['r','🧾','Rechnung'],['f','📅','Fixkosten'],['d','💾','Daten']];
@@ -1022,13 +1023,118 @@ function stMeter(){
  if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(r){var u=r.usage||0,q=r.quota||0;e.innerHTML=h+row('Belegt (App gesamt, inkl. Belege)',(u/1048576).toFixed(1).replace('.',',')+' MB')+(q?row('Verfügbar laut iPhone (ca.)',(q/1048576).toFixed(0)+' MB'):'')+(q&&u/q>0.8?'<div class="warn">Speicher fast voll. Bitte sichern und aufräumen.</div>':'')+'<p class="note">Die Daten liegen im Gerätespeicher der App und nicht mehr im 5-MB-Limit.</p>'}).catch(function(){e.innerHTML=h});
  else e.innerHTML=h;
 }
+/* ===== Abgleich iPhone/iPad über Google Drive (nur eigenständige Version) =====
+   Daten liegen verschlüsselt (AES-256-GCM, Abgleich-Passwort) im versteckten App-Ordner von Google Drive.
+   Zusammenführen pro Eintrag: neuere Änderung gewinnt (_u), Löschungen über Grabsteine (S.del). */
+var GD={tok:null,exp:0,busy:false,err:'',last:0,keys:{},salt:null,tm:null,snap:null,info:'',again:false};
+var GSC='https://www.googleapis.com/auth/drive.appdata',GAPI='https://www.googleapis.com/drive/v3/files',GUP='https://www.googleapis.com/upload/drive/v3/files';
+var GCOL=['inc','exp','inv','cust','rcp','wd','tr','umb','pay','log','skip','ka','kd'],GSCOL=['ap','pos','fx','txt'];
+function gdRedir(){return location.origin+location.pathname.replace(/index\.html$/,'')}
+function gdCid(){try{return localStorage.getItem('gd_cid')||''}catch(e){return ''}}
+function gdOn(){return SA&&!!gdCid()&&!!(S&&S.set&&S.set.gd&&S.set.gd.pw)}
+function gdTokLoad(){try{var o=JSON.parse(localStorage.getItem('gd_tok')||'null');if(o&&o.e>Date.now()){GD.tok=o.t;GD.exp=o.e;return true}}catch(e){}GD.tok=null;return false}
+function gdTokClear(){GD.tok=null;GD.exp=0;try{localStorage.removeItem('gd_tok')}catch(e){}}
+(function(){var h=location.hash||'';if(h.indexOf('access_token=')<0&&h.indexOf('error=')<0)return;
+ var p=new URLSearchParams(h.slice(1));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ var st='';try{st=sessionStorage.getItem('gd_st')||''}catch(e){}
+ if(!st||p.get('state')!==st){GD.err='Anmeldung abgelehnt (Sicherheitsprüfung)';return}
+ if(p.get('access_token')&&String(p.get('scope')||GSC).indexOf('drive.appdata')>-1){try{localStorage.setItem('gd_tok',JSON.stringify({t:p.get('access_token'),e:Date.now()+((+p.get('expires_in')||3600)-120)*1000}))}catch(e){}GD.err=''}
+ else{var e=p.get('error')||'';GD.err=/login_required|interaction_required|consent_required/.test(e)?'need':e==='access_denied'?'Zugriff wurde abgelehnt':'Google-Fehler: '+e}
+})();
+function gdAuth(silent){var cid=gdCid();if(!cid){toast('Bitte zuerst die Google-Client-ID eintragen');return}
+ var st=Math.random().toString(36).slice(2)+Date.now().toString(36);try{sessionStorage.setItem('gd_st',st);sessionStorage.setItem('gd_tried','1')}catch(e){}
+ var q={client_id:cid,redirect_uri:gdRedir(),response_type:'token',scope:GSC,include_granted_scopes:'true',state:st};if(silent)q.prompt='none';else q.prompt='select_account';
+ var u='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams(q).toString();
+ Promise.resolve(S?flush():null).then(function(){location.assign(u)},function(){location.assign(u)});return true}
+/* Vor dem Entsperren: einmal pro Sitzung still anmelden, damit der Abgleich automatisch läuft */
+function gdPre(){if(!SA||!gdCid()||!navigator.onLine||gdTokLoad())return false;var t='';try{t=sessionStorage.getItem('gd_tried')}catch(e){}
+ if(t||GD.err)return false;try{if(localStorage.getItem('gd_on')!=='1')return false}catch(e){return false}return gdAuth(true)}
+function gdKey(o){if(typeof o==='object'&&o){if(o.id!=null)return 'i'+o.id;var c=Object.assign({},o);delete c._u;return 'h'+JSON.stringify(c)}return 'v'+JSON.stringify(o)}
+function gdRest(st){var o={};Object.keys(st||{}).forEach(function(k){if(GSCOL.indexOf(k)<0&&k!=='_u'&&k!=='gd')o[k]=st[k]});return o}
+function gdTrack(){if(!S||!S.set)return 0;var now=Date.now(),old=GD.snap,n={},chg=0;S.del=S.del||{};
+ var visit=function(arr,pref){(arr||[]).forEach(function(r){var k=pref+gdKey(r);if(r&&typeof r==='object'){var c=Object.assign({},r);delete c._u;var j=JSON.stringify(c);n[k]=j;if(old&&old[k]!==j){r._u=now;chg++}else if(r._u==null)r._u=0}else{n[k]='1';if(old&&!old[k])chg++}})};
+ GCOL.forEach(function(c){visit(S[c],c+':')});GSCOL.forEach(function(c){visit(S.set[c],'set.'+c+':')});
+ var sj=JSON.stringify(gdRest(S.set));n.__set=sj;if(old&&old.__set!==sj){S.set._u=now;chg++}else if(S.set._u==null)S.set._u=0;
+ if(old)Object.keys(old).forEach(function(k){if(k!=='__set'&&!(k in n)){S.del[k]=now;chg++}});
+ GD.snap=n;return chg}
+function gdMergeArr(a,b,pref,del){var m={},ord=[];[a||[],b||[]].forEach(function(arr){arr.forEach(function(r){var k=gdKey(r);if(!(k in m)){m[k]=r;ord.push(k)}else if(r&&typeof r==='object'&&(r._u||0)>((m[k]&&m[k]._u)||0))m[k]=r})});
+ return ord.filter(function(k){var r=m[k],t=del[pref+k];return !(t&&t>=((r&&r._u)||0))}).map(function(k){return m[k]})}
+function gdMerge(L,R){var del={};[L.del||{},R.del||{}].forEach(function(d){Object.keys(d).forEach(function(k){del[k]=Math.max(del[k]||0,d[k])})});
+ var M=Object.assign({},R,L);M.del=del;GCOL.forEach(function(c){M[c]=gdMergeArr(L[c],R[c],c+':',del)});
+ var Ls=L.set||{},Rs=R.set||{},base=(Rs._u||0)>(Ls._u||0)?Rs:Ls;M.set=Object.assign({},gdRest(base));M.set._u=Math.max(Ls._u||0,Rs._u||0);M.set.gd=Ls.gd;
+ M.set.sigs=Object.assign({},Rs.sigs||{},Ls.sigs||{});M.set.kn=Object.assign({},Rs.kn||{},Ls.kn||{},base.kn||{});
+ GSCOL.forEach(function(c){M.set[c]=gdMergeArr(Ls[c],Rs[c],'set.'+c+':',del)});
+ var cut=Date.now()-400*864e5;Object.keys(del).forEach(function(k){if(del[k]<cut)delete del[k]});
+ return M}
+function gdSaltKey(salt){var k=b64e(salt);if(GD.keys[k])return Promise.resolve(GD.keys[k]);return deriveKey(S.set.gd.pw,salt,600000).then(function(x){GD.keys[k]=x;return x})}
+function gdEnc(u8){if(!GD.salt)GD.salt=crypto.getRandomValues(new Uint8Array(16));var salt=GD.salt;return gdSaltKey(salt).then(function(k){return encU8(k,u8)}).then(function(c){var o=new Uint8Array(20+c.length);o.set(new TextEncoder().encode('GVS1'),0);o.set(salt,4);o.set(c,20);return o})}
+function gdDec(u8){if(new TextDecoder().decode(u8.slice(0,4))!=='GVS1')return Promise.reject({code:'fmt'});return gdSaltKey(u8.slice(4,20)).then(function(k){return decU8(k,u8.slice(20))}).catch(function(e){throw (e&&e.code)?e:{code:'pw'}})}
+function gdFetch(u,o){o=o||{};o.headers=Object.assign({Authorization:'Bearer '+GD.tok},o.headers||{});return fetch(u,o).then(function(r){if(r.status===401||r.status===403&&!GD.tok){gdTokClear();throw {code:'auth'}}if(r.status===401){gdTokClear();throw {code:'auth'}}if(!r.ok)throw {code:'http',status:r.status};return r})}
+function gdList(){var out=[];var pg=function(t){return gdFetch(GAPI+'?spaces=appDataFolder&pageSize=1000&fields=nextPageToken,files(id,name,modifiedTime)'+(t?'&pageToken='+encodeURIComponent(t):'')).then(function(r){return r.json()}).then(function(j){out=out.concat(j.files||[]);return j.nextPageToken?pg(j.nextPageToken):out})};return pg('')}
+function gdGet(fid){return gdFetch(GAPI+'/'+fid+'?alt=media').then(function(r){return r.arrayBuffer()}).then(function(b){return new Uint8Array(b)})}
+function gdPut(name,u8,fid){
+ if(fid)return gdFetch(GUP+'/'+fid+'?uploadType=media&fields=id,modifiedTime',{method:'PATCH',headers:{'Content-Type':'application/octet-stream'},body:u8}).then(function(r){return r.json()});
+ var b='gv'+Math.random().toString(36).slice(2),body=new Blob(['--'+b+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name:name,parents:['appDataFolder']})+'\r\n--'+b+'\r\nContent-Type: application/octet-stream\r\n\r\n',u8,'\r\n--'+b+'--\r\n']);
+ return gdFetch(GUP+'?uploadType=multipart&fields=id,modifiedTime',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:body}).then(function(r){return r.json()})}
+function gdStrip(o){var c=JSON.parse(JSON.stringify(o));if(c.set)delete c.set.gd;return c}
+function gdSync(manual){
+ if(!gdOn())return Promise.resolve();
+ if(!gdTokLoad()){GD.err=GD.err||'need';gdStat();if(manual)gdAuth(false);return Promise.resolve()}
+ if(GD.busy){GD.again=true;return Promise.resolve()}
+ if(!navigator.onLine){GD.info='Offline – Abgleich folgt, sobald Internet da ist';gdStat();return Promise.resolve()}
+ GD.busy=true;GD.err='';GD.info='Abgleich läuft …';gdStat();
+ var files,remote=null,rmeta=null;
+ return Promise.resolve(flush()).then(gdList).then(function(fs){files=fs;rmeta=fs.filter(function(x){return x.name==='gv-daten.bin'})[0]||null;
+  return rmeta?gdGet(rmeta.id).then(gdDec).then(function(u){remote=JSON.parse(new TextDecoder().decode(u))}):null})
+ .then(function(){
+  gdTrack();var local=JSON.parse(JSON.stringify(S)),M=remote?gdMerge(local,remote):local,mj=JSON.stringify(gdStrip(M));
+  if(mj!==JSON.stringify(gdStrip(local))){var ed=EDIT;applyState(M);GD.snap=null;gdTrack();save();if(!$('fv')&&!$('sgp')&&!ed)draw();GD.info='Neue Daten vom anderen Gerät übernommen'}
+  var dup={};S.inv.forEach(function(v){dup[v.no]=(dup[v.no]||0)+1});var dd=Object.keys(dup).filter(function(k){return dup[k]>1});if(dd.length)toast('Achtung: Rechnungsnummer '+dd.join(', ')+' doppelt (auf zwei Geräten vergeben). Bitte prüfen.');
+  if(!remote||mj!==JSON.stringify(gdStrip(remote)))return gdEnc(new TextEncoder().encode(JSON.stringify(gdStrip(S)))).then(function(u){return gdPut('gv-daten.bin',u,rmeta&&rmeta.id)});
+ })
+ .then(function(){
+  var have={};files.forEach(function(x){if(/^b_/.test(x.name))have[x.name.slice(2,-4)]=x.id});
+  var need=[];[S.exp,S.inc].forEach(function(A){(A||[]).forEach(function(e){(e.fl||[]).forEach(function(d){if(d.s!=='c')need.push(d)})})});
+  var ch=Promise.resolve(),up=0,down=0;
+  need.forEach(function(d){ch=ch.then(function(){return idbGet(d.id).then(function(v){
+   if(v&&!have[d.id])return belegBytes(d).then(function(u){if(!u)return;return gdEnc(u).then(function(x){return gdPut('b_'+d.id+'.bin',x)}).then(function(){up++})});
+   if(!v&&have[d.id])return gdGet(have[d.id]).then(gdDec).then(function(u){return belegStore(d.id,u)}).then(function(){down++;delete TH[d.id]});
+  })}).catch(function(){})});
+  return ch.then(function(){if(down&&!EDIT)draw();return [up,down]});
+ })
+ .then(function(){GD.last=Date.now();try{localStorage.setItem('gd_last',String(GD.last))}catch(e){}if(GD.info==='Abgleich läuft …')GD.info=''})
+ .catch(function(e){GD.err=e&&e.code==='auth'?'need':e&&e.code==='pw'?'Das Abgleich-Passwort passt nicht zu den Daten in Google Drive.':e&&e.code==='http'?'Google Drive antwortet nicht (Fehler '+e.status+'). Neuer Versuch folgt.':'Abgleich fehlgeschlagen. Neuer Versuch folgt.';if(GD.err!=='need'&&e&&e.code!=='pw'){clearTimeout(GD.tm);GD.tm=setTimeout(function(){gdSync()},60000)}})
+ .then(function(){GD.busy=false;gdStat();if(GD.again){GD.again=false;gdKick(1500)}});
+}
+function gdKick(ms){if(!gdOn()||!GD.snap)return;clearTimeout(GD.tm);GD.tm=setTimeout(function(){gdSync()},ms==null?15000:ms)}
+function gdStatusText(){if(!gdOn())return '';if(GD.busy)return '🔄 Abgleich mit Google Drive läuft …';
+ if(GD.err==='need')return '🔄 Abgleich pausiert: Google-Anmeldung nötig. Tippen zum Verbinden.';if(GD.err)return '🔄 '+GD.err;
+ var l=GD.last||+(localStorage.getItem('gd_last')||0);if(GD.info)return '🔄 '+GD.info;
+ return l?'🔄 Abgleich mit dem anderen Gerät aktuell ('+new Date(l).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+')':'🔄 Abgleich eingerichtet – erster Abgleich folgt.'}
+function gdStat(){cloudStat();var e=$('gdst');if(e)e.textContent=gdStatusText()}
+function gdTap(){if(GD.err==='need'||!gdTokLoad())gdAuth(false);else gdSync(true)}
+function gdSetup(){var cid=$('gdcid').value.trim(),pw=$('gdpw').value;
+ if(!/^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$/i.test(cid)){toast('Die Client-ID endet auf .apps.googleusercontent.com – bitte prüfen');return}
+ if(pw.length<10){toast('Abgleich-Passwort: mindestens 10 Zeichen, auf beiden Geräten gleich');return}
+ try{localStorage.setItem('gd_cid',cid);localStorage.setItem('gd_on','1')}catch(e){}S.set.gd={pw:pw};GD.keys={};GD.salt=null;GD.err='';save();
+ flush().then(function(){gdAuth(false)})}
+function gdOff(){if(!confirm('Abgleich auf diesem Gerät ausschalten? Die Daten auf dem Gerät bleiben erhalten.'))return;try{localStorage.removeItem('gd_on');localStorage.removeItem('gd_tok')}catch(e){}S.set.gd=null;GD.tok=null;save();draw()}
+function gdWipe(){if(!gdTokLoad()){toast('Bitte zuerst mit Google verbinden');return}if(!confirm('Alle Abgleich-Daten (verschlüsselt) aus Google Drive löschen? Die Daten auf den Geräten bleiben erhalten.'))return;
+ gdList().then(function(fs){var ch=Promise.resolve();fs.forEach(function(x){ch=ch.then(function(){return gdFetch(GAPI+'/'+x.id,{method:'DELETE'})})});return ch}).then(function(){toast('Abgleich-Daten in Google Drive gelöscht')},function(){toast('Löschen fehlgeschlagen')})}
+function gdCard(){if(!SA)return '';var on=gdOn(),h='<h2>Abgleich iPhone ↔ iPad (Google Drive)</h2><div class="card">';
+ if(on){h+='<div id="gdst" class="hint" onclick="gdTap()" style="cursor:pointer">'+esc(gdStatusText())+'</div><div class="btns" style="margin-top:10px"><button class="gr" onclick="gdSync(true)">Jetzt abgleichen</button><button class="sec" onclick="gdAuth(false)">Google neu verbinden</button></div><div class="btns"><button class="sec" onclick="gdOff()">Abgleich ausschalten</button><button class="sec" onclick="gdWipe()">Daten in Drive löschen</button></div><p class="note">Der Abgleich läuft automatisch beim Öffnen der App und kurz nach jeder Änderung, wenn Internet da ist. Die Daten liegen verschlüsselt in einem versteckten App-Ordner deines Google Drive; Google kann sie nicht lesen. Rechnungen möglichst auf einem Gerät zur Zeit schreiben, damit keine Nummer doppelt vergeben wird.</p>'}
+ else h+='<p class="note">Damit iPhone und iPad dieselben Daten haben. Einmal auf jedem Gerät einrichten – mit derselben Client-ID und demselben Abgleich-Passwort. Die Anleitung zur Client-ID steht im Handbuch.</p>'+fld('Google-Client-ID','<input id="gdcid" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="123456-abc….apps.googleusercontent.com" value="'+esc(gdCid())+'">')+fld('Abgleich-Passwort (auf beiden Geräten gleich, mind. 10 Zeichen)','<input id="gdpw" type="password" autocomplete="new-password">')+'<button class="gr" style="margin-top:10px" onclick="gdSetup()">Mit Google Drive verbinden</button><p class="note">Adresse für die Google-Einrichtung (Weiterleitungs-URI): <b>'+esc(gdRedir())+'</b></p>';
+ return h+'</div>'}
+window.addEventListener('online',function(){gdKick(2000)});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&gdOn()){if(GD.last&&Date.now()-GD.last<60000)return;gdKick(1000)}});
 function start(){
- autoBkk();autoFx();draw();cloudPull();
+ GD.snap=null;gdTrack();autoBkk();autoFx();draw();cloudPull();gdTokLoad();gdKick(1200);
  $('app').addEventListener('input',function(e){if(e.target.classList)e.target.classList.remove('ai')});
  $('app').addEventListener('change',function(e){if(e.target.classList)e.target.classList.remove('ai')});
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 }
 function boot(){
+ if(gdPre())return;
  try{META=JSON.parse(localStorage.getItem('gv_lock')||'null')}catch(e){META=null}
  if(META){S=null;try{localStorage.removeItem(K)}catch(e){}showLock();return}
  sdbGet().then(function(j){
@@ -2083,12 +2189,12 @@ function cloudErr(e){var m={'unavailable':'Keine Verbindung','network':'Keine Ve
 function cloudTap(){if(!CL.ok){CL.initTries=0;cloudInit();toast('Cloud wird neu verbunden …');return}CL.err='';CL.wtries=0;cloudNow()}
 function cloudStat(){
  var t,c;
- if(!CL.ok&&SA){t='📱 Offline-Version: Deine Daten liegen nur auf diesem Gerät. Speichere regelmäßig eine Sicherung als Datei (Einstellungen, Daten).';c=bkOld()?'warn':'hint'}else if(!CL.ok){t=CL.initTries<4?'☁ Cloud-Kopie wird verbunden …':'☁ Keine Cloud-Kopie möglich (Daten nur auf diesem Gerät). Bitte regelmäßig eine Datensicherung erstellen.';c=CL.initTries<4?'hint':'warn'}
+ if(!CL.ok&&SA&&gdOn()){t=gdStatusText();c=GD.err?'warn':'hint'}else if(!CL.ok&&SA){t='📱 Offline-Version: Deine Daten liegen nur auf diesem Gerät. Speichere regelmäßig eine Sicherung als Datei (Einstellungen, Daten).';c=bkOld()?'warn':'hint'}else if(!CL.ok){t=CL.initTries<4?'☁ Cloud-Kopie wird verbunden …':'☁ Keine Cloud-Kopie möglich (Daten nur auf diesem Gerät). Bitte regelmäßig eine Datensicherung erstellen.';c=CL.initTries<4?'hint':'warn'}
  else if(CL.err){t='☁ Cloud-Kopie: '+cloudErr(CL.err)+(CL.pend!=null&&CL.wtries<=5?' – neuer Versuch läuft automatisch.':'')+' Tippen für sofortigen neuen Versuch.';c=CL.wtries>=5?'warn':'hint'}
  else if(CL.pend!=null||CL.busy){t='☁ Cloud-Kopie wird gespeichert …';c='hint'}
  else if(CL.lastOk){var d=new Date(CL.lastOk);t='☁ Cloud-Kopie aktuell (Stand '+d.toLocaleDateString('de-DE')+' '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+')';c='hint'}
  else{t='☁ Cloud-Kopie wird geprüft …';c='hint'}
- ['cl','cl2'].forEach(function(i){var e=$(i);if(e){e.className=c;e.textContent=t;e.onclick=(c==='warn'||CL.err)?cloudTap:null}});
+ ['cl','cl2'].forEach(function(i){var e=$(i);if(e){e.className=c;e.textContent=t;e.onclick=SA&&gdOn()?gdTap:(c==='warn'||CL.err)?cloudTap:null}});
 }
 function cloudNow(){
  if(!CL.ok){toast('Cloud-Kopie nicht verfügbar');return}

@@ -1,6 +1,6 @@
 /* Mein Geldverteiler – Offline-Speicher (Service Worker)
    Bei jeder neuen App-Version VERSION erhöhen, damit die Geräte das Update laden. */
-const VERSION = 'gv-40.1';
+const VERSION = 'gv-41.0';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'datenschutz.html', 'impressum.html', 'support.html', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'favicon-32.png'];
 const LIBS = [
   'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
