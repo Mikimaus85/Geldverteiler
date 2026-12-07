@@ -15,6 +15,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <style>
+.stl{color:var(--mut);font-size:12px;padding:6px 2px;margin:10px 0}
 :root{--bg:#f4f6f5;--card:#fff;--tx:#17211d;--mut:#5d6b65;--line:#dbe3df;--green:#0f7a4a;--gbg:#dff3e8;--orange:#b85c00;--obg:#fdecd6;--red:#b3261e;--rbg:#fbe0dd;--ink:#17211d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101613;--card:#18211d;--tx:#eaf1ed;--mut:#9aa9a2;--line:#2a3730;--green:#4cd08c;--gbg:#123524;--orange:#ffa94d;--obg:#3a2713;--red:#ff8a80;--rbg:#41201d;--ink:#eaf1ed;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#101613;--card:#18211d;--tx:#eaf1ed;--mut:#9aa9a2;--line:#2a3730;--green:#4cd08c;--gbg:#123524;--orange:#ffa94d;--obg:#3a2713;--red:#ff8a80;--rbg:#41201d;--ink:#eaf1ed;color-scheme:dark}
@@ -108,7 +109,9 @@ nav{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}nav::-
 nav button{flex:1 1 0!important;width:auto!important;min-width:0!important;padding:9px 0!important;font-size:11px!important;overflow:hidden}nav i{font-size:22px!important}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-weight:600;display:none;z-index:9}
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>(function(){var sa=!(window.claude&&window.claude.use),C='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',L=sa?['jspdf.umd.min.js']:[C],i=0;
+function nx(){if(i>=L.length)return;var s=document.createElement('script');s.src=L[i++];s.onerror=function(){s.remove();nx()};document.head.appendChild(s)}nx();
+if(sa){var a=document.createElement('script');a.src='anbieter.js';a.onerror=function(){a.remove()};document.head.appendChild(a)}})()</script>
 </head>
 <body>
 <main id="app"></main>
@@ -265,7 +268,7 @@ VIEWS.exp=function(){
  '<p class="note">Private oder gemischte Ausgaben (z. B. Kleidung) nur nach Rücksprache mit dem Steuerberater als abzugsfähig setzen. Die BKK-Abbuchung wird automatisch gebucht (Einstellungen) und nicht hier erfasst.</p>'+
  fld('Bezahlt aus','<select id="ek">'+opts([['b','Bankkonto'],['k','Bargeld (Kasse)'],['p','PayPal']],'b')+'</select>')+
  fld('Beschreibung (z. B. Lieferant, Rechnungsnummer)','<input id="n" placeholder="Kurze Beschreibung">')+fld('Notiz an den Steuerberater (optional)','<input id="sn" placeholder="z. B. Frage: absetzbar?">')+
- '<div class="card"><b>Beleg / Rechnung (PDF oder Foto)</b><button type="button" class="sec sm" style="float:right" onclick="ebOpen()">Kein Beleg? Eigenbeleg</button><div id="att"></div><label>Datei aus Dateien, iCloud oder Dokumentenscan wählen<input type="file" id="bf" accept="application/pdf,image/jpeg,image/png" multiple onchange="bfPick(this)"></label><p class="note" id="asnote"></p><button class="or" id="aibtn" style="display:none;margin-top:8px" onclick="aiRead()">Daten aus Beleg auslesen</button><div id="aiinfo"></div></div>'+
+ '<div class="card"><b>Beleg / Rechnung (PDF oder Foto)</b><button type="button" class="sec sm" style="float:right" onclick="ebOpen()">Kein Beleg? Eigenbeleg</button><div id="att"></div><label>Datei aus Dateien, iCloud oder Dokumentenscan wählen<input type="file" id="bf" accept="application/pdf,image/jpeg,image/png,.xml,text/xml,application/xml" multiple onchange="bfPick(this)"></label><p class="note" id="asnote"></p><button class="or" id="aibtn" style="display:none;margin-top:8px" onclick="aiRead()">Daten aus Beleg auslesen</button><div id="aiinfo"></div></div>'+
  '<button class="or" style="margin-top:14px" onclick="expSave()">'+(EDIT&&EDIT.t==='exp'?'Änderung speichern':'Ausgabe speichern')+'</button>'+(EDIT&&EDIT.t==='exp'?'<button class="sec" style="margin-top:10px" onclick="go(\'exp\')">Abbrechen</button>':'')+recList('exp');
 };
 function bwForm(){
@@ -390,25 +393,26 @@ function tpSave(){
 }
 
 /* ===== Info & Rechtliches ===== */
-var APPV='41';
+var APPV='42';
 /* Für eine veröffentlichte Version (App Store, Google Play, Webseite) hier die Anbieterangaben eintragen: */
-var APPINFO={anbieter:'',anschrift:'',email:'',telefon:'',web:''};
+
 function infoSec(t,body,open){return '<details class="card"'+(open?' open':'')+'><summary><b>'+t+'</b></summary><div class="note" style="color:var(--tx);font-size:14px;line-height:1.5">'+body+'</div></details>'}
 VIEWS.info=function(){
- var A=APPINFO,hasA=!!(A.anbieter&&A.anschrift&&A.email),h='<h1>Info &amp; Rechtliches</h1>';
+ var A=appInfo(),hasA=!!(A.anbieter&&A.anschrift&&A.email),h='<h1>Info &amp; Rechtliches</h1>';
  h+='<div class="card">'+row('App','Mein Geldverteiler')+row('Version',APPV)+row('Betrieb',SA?'Eigenständig (offline)':'Über Claude (claude.ai)')+row('Speicher',CL.ok?'Gerät + private Cloud-Kopie':'Nur dieses Gerät')+'</div>';
  var ds='<p><b>Kurz gesagt:</b> Die App enthält keine Werbung, keine Analyse- oder Tracking-Dienste und gibt keine Daten an Dritte weiter. Alles, was du einträgst, bleibt in deinem Speicher.</p>'
  +'<p><b>Welche Daten?</b> Einnahmen, Ausgaben, Rechnungen, Quittungen, Kundinnen (Name, Anschrift, Telefon, Notizen), Termine, Belege (Fotos, PDFs), Firmendaten, Logo und Unterschrift.</p>'
  +'<p><b>Wo gespeichert?</b> Im Speicher dieses Geräts (Browser-Speicher). Mit Passwortschutz verschlüsselt die App die Daten mit AES-256-GCM; der Schlüssel wird aus deinem Passwort abgeleitet (PBKDF2, 600.000 Durchläufe) und verlässt das Gerät nie.</p>'
- +(SA?'<p><b>Internetverbindungen:</b> Nur beim ersten Öffnen und bei Updates lädt das Gerät die App vom Webserver'+(A.web?' ('+esc(A.web)+')':'')+' und zwei PDF-Programmbibliotheken von cdnjs (Cloudflare). Dabei wird technisch bedingt deine IP-Adresse an diese Server übermittelt (Protokolle der Anbieter). Deine eingetragenen Daten werden dabei nicht übertragen. Danach arbeitet die App ohne Internet.</p>'+(gdOn()?'<p><b>Abgleich über Google Drive:</b> Du hast den Abgleich zwischen deinen Geräten eingeschaltet. Dafür meldest du dich bei Google an; die App speichert eine mit deinem Abgleich-Passwort verschlüsselte Kopie (AES-256-GCM) in einem versteckten App-Ordner deines Google Drive. Google kann den Inhalt nicht lesen. Ausschalten und Löschen: Einstellungen → Daten.</p>':'')
+ +(SA?'<p><b>Internetverbindungen:</b> Nur beim ersten Öffnen und bei Updates lädt das Gerät die App samt PDF-Bibliotheken vom Webserver (GitHub Pages'+(A.web?', '+esc(A.web):'')+'). Dabei wird technisch bedingt deine IP-Adresse an GitHub übermittelt. Deine eingetragenen Daten werden nie übertragen. Die App lädt keine Dienste Dritter (keine Schriften, keine Statistik, kein CDN). Danach arbeitet sie ohne Internet.</p>'+(gdOn()?'<p><b>Abgleich über Google Drive:</b> Du hast den Abgleich zwischen deinen Geräten eingeschaltet. Dafür meldest du dich bei Google an; die App speichert eine mit deinem Abgleich-Passwort verschlüsselte Kopie (AES-256-GCM) in einem versteckten App-Ordner deines Google Drive. Google kann den Inhalt nicht lesen. Ausschalten und Löschen: Einstellungen → Daten.</p>':'')
      :'<p><b>Betrieb über Claude:</b> Die App läuft auf claude.ai (Anthropic) und setzt ein Claude-Konto voraus. Die optionale Cloud-Kopie liegt in einem privaten, nur für dein Konto lesbaren Speicher bei Anthropic, mit Passwortschutz verschlüsselt. Tippst du auf „Daten aus Beleg auslesen“, wird dieser eine Beleg zur Auswertung an Claude übermittelt. Es gelten zusätzlich die Datenschutzbestimmungen von Anthropic.</p>')
  +'<p><b>Daten deiner Kundinnen:</b> Für diese Daten bist du als Unternehmerin verantwortlich (DSGVO). Name und Anschrift für Rechnungen sind durch die Rechnungspflicht gedeckt. Hinweise zu Allergien oder Gesundheit sind besonders geschützte Daten: nur mit ausdrücklicher Einwilligung der Kundin notieren.</p>'
  +'<p><b>Aufbewahren und Löschen:</b> Rechnungen und Belege müssen in der Regel 8 Jahre, Aufzeichnungen wie das Kassenbuch 10 Jahre aufbewahrt werden (bitte mit der Steuerberatung abstimmen). Alles löschen: Einstellungen → Daten → „Gerät komplett bereinigen“.</p>'
  +'<p><b>Deine Rechte:</b> Da der Anbieter keine Daten von dir erhält, liegen alle Daten allein bei dir. Fragen zum Datenschutz'+(hasA?': '+esc(A.email):' richtest du an den Anbieter (siehe Impressum).')+'</p>';
- if(SA)ds+='<p><a href="datenschutz.html" target="_blank" rel="noopener">Vollständige Datenschutzerklärung</a> · <a href="impressum.html" target="_blank" rel="noopener">Impressum</a> · <a href="support.html" target="_blank" rel="noopener">Hilfe</a></p>';
+ if(SA)ds+='<p><a href="datenschutz.html" target="_blank" rel="noopener">Vollständige Datenschutzerklärung</a> · <a href="nutzungsbedingungen.html" target="_blank" rel="noopener">Nutzungsbedingungen</a> · <a href="impressum.html" target="_blank" rel="noopener">Impressum</a> · <a href="support.html" target="_blank" rel="noopener">Hilfe</a></p>';
  h+=infoSec('🔒 Datenschutz',ds,true);
  h+=infoSec('⚖️ Haftung und Steuerhinweis','<p>Die App ist eine Planungshilfe. Steuersätze, Grenzen und Rücklagen sind Schätzwerte nach dem Stand 2026 und ersetzen keine Steuerberatung. Bitte alle Werte vor Abgabe an das Finanzamt von einer Steuerberatung prüfen lassen.</p><p>Die App ist keine zertifizierte Buchhaltungs- oder Kassensoftware. Ob für deine Kasse eine technische Sicherheitseinrichtung (TSE) nach der Kassensicherungsverordnung nötig ist, klärt deine Steuerberatung.</p><p>Die digitale Unterschrift ist eine einfache elektronische Unterschrift (ein Bild), keine qualifizierte Signatur.</p>');
- h+=infoSec('🏢 Impressum',hasA?'<p>'+esc(A.anbieter)+'<br>'+esc(A.anschrift).replace(/\n/g,'<br>')+'<br>E-Mail: '+esc(A.email)+(A.telefon?'<br>Telefon: '+esc(A.telefon):'')+(A.web?'<br>'+esc(A.web):'')+'</p>':'<p>Private Nutzung. Für eine Veröffentlichung trägt der Anbieter hier Name, Anschrift und E-Mail ein (Datei index.html, Abschnitt APPINFO).</p>');
+ h+=infoSec('🏢 Impressum',hasA?'<p>'+esc(A.anbieter)+'<br>'+esc(A.anschrift).replace(/\n/g,'<br>')+'<br>E-Mail: '+esc(A.email)+(A.telefon?'<br>Telefon: '+esc(A.telefon):'')+(A.web?'<br>'+esc(A.web):'')+'</p>':'<p>Die Anbieter-Angaben fehlen noch. Sie stehen in der Datei <b>anbieter.js</b> (auf GitHub: Datei antippen, Stift, Werte eintragen, „Commit changes“).</p>');
+ h+=infoSec('🧾 E-Rechnung','<p><b>Empfangen:</b> Seit 1.1.2025 musst du E-Rechnungen (XRechnung, ZUGFeRD) von Geschäftspartnern annehmen können. Lege die XML-Datei oder das ZUGFeRD-PDF einfach bei einer Ausgabe als Beleg ab: Die App liest Betrag, Datum, Umsatzsteuer und Lieferant exakt aus und zeigt die Rechnung lesbar an.</p><p><b>Ausstellen:</b> Für Rechnungen an Unternehmen erstellt die App zusätzlich eine XRechnung (XML, Standard EN 16931). Pflicht wird das bei einem Vorjahresumsatz bis 800.000 € ab 1.1.2028, darüber ab 1.1.2027. Ausgenommen bleiben Rechnungen an Privatkundinnen, Kleinbetragsrechnungen bis 250 € brutto und Kleinunternehmer nach § 19 UStG. Die XML-Datei ist dann die eigentliche Rechnung; das PDF kannst du als Lesekopie beilegen. Bewahre die XML-Datei 8 Jahre auf.</p>');
  h+=infoSec('📜 Lizenzen','<p>Diese App nutzt freie Programmbibliotheken:</p><p><b>jsPDF</b> 2.5.1 – PDF-Erstellung. MIT-Lizenz, © 2010–2021 James Hall, yWorks GmbH und Mitwirkende.</p><p><b>PDF.js</b> 3.11.174 – PDF-Anzeige und -Auslesen. Apache-Lizenz 2.0, © Mozilla Foundation und Mitwirkende.</p><p>Die Lizenztexte sind unter github.com/parallax/jsPDF und github.com/mozilla/pdf.js veröffentlicht.</p>');
  return h;
 };
@@ -418,8 +422,8 @@ VIEWS.set=function(){
  SET.forEach(function(q){h+=fld(q[1],'<input id="s_'+q[0]+'" inputmode="decimal" value="'+String(S.set[q[0]]||'').replace('.',',')+'">')});h+=fld('BKK-Abbuchung automatisch buchen ab Monat','<input type="month" id="s_bks" value="'+(S.set.bks||'')+'">');
  h+='<p class="note">Einkommensteuer-Satz, Hebesatz und weitere Prozentwerte findest du unten unter „Steuerwerte pro Jahr“.</p><button class="gr" style="margin-top:16px" onclick="setSave()">Einstellungen speichern</button></div>';
  P.t=h+tpCard()+'<p class="note">Fehlt der Hebesatz, wird keine Gewerbesteuer berechnet. Die Werte sind Planungsannahmen und ersetzen keine Steuerberatung.</p>';P.r=invSettings();P.f=fxSettings();h='';
- h+='<h2>Speicher</h2><div class="card" id="stm"></div><div class="card"><b>Cloud-Kopie (privat)</b><p class="note">Zusätzlich zum Gerät speichert die App eine Kopie in deinem privaten App-Speicher. Sie ist nur für dich lesbar. Ist ein Passwort gesetzt, liegt sie verschlüsselt dort. Geht der Gerätespeicher verloren, stellt die App die Daten selbst wieder her. Belege (lokale Dateien) sind nicht enthalten.</p><div id="cl2" class="hint"></div><button class="sec" style="margin-top:10px" onclick="cloudNow()">Jetzt in die Cloud speichern</button></div>';
- h+=gdCard();
+ h+='<h2>Speicher</h2><div class="card" id="stm"></div>'+(SA?'':'<div class="card"><b>Cloud-Kopie (privat)</b><p class="note">Zusätzlich zum Gerät speichert die App eine Kopie in deinem privaten App-Speicher. Sie ist nur für dich lesbar. Ist ein Passwort gesetzt, liegt sie verschlüsselt dort. Geht der Gerätespeicher verloren, stellt die App die Daten selbst wieder her. Belege (lokale Dateien) sind nicht enthalten.</p><div id="cl2" class="hint"></div><button class="sec" style="margin-top:10px" onclick="cloudNow()">Jetzt in die Cloud speichern</button></div>');
+ h+=gdCard()+dsCard();
  h+='<h2>Datensicherung (verschlüsselt)</h2><p class="note"><b>Letzte Sicherung: '+bkInfo()+'.</b> Die Daten liegen nur auf diesem Gerät. Erstelle regelmäßig eine verschlüsselte Sicherung: Passwort eingeben, Sicherung erstellen, Text kopieren und in Notizen oder Dateien ablegen. Lokale Belege sind nicht enthalten.</p>'+fld('Passwort der Sicherung (mind. 10 Zeichen)','<input type="password" id="bkpw" autocomplete="off">')+'<div class="btns"><button class="gr" onclick="bkMake()">Sicherung erstellen</button><button class="sec" onclick="bkLoad()">Sicherung einlesen</button></div><div class="btns"><button class="sec" onclick="bkCopy()">Text kopieren</button><button class="sec" onclick="bkShare()">Teilen (Notizen, Mail)</button></div><textarea id="bk" onclick="this.select()" placeholder="Hier erscheint die verschlüsselte Sicherung. Zum Einlesen den Text hier einfügen."></textarea><div class="card" style="margin-top:10px"><b>Sicherung als Datei</b><p class="note" style="margin:4px 0 8px">Mit allen Belegen, verschlüsselt mit dem Passwort oben. Ideal zum Ablegen in iCloud Drive oder zum Umziehen auf ein anderes Gerät.</p><div class="btns"><button class="gr" onclick="bkFile()">Als Datei speichern</button><label class="sec fbtn" style="justify-content:center">Datei einlesen<input type="file" class="vh" accept=".gvb,application/octet-stream" onchange="bkFileLoad(this)"></label></div></div><div class="btns"><button class="sec" onclick="bkReset()">Daten zurücksetzen</button><button class="sec" onclick="wipeAll()">Gerät komplett bereinigen</button></div>';
  P.d=h;
  var T=[['s','🔒','Sicherheit'],['t','🧮','Steuern'],['r','🧾','Rechnung'],['f','📅','Fixkosten'],['d','💾','Daten']];
@@ -512,13 +516,14 @@ function fvCsv(n,data){if(typeof data==='string')data=new TextEncoder().encode(d
 function fv(o){
  fvClose();
  return Promise.resolve(o.data instanceof Blob?o.data.arrayBuffer():o.data).then(function(ab){
-  var u8=ab instanceof Uint8Array?ab:new Uint8Array(ab),t=sniff(u8,o.type||(/\.csv$/i.test(o.name)?'text/csv':/\.txt$/i.test(o.name)?'text/plain':''));
+  var u8=ab instanceof Uint8Array?ab:new Uint8Array(ab),t=sniff(u8,o.type||(/\.csv$/i.test(o.name)?'text/csv':/\.txt$/i.test(o.name)?'text/plain':/\.xml$/i.test(o.name)?'application/xml':''));
   var url=URL.createObjectURL(new Blob([u8],{type:t||'application/octet-stream'}));FV={url:url,name:o.name,u8:u8,act:o.act||null};
   var d=document.createElement('div');d.id='fv';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Vorschau '+o.name);
   d.innerHTML='<div class="fvh"><div class="fvn"><b>'+esc(o.title||'Vorschau')+'</b><small>'+esc(o.name)+'</small></div><div class="fvb">'+(o.act?'<button class="gr sm" onclick="fvAct()">'+esc(o.act.label)+'</button>':'')+(o.save!==false?'<button class="'+(o.act?'sec':'gr')+' sm" onclick="fvSave()">Speichern</button>':'')+'<button class="sec sm" onclick="fvClose()" aria-label="Vorschau schließen">✕</button></div></div><div class="fvc" id="fvc"><p class="note">Vorschau wird geladen …</p></div>';
   document.body.appendChild(d);document.body.classList.add('fvo');
   var c=$('fvc');
   if(/^image\//.test(t))c.innerHTML='<img alt="'+esc(o.name)+'" src="'+url+'">';
+  else if(/xml/.test(t)){var xs=new TextDecoder().decode(u8),er=einvParse(xs);c.innerHTML=er?einvHtml(er)+'<details class="card"><summary>XML-Rohdaten</summary><pre style="white-space:pre-wrap;font-size:11px;overflow:auto">'+esc(xs.slice(0,60000))+'</pre></details>':'<pre style="white-space:pre-wrap;font-size:12px">'+esc(xs.slice(0,60000))+'</pre>'}
   else if(t==='application/pdf')fvPdf(u8,c,url);
   else if(/csv|text/.test(t)){var L=new TextDecoder().decode(u8).replace(/^﻿/,'').split(/\r?\n/);
    if(/csv/.test(t)){var rows=L.slice(0,200).filter(Boolean).map(function(r){return r.split(';')});c.innerHTML='<div class="fvt"><table>'+rows.map(function(r,i){return '<tr>'+r.map(function(x){x=x.replace(/^"|"$/g,'').replace(/""/g,'"');return i?'<td>'+esc(x)+'</td>':'<th>'+esc(x)+'</th>'}).join('')+'</tr>'}).join('')+'</table></div>'+(L.length>200?'<p class="note">Vorschau zeigt 200 von '+L.length+' Zeilen.</p>':'')}
@@ -569,7 +574,7 @@ if(SA&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hos
  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
 })}
 window.addEventListener('online',function(){if(SA)toast('Wieder online')});window.addEventListener('offline',function(){if(SA)toast('Offline: alles funktioniert weiter, Daten bleiben auf dem Gerät')});
-function mimeOf(n){return /\.pdf$/i.test(n)?'application/pdf':/\.png$/i.test(n)?'image/png':/\.jpe?g$/i.test(n)?'image/jpeg':/\.csv$/i.test(n)?'text/csv':/\.zip$/i.test(n)?'application/zip':'application/octet-stream'}
+function mimeOf(n){return /\.pdf$/i.test(n)?'application/pdf':/\.png$/i.test(n)?'image/png':/\.jpe?g$/i.test(n)?'image/jpeg':/\.csv$/i.test(n)?'text/csv':/\.zip$/i.test(n)?'application/zip':/\.xml$/i.test(n)?'application/xml':/\.txt$/i.test(n)?'text/plain':'application/octet-stream'}
 function dlLocal(name,data){
  var file;try{file=new File([data],name,{type:mimeOf(name)})}catch(e){file=null}
  var iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -764,10 +769,10 @@ function invSettings(){
 
 /* Rechnung erstellen */
 var DR=null,INVP=null;
-function newDraft(){return {d:today(),ls:dt(today()),days:S.set.days==null?14:S.set.days,cid:'',cn:'',cs:'',cc:'',L:[],tx:S.set.txt.filter(function(x){return x.on}).map(function(x){return x.id}),free:'',book:0,src:'Augenbrauen',sig:(S.set.sigDef&&sigCur())?1:0}}
+function newDraft(){return {d:today(),ls:dt(today()),days:S.set.days==null?14:S.set.days,cid:'',cn:'',cs:'',cc:'',L:[],tx:S.set.txt.filter(function(x){return x.on}).map(function(x){return x.id}),free:'',book:0,src:'Augenbrauen',sig:(S.set.sigDef&&sigCur())?1:0,b2b:0,cm:'',cv:'',cr:''}}
 function totHtml(){var t=totals(DR.L,rate());return row('Zwischensumme netto',eur(t.net))+(rate()?row('Umsatzsteuer 19 %',eur(t.vat)):'<p class="note">Kleinunternehmerregelung: keine Umsatzsteuer.</p>')+row('Rechnungsbetrag',eur(t.gross),'g')}
 function updTot(){var e=$('tot');if(e)e.innerHTML=totHtml()}
-function pickCust(i){var c=byId(S.cust,i);if(c){DR.cid=i;DR.cn=c.name;DR.cs=c.street;DR.cc=c.city}else{DR.cid='';DR.cn='';DR.cs='';DR.cc=''}draw()}
+function pickCust(i){var c=byId(S.cust,i);if(c){DR.cid=i;DR.cn=c.name;DR.cs=c.street;DR.cc=c.city;DR.b2b=c.b2b?1:0;DR.cm=c.mail||'';DR.cv=c.ustid||'';DR.cr=c.ref||''}else{DR.cid='';DR.cn='';DR.cs='';DR.cc='';DR.b2b=0;DR.cm='';DR.cv='';DR.cr=''}draw()}
 function posPick(i){var q=byId(S.set.pos,i);if(q){$('pn').value=q.n;$('pu').value=q.u;$('pp').value=String(q.p).replace('.',',')}}
 function lineAdd(){var n=$('pn').value.trim();if(!n){toast('Bitte Bezeichnung eingeben');return}DR.L.push({n:n,u:$('pu').value||'Stk.',q:p($('pq').value)||1,p:p($('pp').value)});draw()}
 function lineQ(i,v){DR.L[i].q=p(v);updTot()}
@@ -784,6 +789,8 @@ VIEWS.inv=function(){
  h+=fld('Zahlungsziel (Tage)','<input inputmode="numeric" value="'+esc(DR.days)+'" oninput="DR.days=p(this.value)">');
  h+='<h2>Kundin / Kunde</h2>'+fld('Gespeicherte Kunden','<select onchange="pickCust(this.value)"><option value="">Neue Kundin / neuer Kunde</option>'+S.cust.map(function(x){return '<option value="'+x.id+'"'+(x.id===DR.cid?' selected':'')+'>'+esc(x.no+' - '+x.name)+'</option>'}).join('')+'</select>');
  h+=fld('Name','<input value="'+esc(DR.cn)+'" oninput="DR.cn=this.value">')+fld('Straße und Hausnummer','<input value="'+esc(DR.cs)+'" oninput="DR.cs=this.value">')+fld('PLZ und Ort','<input value="'+esc(DR.cc)+'" oninput="DR.cc=this.value">');
+ h+='<label class="ck" style="margin-top:12px"><input type="checkbox"'+(DR.b2b?' checked':'')+' onchange="DR.b2b=this.checked?1:0;draw()">Geschäftskunde (Unternehmen): zusätzlich E-Rechnung (XRechnung) erstellen</label>';
+ if(DR.b2b)h+='<div class="card">'+fld('E-Mail des Kunden für E-Rechnungen (Pflicht)','<input type="email" autocapitalize="none" value="'+esc(DR.cm)+'" oninput="DR.cm=this.value">')+fld('USt-IdNr. des Kunden (optional)','<input value="'+esc(DR.cv)+'" oninput="DR.cv=this.value">')+fld('Bestellnummer / Leitweg-ID (optional)','<input value="'+esc(DR.cr)+'" oninput="DR.cr=this.value">')+'<p class="note">Die App erstellt dann neben dem PDF eine XML-Datei nach EN 16931 (XRechnung 3.0). Für Rechnungen an Privatkundinnen ist das nicht nötig.</p></div>';
  h+='<h2>Positionen</h2>';
  if(DR.L.length)h+='<div class="card">'+DR.L.map(function(l,i){return '<div class="bk"><span>'+esc(l.n)+'<br><small>'+eur(l.p)+' netto je '+esc(l.u)+'</small></span><span><input inputmode="decimal" style="width:76px;display:inline-block;padding:8px;margin:0" value="'+esc(String(l.q).replace('.',','))+'" oninput="lineQ('+i+',this.value)"> <button class="sec sm" onclick="lineDel('+i+')">✕</button></span></div>'}).join('')+'</div>';
  h+='<div class="card"><b>Position einfügen</b>'+fld('Aus Positionsliste (Einstellungen)','<select id="ps" onchange="posPick(this.value)"><option value="">Freie Position</option>'+S.set.pos.map(function(q){return '<option value="'+q.id+'">'+esc(q.n)+'</option>'}).join('')+'</select>')+fld('Bezeichnung','<input id="pn">')+'<div style="display:flex;gap:8px"><div style="flex:1">'+fld('Menge','<input id="pq" inputmode="decimal" value="1">')+'</div><div style="flex:1">'+fld('Einheit','<input id="pu" value="Stk.">')+'</div><div style="flex:1">'+fld('Preis netto','<input id="pp" inputmode="decimal" placeholder="0,00">')+'</div></div><button class="sec" style="margin-top:12px" onclick="lineAdd()">Position einfügen</button></div>';
@@ -811,19 +818,24 @@ function invSave(){
  var rt=rate(),t=totals(DR.L,rt);
  if(Math.abs(t.gross)>250&&!(DR.cs.trim()&&DR.cc.trim())){toast('Über 250 € brutto ist die Anschrift der Kundin Pflicht');return}
  if(ev&&yy(DR.d)!==ev.no.slice(0,2)){toast('Das Jahr muss zur Rechnungsnummer '+ev.no+' passen');return}
+ if(DR.b2b&&!mailOk(DR.cm)){toast('Für die E-Rechnung bitte die E-Mail-Adresse des Kunden eintragen');return}
+ if(DR.b2b&&!plzOrt(DR.cc)){toast('Für die E-Rechnung bitte PLZ (5 Ziffern) und Ort des Kunden eintragen');return}
  var cu=byId(S.cust,DR.cid);
  if(cu){cu.name=DR.cn;cu.street=DR.cs;cu.city=DR.cc}
  else{cu={id:id(),ym:yy(DR.d)+DR.d.slice(5,7),no:nextCustNo(DR.d),name:DR.cn,street:DR.cs,city:DR.cc};S.cust.push(cu)}
+ if(DR.b2b){cu.b2b=1;cu.mail=DR.cm.trim();cu.ustid=DR.cv.trim();cu.ref=DR.cr.trim()}else{delete cu.b2b}
  var notes=S.set.txt.filter(function(x){return DR.tx.indexOf(x.id)>-1&&x.t}).map(function(x){return x.t});
  if(DR.free.trim())notes.push(DR.free.trim());
  var no=ev?ev.no:nextInvNo(DR.d);
  var o={id:ev?ev.id:id(),no:no,src:DR.src,d:DR.d,ls:DR.ls,days:DR.days||0,cno:cu.no,cn:cu.name,cs:cu.street,cc:cu.city,L:JSON.parse(JSON.stringify(DR.L)),net:t.net,vat:t.vat,gross:t.gross,rate:rt,notes:notes,co:JSON.parse(JSON.stringify(S.set.co))};
+ if(DR.b2b){o.b2b=1;o.cm=DR.cm.trim();o.cv=DR.cv.trim();o.cr=DR.cr.trim()}
  o.sig=DR.sig?(sigCur()?S.set.sig:(ev&&ev.sig)||''):'';o.pdfAt=ev&&ev.pdfAt?ev.pdfAt:nowStamp();if(ev){o.hist=(ev.hist||[]).concat([nowStamp()]);o.incId=ev.incId;o.paid=ev.paid;o.payInc=ev.payInc;S.inv=S.inv.map(function(x){return x.id===ev.id?o:x})}
  else S.inv.push(o);
  var ie=o.incId?byId(S.inc,o.incId):null,txt='Rechnung '+no+' '+o.cn;
  if(ie){ie.a=t.gross;ie.d=DR.d;ie.r=rt;ie.n=txt}
  else if(DR.book){o.incId=id();S.inc.push({id:o.incId,d:DR.d,a:t.gross,s:DR.src,z:'Überweisung',r:rt,f:0,iv:1,n:txt})}
  save();DR=null;toast('Rechnung '+no+(ev?' geändert':' gespeichert'));invPdf(o);draw();
+ if(o.b2b){var ee=einvCheck(o);setTimeout(function(){askC(ee.length?'Das PDF ist fertig. Für die E-Rechnung fehlt noch:\n\n• '+ee.join('\n• ')+'\n\nNach dem Ergänzen in der Rechnungsliste auf „E-Rechnung“ tippen.':'Das PDF ist fertig. Jetzt auch die E-Rechnung (XRechnung, XML-Datei) speichern?\n\nSchicke dem Kunden die XML-Datei; das PDF kannst du als Lesekopie beilegen.').then(function(y){if(y&&!ee.length)einvDl(o)})},600)}
 }
 function invPdfId(i){var v=byId(S.inv,i);if(v)invPdf(v)}
 function invPrint(i){INVP=i;go('invp')}
@@ -833,7 +845,7 @@ function invEdit(i){
  if(v.pdfAt&&!confirm('Für diese Rechnung wurde schon ein PDF erstellt. Wenn du sie bereits versendet hast, darf sie nicht mehr geändert werden. Dann stornieren und neu ausstellen. Trotzdem bearbeiten?'))return;
  logAdd('Rechnung '+v.no+' bearbeitet',{d:v.d,a:v.gross});
  var c=S.cust.filter(function(x){return x.no===v.cno})[0],ie=v.incId?byId(S.inc,v.incId):null;
- DR={editId:v.id,d:v.d,ls:v.ls,days:v.days,cid:c?c.id:'',cn:v.cn,cs:v.cs,cc:v.cc,L:JSON.parse(JSON.stringify(v.L)),tx:[],free:(v.notes||[]).join('\n'),book:ie?1:0,src:ie?ie.s:(v.src||'Augenbrauen'),sig:v.sig?1:0};
+ DR={editId:v.id,d:v.d,ls:v.ls,days:v.days,cid:c?c.id:'',cn:v.cn,cs:v.cs,cc:v.cc,L:JSON.parse(JSON.stringify(v.L)),tx:[],free:(v.notes||[]).join('\n'),book:ie?1:0,src:ie?ie.s:(v.src||'Augenbrauen'),sig:v.sig?1:0,b2b:v.b2b?1:0,cm:v.cm||'',cv:v.cv||'',cr:v.cr||''};
  draw();window.scrollTo(0,0);
 }
 function invLock(i){
@@ -853,6 +865,7 @@ function invStorno(i){
  var v=byId(S.inv,i);if(!v||v.storno||v.stornoOf)return;
  if(!confirm('Eine Stornorechnung mit neuer Nummer erstellen? Die ursprüngliche Rechnung bleibt unverändert.'))return;
  var d=today(),n={id:id(),no:nextInvNo(d),d:d,ls:v.ls,days:0,cno:v.cno,cn:v.cn,cs:v.cs,cc:v.cc,L:v.L.map(function(l){return {n:l.n,u:l.u,q:-l.q,p:l.p}}),net:-v.net,vat:-v.vat,gross:-v.gross,rate:v.rate,notes:['Storno zu Rechnung '+v.no+' vom '+dt(v.d)+'.'],co:v.co,lock:1,stornoOf:v.no};
+ if(v.b2b){n.b2b=1;n.cm=v.cm;n.cv=v.cv;n.cr=v.cr}
  S.inv.push(n);v.storno=n.no;
  var iid=v.incId||v.payInc;if(iid){var ie=byId(S.inc,iid);S.inc.push({id:id(),d:d,a:-v.gross,s:ie?ie.s:'Sonstige Einnahmen',z:'Überweisung',r:v.rate,f:0,iv:1,n:'Storno Rechnung '+v.no})}
  save();toast('Stornorechnung '+n.no+' erstellt');invPdf(n);draw();
@@ -885,6 +898,7 @@ function invPdf(inv){
  d.setFont('helvetica','normal');d.setFontSize(9);
  var T=[];
  if(!inv.rate)T.push('Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.');
+ if(inv.b2b&&inv.cv)T.push('USt-IdNr. des Leistungsempfängers: '+inv.cv);
  if(!inv.stornoOf)T.push('Bitte überweisen Sie den Rechnungsbetrag bis zum '+dt(addDays(inv.d,+inv.days||0))+' ohne Abzug unter Angabe der Rechnungsnummer '+inv.no+'.');
  (inv.notes||[]).forEach(function(n){T.push(n)});
  T.forEach(function(t){var ls=d.splitTextToSize(pf(t),180);if(y+ls.length*4.5>255){d.addPage();y=20;d.setFont('helvetica','normal');d.setFontSize(9)}d.text(ls,L,y);y+=ls.length*4.5+2});
@@ -950,7 +964,7 @@ function attRender(){
  var e=$('att');if(!e)return;
  e.innerHTML=ATT.old.map(function(d,i){return '<div class="bk"><span class="atn">'+attBtn(d,i)+'<small>'+esc(d.name)+'</small></span><span><button class="sec sm" onclick="attRm('+i+')">✕</button></span></div>'}).join('')
   +ATT.add.map(function(f,i){return '<div class="bk"><span class="atn"><button type="button" class="thb" onclick="attViewNew('+i+')" aria-label="Neuen Beleg ansehen"><span class="thi" data-th="new'+i+'_'+f.size+'" data-new="'+i+'">📄</span><small>Neu</small></button><small>'+esc(f.name)+'</small></span><button class="sec sm" onclick="attRmNew('+i+')">✕</button></div>'}).join('');thLoad();
- var ab=$('aibtn');if(ab){var pdf0=ATT.add[0]&&(ATT.add[0].type==='application/pdf'||/\.pdf$/i.test(ATT.add[0].name));ab.style.display=((SM&&S.set.ai)||(!SM&&pdf0))&&ATT.add.length?'block':'none';if(!SM&&!aiBusy)ab.textContent='Daten aus PDF-Beleg lesen (ohne Internet)'}var n=$('asnote');if(n)n.textContent=META?'Der Beleg wird verschlüsselt auf diesem Gerät gespeichert'+(CL.ok?', dazu eine verschlüsselte Kopie in der Cloud.':'.'):AS?'Der Beleg wird beim Speichern in die Cloud der App hochgeladen (bis 20 MB pro Datei).':'Cloud-Upload ist hier nicht verfügbar. Der Beleg wird nur auf diesem Gerät gespeichert.';
+ var ab=$('aibtn');if(ab){var pdf0=ATT.add[0]&&(ATT.add[0].type==='application/pdf'||/\.pdf$/i.test(ATT.add[0].name));ab.style.display=((SM&&S.set.ai)||(!SM&&pdf0)||(ATT.add[0]&&isXmlFile(ATT.add[0])))&&ATT.add.length?'block':'none';if(!SM&&!aiBusy)ab.textContent='Daten aus PDF-Beleg lesen (ohne Internet)'}var n=$('asnote');if(n)n.textContent=META?'Der Beleg wird verschlüsselt auf diesem Gerät gespeichert'+(CL.ok?', dazu eine verschlüsselte Kopie in der Cloud.':'.'):AS?'Der Beleg wird beim Speichern in die Cloud der App hochgeladen (bis 20 MB pro Datei).':'Cloud-Upload ist hier nicht verfügbar. Der Beleg wird nur auf diesem Gerät gespeichert.';
 }
 function ebOpen(){
  var d=document.createElement('div');d.id='sgp';d.setAttribute('role','dialog');d.setAttribute('aria-label','Eigenbeleg erstellen');var g=sigCur();
@@ -980,12 +994,13 @@ function attRm(i){var d=ATT.old.splice(i,1)[0];if(d)ATT.del.push(d);attRender()}
 function attRmNew(i){ATT.add.splice(i,1);attRender()}
 function bfPick(inp){
  Array.prototype.forEach.call(inp.files,function(f){
-  var ok=/^application\/pdf$|^image\/(jpeg|png)$/.test(f.type)||(!f.type&&/\.(pdf|jpe?g|png)$/i.test(f.name));
-  if(!ok){toast('Nur PDF, JPG oder PNG: '+f.name);return}
+  var ok=/^application\/pdf$|^image\/(jpeg|png)$/.test(f.type)||/\.(pdf|jpe?g|png|xml)$/i.test(f.name)||/xml/.test(f.type);
+  if(!ok){toast('Nur PDF, JPG, PNG oder E-Rechnung (XML): '+f.name);return}
   if(f.size>20*1024*1024){toast('Datei größer als 20 MB: '+f.name);return}
   ATT.add.push(f);
  });
  inp.value='';attRender();
+ var f0=ATT.add[0];if(f0&&ATT.add.length===1&&$('a')&&(isXmlFile(f0)||f0.type==='application/pdf'||/\.pdf$/i.test(f0.name)))einvRead(f0).then(function(ok){if(ok)toast('E-Rechnung erkannt und übernommen');else if(isXmlFile(f0))toast('Die XML-Datei ist keine lesbare E-Rechnung')});
 }
 function cfPut(id,u8){
  if(!(CL.ok&&CL.db))return Promise.resolve(0);
@@ -1000,7 +1015,7 @@ function cfGet(id,n){
 }
 function cfDel(id,n){if(!(CL.ok&&CL.db&&n))return;var col=cloudCol();for(var i=0;i<n;i++)col.doc('gvf_'+id+'_'+i).delete().catch(function(){})}
 function attUp(f){
- var typ=f.type||(/\.pdf$/i.test(f.name)?'application/pdf':/\.png$/i.test(f.name)?'image/png':'image/jpeg');
+ var typ=isXmlFile(f)?'application/xml':f.type||(/\.pdf$/i.test(f.name)?'application/pdf':/\.png$/i.test(f.name)?'image/png':'image/jpeg');
  if(AS&&!META)return AS.upload(f,{type:typ}).then(function(r){return {id:r.id,name:f.name,s:'c'}});
  var k=id(),pr=KEY?f.arrayBuffer().then(function(ab){return encU8(KEY,new Uint8Array(ab))}).then(function(u){return {t:typ,e:u}}):Promise.resolve(f);
  var cn=0;
@@ -1127,8 +1142,222 @@ function gdCard(){if(!SA)return '';var on=gdOn(),h='<h2>Abgleich iPhone ↔ iPad
  return h+'</div>'}
 window.addEventListener('online',function(){gdKick(2000)});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&gdOn()){if(GD.last&&Date.now()-GD.last<60000)return;gdKick(1000)}});
+/* ===== E-Rechnung (XRechnung 3.0, Syntax UN/CEFACT CII) ===== */
+function xe(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}
+function xa(n){return (Math.round(n*100)/100).toFixed(2)}
+function xq(n){var s=String(Math.round(n*10000)/10000);return s.indexOf('e')>-1?n.toFixed(4):s}
+function xd(iso){return String(iso||'').slice(0,10).replace(/-/g,'')}
+function plzOrt(s){var m=/^\s*(?:D-?\s*)?(\d{5})\s+(.+?)\s*$/.exec(String(s||''));return m?{plz:m[1],ort:m[2]}:null}
+function lsDates(ls){var r=[],m,re=/(\d{1,2})\.(\d{1,2})\.(\d{4})/g;while((m=re.exec(String(ls||''))))r.push(m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2));var re2=/\b(20\d{2})-(\d{2})-(\d{2})\b/g;while((m=re2.exec(String(ls||''))))r.push(m[0]);
+ if(!r.length){var MO=['januar','februar','märz','april','mai','juni','juli','august','september','oktober','november','dezember'],t=String(ls||'').toLowerCase(),mm=null,yy=null;
+  var a=/(januar|februar|märz|maerz|april|mai|juni|juli|august|september|oktober|november|dezember)\s+(\d{4})/.exec(t);if(a){mm=MO.indexOf(a[1].replace('maerz','märz'))+1;yy=+a[2]}
+  var b=/\b(\d{1,2})\s*[\/.]\s*(20\d{2})\b/.exec(t);if(!a&&b&&+b[1]>=1&&+b[1]<=12){mm=+b[1];yy=+b[2]}
+  if(mm){var p2=function(n){return ('0'+n).slice(-2)};r.push(yy+'-'+p2(mm)+'-01',yy+'-'+p2(mm)+'-'+p2(new Date(yy,mm,0).getDate()))}}
+ return r}
+function unitCode(u){u=String(u||'').toLowerCase().replace(/\./g,'').trim();
+ if(/^(std|stunde|stunden|h)$/.test(u))return 'HUR';if(/^(min|minute|minuten)$/.test(u))return 'MIN';if(/^(tag|tage|tg)$/.test(u))return 'DAY';
+ if(/^(psch|pauschal|pauschale|ls)$/.test(u))return 'LS';if(/^(stk|stück|st|x)$/.test(u))return 'H87';if(/^(m)$/.test(u))return 'MTR';if(/^(km)$/.test(u))return 'KMT';
+ if(/^(l|liter)$/.test(u))return 'LTR';if(/^(kg)$/.test(u))return 'KGM';return 'C62'}
+function mailOk(m){return /^[^@\s.][^@\s]*[^@\s.]@[^@\s.][^@\s]*\.[^@\s]{2,}$/.test(String(m||'').trim())}
+/* Prüft die Pflichtangaben einer E-Rechnung; gibt eine Liste mit fehlenden Angaben zurück */
+function einvCheck(v){
+ var co=v.co||S.set.co||{},e=[];
+ if(!co.name)e.push('Dein Firmenname / Name (Einstellungen → Rechnung)');
+ if(!co.street||!plzOrt(co.city))e.push('Deine Anschrift mit 5-stelliger PLZ und Ort (Einstellungen → Rechnung)');
+ if(!co.stnr&&!co.ustid)e.push('Deine Steuernummer oder USt-IdNr. (Einstellungen → Rechnung)');
+ if(!mailOk(co.mail))e.push('Deine E-Mail-Adresse (Einstellungen → Rechnung)');
+ if(String(co.phone||'').replace(/\D/g,'').length<3)e.push('Deine Telefonnummer (Einstellungen → Rechnung)');
+ if(!(v.stornoOf)&&Math.abs(v.gross)>0&&!String(co.iban||'').replace(/\s/g,''))e.push('Deine IBAN (Einstellungen → Rechnung)');
+ if(!v.cn)e.push('Name des Kunden');
+ if(!v.cs||!plzOrt(v.cc))e.push('Anschrift des Kunden mit 5-stelliger PLZ und Ort');
+ if(!mailOk(v.cm))e.push('E-Mail-Adresse des Kunden für E-Rechnungen');
+ return e;
+}
+function einvXml(v){
+ var co=v.co||S.set.co||{},cr=v.stornoOf?1:0,sg=cr?-1:1,rt=+v.rate||0,cat=rt>0?'S':'E',sp=plzOrt(co.city)||{plz:'',ort:co.city||''},bp=plzOrt(v.cc)||{plz:'',ort:v.cc||''};
+ var L=(v.L||[]).map(function(l,i){var q=sg*(+l.q||0),p=+l.p||0;if(p<0){p=-p;q=-q}return {i:i+1,n:l.n||'Position',u:unitCode(l.u),q:q,p:p,t:Math.round(q*p*100)/100}});
+ var net=0;L.forEach(function(l){net+=l.t});net=Math.round(net*100)/100;var vat=Math.round(net*rt)/100,gross=Math.round((net+vat)*100)/100;
+ var ds=lsDates(v.ls),due=addDays(v.d,+v.days||0),notes=(v.notes||[]).slice();
+ if(v.ls&&!ds.length)notes.unshift('Leistungsdatum/-zeitraum: '+v.ls);
+ if(cat==='E')notes.push('Kein Ausweis von Umsatzsteuer, da Kleinunternehmer gemäß § 19 UStG.');
+ var X='<?xml version="1.0" encoding="UTF-8"?>\n<rsm:CrossIndustryInvoice xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100" xmlns:ram="urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100" xmlns:qdt="urn:un:unece:uncefact:data:standard:QualifiedDataType:100" xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100">\n';
+ X+='<rsm:ExchangedDocumentContext><ram:BusinessProcessSpecifiedDocumentContextParameter><ram:ID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</ram:ID></ram:BusinessProcessSpecifiedDocumentContextParameter><ram:GuidelineSpecifiedDocumentContextParameter><ram:ID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</ram:ID></ram:GuidelineSpecifiedDocumentContextParameter></rsm:ExchangedDocumentContext>\n';
+ X+='<rsm:ExchangedDocument><ram:ID>'+xe(v.no)+'</ram:ID><ram:TypeCode>'+(cr?'381':'380')+'</ram:TypeCode><ram:IssueDateTime><udt:DateTimeString format="102">'+xd(v.d)+'</udt:DateTimeString></ram:IssueDateTime>'+notes.filter(Boolean).map(function(n){return '<ram:IncludedNote><ram:Content>'+xe(n)+'</ram:Content></ram:IncludedNote>'}).join('')+'</rsm:ExchangedDocument>\n<rsm:SupplyChainTradeTransaction>\n';
+ L.forEach(function(l){
+  X+='<ram:IncludedSupplyChainTradeLineItem><ram:AssociatedDocumentLineDocument><ram:LineID>'+l.i+'</ram:LineID></ram:AssociatedDocumentLineDocument><ram:SpecifiedTradeProduct><ram:Name>'+xe(l.n)+'</ram:Name></ram:SpecifiedTradeProduct><ram:SpecifiedLineTradeAgreement><ram:NetPriceProductTradePrice><ram:ChargeAmount>'+xq(l.p)+'</ram:ChargeAmount></ram:NetPriceProductTradePrice></ram:SpecifiedLineTradeAgreement><ram:SpecifiedLineTradeDelivery><ram:BilledQuantity unitCode="'+l.u+'">'+xq(l.q)+'</ram:BilledQuantity></ram:SpecifiedLineTradeDelivery><ram:SpecifiedLineTradeSettlement><ram:ApplicableTradeTax><ram:TypeCode>VAT</ram:TypeCode><ram:CategoryCode>'+cat+'</ram:CategoryCode><ram:RateApplicablePercent>'+xq(rt)+'</ram:RateApplicablePercent></ram:ApplicableTradeTax><ram:SpecifiedTradeSettlementLineMonetarySummation><ram:LineTotalAmount>'+xa(l.t)+'</ram:LineTotalAmount></ram:SpecifiedTradeSettlementLineMonetarySummation></ram:SpecifiedLineTradeSettlement></ram:IncludedSupplyChainTradeLineItem>\n';
+ });
+ var tel=String(co.phone||'').trim(),contact=co.owner||co.holder||co.name;
+ X+='<ram:ApplicableHeaderTradeAgreement><ram:BuyerReference>'+xe(v.cr||v.cno||v.no)+'</ram:BuyerReference>';
+ X+='<ram:SellerTradeParty>'+(!co.ustid&&co.stnr?'<ram:ID>'+xe(co.stnr)+'</ram:ID>':'')+'<ram:Name>'+xe(co.name)+'</ram:Name><ram:DefinedTradeContact><ram:PersonName>'+xe(contact)+'</ram:PersonName><ram:TelephoneUniversalCommunication><ram:CompleteNumber>'+xe(tel)+'</ram:CompleteNumber></ram:TelephoneUniversalCommunication><ram:EmailURIUniversalCommunication><ram:URIID>'+xe(String(co.mail||'').trim())+'</ram:URIID></ram:EmailURIUniversalCommunication></ram:DefinedTradeContact>';
+ X+='<ram:PostalTradeAddress><ram:PostcodeCode>'+xe(sp.plz)+'</ram:PostcodeCode><ram:LineOne>'+xe(co.street)+'</ram:LineOne><ram:CityName>'+xe(sp.ort)+'</ram:CityName><ram:CountryID>DE</ram:CountryID></ram:PostalTradeAddress>';
+ X+='<ram:URIUniversalCommunication><ram:URIID schemeID="EM">'+xe(String(co.mail||'').trim())+'</ram:URIID></ram:URIUniversalCommunication>';
+ if(co.ustid)X+='<ram:SpecifiedTaxRegistration><ram:ID schemeID="VA">'+xe(String(co.ustid).replace(/\s/g,''))+'</ram:ID></ram:SpecifiedTaxRegistration>';
+ if(co.stnr)X+='<ram:SpecifiedTaxRegistration><ram:ID schemeID="FC">'+xe(co.stnr)+'</ram:ID></ram:SpecifiedTaxRegistration>';
+ X+='</ram:SellerTradeParty><ram:BuyerTradeParty>'+(v.cno?'<ram:ID>'+xe(v.cno)+'</ram:ID>':'')+'<ram:Name>'+xe(v.cn)+'</ram:Name><ram:PostalTradeAddress><ram:PostcodeCode>'+xe(bp.plz)+'</ram:PostcodeCode><ram:LineOne>'+xe(v.cs)+'</ram:LineOne><ram:CityName>'+xe(bp.ort)+'</ram:CityName><ram:CountryID>DE</ram:CountryID></ram:PostalTradeAddress><ram:URIUniversalCommunication><ram:URIID schemeID="EM">'+xe(String(v.cm||'').trim())+'</ram:URIID></ram:URIUniversalCommunication>'+(v.cv?'<ram:SpecifiedTaxRegistration><ram:ID schemeID="VA">'+xe(String(v.cv).replace(/\s/g,''))+'</ram:ID></ram:SpecifiedTaxRegistration>':'')+'</ram:BuyerTradeParty></ram:ApplicableHeaderTradeAgreement>\n';
+ X+='<ram:ApplicableHeaderTradeDelivery>'+(ds.length===1?'<ram:ActualDeliverySupplyChainEvent><ram:OccurrenceDateTime><udt:DateTimeString format="102">'+xd(ds[0])+'</udt:DateTimeString></ram:OccurrenceDateTime></ram:ActualDeliverySupplyChainEvent>':'')+'</ram:ApplicableHeaderTradeDelivery>\n';
+ var iban=String(co.iban||'').replace(/\s/g,'').toUpperCase(),bic=String(co.bic||'').replace(/\s/g,'').toUpperCase();
+ X+='<ram:ApplicableHeaderTradeSettlement><ram:InvoiceCurrencyCode>EUR</ram:InvoiceCurrencyCode>';
+ if(cr||!iban)X+='<ram:SpecifiedTradeSettlementPaymentMeans><ram:TypeCode>1</ram:TypeCode><ram:Information>'+(cr?'Erstattung bzw. Verrechnung des Gutschriftbetrags':'Zahlung nach Absprache')+'</ram:Information></ram:SpecifiedTradeSettlementPaymentMeans>';
+ else X+='<ram:SpecifiedTradeSettlementPaymentMeans><ram:TypeCode>58</ram:TypeCode><ram:Information>Überweisung</ram:Information><ram:PayeePartyCreditorFinancialAccount><ram:IBANID>'+xe(iban)+'</ram:IBANID>'+(co.holder?'<ram:AccountName>'+xe(co.holder)+'</ram:AccountName>':'')+'</ram:PayeePartyCreditorFinancialAccount>'+(bic?'<ram:PayeeSpecifiedCreditorFinancialInstitution><ram:BICID>'+xe(bic)+'</ram:BICID></ram:PayeeSpecifiedCreditorFinancialInstitution>':'')+'</ram:SpecifiedTradeSettlementPaymentMeans>';
+ X+='<ram:ApplicableTradeTax><ram:CalculatedAmount>'+xa(vat)+'</ram:CalculatedAmount><ram:TypeCode>VAT</ram:TypeCode>'+(cat==='E'?'<ram:ExemptionReason>Kleinunternehmer gemäß § 19 UStG</ram:ExemptionReason>':'')+'<ram:BasisAmount>'+xa(net)+'</ram:BasisAmount><ram:CategoryCode>'+cat+'</ram:CategoryCode><ram:RateApplicablePercent>'+xq(rt)+'</ram:RateApplicablePercent></ram:ApplicableTradeTax>';
+ if(ds.length>=2){var a=ds.slice().sort();X+='<ram:BillingSpecifiedPeriod><ram:StartDateTime><udt:DateTimeString format="102">'+xd(a[0])+'</udt:DateTimeString></ram:StartDateTime><ram:EndDateTime><udt:DateTimeString format="102">'+xd(a[a.length-1])+'</udt:DateTimeString></ram:EndDateTime></ram:BillingSpecifiedPeriod>'}
+ if(!cr)X+='<ram:SpecifiedTradePaymentTerms><ram:Description>Zahlbar ohne Abzug bis '+xe(dt(due))+'.</ram:Description><ram:DueDateDateTime><udt:DateTimeString format="102">'+xd(due)+'</udt:DateTimeString></ram:DueDateDateTime></ram:SpecifiedTradePaymentTerms>';
+ X+='<ram:SpecifiedTradeSettlementHeaderMonetarySummation><ram:LineTotalAmount>'+xa(net)+'</ram:LineTotalAmount><ram:TaxBasisTotalAmount>'+xa(net)+'</ram:TaxBasisTotalAmount><ram:TaxTotalAmount currencyID="EUR">'+xa(vat)+'</ram:TaxTotalAmount><ram:GrandTotalAmount>'+xa(gross)+'</ram:GrandTotalAmount><ram:DuePayableAmount>'+xa(gross)+'</ram:DuePayableAmount></ram:SpecifiedTradeSettlementHeaderMonetarySummation>';
+ if(cr){var o=S.inv.filter(function(x){return x.no===v.stornoOf})[0];X+='<ram:InvoiceReferencedDocument><ram:IssuerAssignedID>'+xe(v.stornoOf)+'</ram:IssuerAssignedID>'+(o?'<ram:FormattedIssueDateTime><qdt:DateTimeString format="102">'+xd(o.d)+'</qdt:DateTimeString></ram:FormattedIssueDateTime>':'')+'</ram:InvoiceReferencedDocument>'}
+ X+='</ram:ApplicableHeaderTradeSettlement>\n</rsm:SupplyChainTradeTransaction>\n</rsm:CrossIndustryInvoice>\n';
+ return X;
+}
+function einvName(v){return fnm(v.stornoOf?'E-Gutschrift':'E-Rechnung',v.no,v.d,v.cn||'Kunde','xml')}
+function einvDl(v){
+ var e=einvCheck(v);
+ if(e.length){askC('Für die E-Rechnung fehlt noch:\n\n• '+e.join('\n• ')+'\n\nBitte ergänzen und dann erneut auf „E-Rechnung“ tippen.');return}
+ dl(einvName(v),new TextEncoder().encode(einvXml(v)).buffer);
+}
+function einvDlId(i){var v=byId(S.inv,i);if(v)einvDl(v)}
+function einvSet(i){
+ var v=byId(S.inv,i);if(!v)return;
+ if(v.b2b&&v.cm){einvDl(v);return}
+ var o=document.createElement('div');o.id='eis';o.setAttribute('role','dialog');o.setAttribute('aria-label','E-Rechnung');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:flex;align-items:center;justify-content:center;padding:16px';
+ o.innerHTML='<div class="card" style="max-width:440px;width:100%;margin:0;max-height:88vh;overflow:auto"><b>E-Rechnung für '+esc(v.cn)+'</b><p class="note">Nur für Geschäftskunden (Unternehmen). Privatkundinnen bekommen weiter das PDF.</p><label>E-Mail des Kunden für E-Rechnungen<input id="eim" type="email" autocapitalize="none" value="'+esc(v.cm||'')+'"></label><label>USt-IdNr. des Kunden (optional)<input id="eiv" value="'+esc(v.cv||'')+'"></label><label>Bestellnummer / Leitweg-ID (optional)<input id="eir" value="'+esc(v.cr||'')+'"></label><div class="btns" style="margin-bottom:0"><button class="sec" id="ein">Abbrechen</button><button class="gr" id="eiy">E-Rechnung speichern</button></div></div>';
+ document.body.appendChild(o);
+ o.querySelector('#ein').onclick=function(){o.remove()};
+ o.querySelector('#eiy').onclick=function(){v.b2b=1;v.cm=$('eim').value.trim();v.cv=$('eiv').value.trim();v.cr=$('eir').value.trim();var c=S.cust.filter(function(x){return x.no===v.cno})[0];if(c){c.b2b=1;c.mail=v.cm;c.ustid=v.cv;c.ref=v.cr}save();o.remove();einvDl(v);draw()};
+}
+
+/* ===== E-Rechnungen empfangen: XRechnung (CII/UBL) und ZUGFeRD/Factur-X lesen ===== */
+function xT(n,path){var cur=[n];path.split('/').forEach(function(p){var nx=[];cur.forEach(function(c){[].forEach.call(c.childNodes||[],function(k){if(k.nodeType===1&&k.localName===p)nx.push(k)})});cur=nx});return cur}
+function xV(n,path){var r=xT(n,path)[0];return r?String(r.textContent||'').trim():''}
+function xN(s){var x=parseFloat(String(s||'').replace(',','.'));return isFinite(x)?x:0}
+function xDate(s){s=String(s||'').trim();if(/^\d{8}$/.test(s))return s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8);if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);return ''}
+function einvParse(txt){
+ var doc;try{doc=new DOMParser().parseFromString(String(txt).replace(/^﻿/,''),'application/xml')}catch(e){return null}
+ if(!doc||doc.getElementsByTagName('parsererror').length)return null;
+ var R=doc.documentElement,ln=R.localName,r={lines:[],rates:[]};
+ if(ln==='CrossIndustryInvoice'){
+  var T=xT(R,'SupplyChainTradeTransaction')[0];if(!T)return null;
+  r.fmt='XRechnung / ZUGFeRD (CII)';r.no=xV(R,'ExchangedDocument/ID');r.type=xV(R,'ExchangedDocument/TypeCode');r.date=xDate(xV(R,'ExchangedDocument/IssueDateTime/DateTimeString'));
+  var A=xT(T,'ApplicableHeaderTradeAgreement')[0],St=xT(T,'ApplicableHeaderTradeSettlement')[0];
+  r.seller=A?xV(A,'SellerTradeParty/Name'):'';r.buyer=A?xV(A,'BuyerTradeParty/Name'):'';
+  r.sAddr=A?[xV(A,'SellerTradeParty/PostalTradeAddress/LineOne'),(xV(A,'SellerTradeParty/PostalTradeAddress/PostcodeCode')+' '+xV(A,'SellerTradeParty/PostalTradeAddress/CityName')).trim()].filter(Boolean).join(', '):'';
+  r.sTax=A?xT(A,'SellerTradeParty/SpecifiedTaxRegistration/ID').map(function(e){return e.textContent.trim()}).join(', '):'';
+  if(St){r.cur=xV(St,'InvoiceCurrencyCode');var M=xT(St,'SpecifiedTradeSettlementHeaderMonetarySummation')[0];
+   if(M){r.net=xN(xV(M,'TaxBasisTotalAmount'));r.tax=xN(xV(M,'TaxTotalAmount'));r.gross=xN(xV(M,'GrandTotalAmount'));r.due=xN(xV(M,'DuePayableAmount')||xV(M,'GrandTotalAmount'))}
+   xT(St,'ApplicableTradeTax').forEach(function(t){r.rates.push({rate:xN(xV(t,'RateApplicablePercent')),base:xN(xV(t,'BasisAmount')),tax:xN(xV(t,'CalculatedAmount')),cat:xV(t,'CategoryCode')})});
+   r.dueDate=xDate(xV(St,'SpecifiedTradePaymentTerms/DueDateDateTime/DateTimeString'));r.iban=xV(St,'SpecifiedTradeSettlementPaymentMeans/PayeePartyCreditorFinancialAccount/IBANID');r.terms=xV(St,'SpecifiedTradePaymentTerms/Description')}
+  xT(T,'IncludedSupplyChainTradeLineItem').forEach(function(l){r.lines.push({n:xV(l,'SpecifiedTradeProduct/Name'),q:xN(xV(l,'SpecifiedLineTradeDelivery/BilledQuantity')),p:xN(xV(l,'SpecifiedLineTradeAgreement/NetPriceProductTradePrice/ChargeAmount')),t:xN(xV(l,'SpecifiedLineTradeSettlement/SpecifiedTradeSettlementLineMonetarySummation/LineTotalAmount'))})});
+  r.credit=r.type==='381';
+ }else if(ln==='Invoice'||ln==='CreditNote'){
+  r.fmt='XRechnung (UBL)';r.credit=ln==='CreditNote';r.no=xV(R,'ID');r.date=xDate(xV(R,'IssueDate'));r.cur=xV(R,'DocumentCurrencyCode');r.dueDate=xDate(xV(R,'DueDate'));
+  var SP=xT(R,'AccountingSupplierParty/Party')[0],BP=xT(R,'AccountingCustomerParty/Party')[0];
+  r.seller=SP?(xV(SP,'PartyName/Name')||xV(SP,'PartyLegalEntity/RegistrationName')):'';r.buyer=BP?(xV(BP,'PartyName/Name')||xV(BP,'PartyLegalEntity/RegistrationName')):'';
+  r.sAddr=SP?[xV(SP,'PostalAddress/StreetName'),(xV(SP,'PostalAddress/PostalZone')+' '+xV(SP,'PostalAddress/CityName')).trim()].filter(Boolean).join(', '):'';
+  r.sTax=SP?xT(SP,'PartyTaxScheme/CompanyID').map(function(e){return e.textContent.trim()}).join(', '):'';
+  var LM=xT(R,'LegalMonetaryTotal')[0];if(LM){r.net=xN(xV(LM,'TaxExclusiveAmount'));r.gross=xN(xV(LM,'TaxInclusiveAmount'));r.due=xN(xV(LM,'PayableAmount'))}
+  var TT=xT(R,'TaxTotal')[0];if(TT){r.tax=xN(xV(TT,'TaxAmount'));xT(TT,'TaxSubtotal').forEach(function(t){r.rates.push({rate:xN(xV(t,'TaxCategory/Percent')),base:xN(xV(t,'TaxableAmount')),tax:xN(xV(t,'TaxAmount')),cat:xV(t,'TaxCategory/ID')})})}
+  r.iban=xV(R,'PaymentMeans/PayeeFinancialAccount/ID');r.terms=xV(R,'PaymentTerms/Note');
+  xT(R,ln==='Invoice'?'InvoiceLine':'CreditNoteLine').forEach(function(l){r.lines.push({n:xV(l,'Item/Name'),q:xN(xV(l,ln==='Invoice'?'InvoicedQuantity':'CreditedQuantity')),p:xN(xV(l,'Price/PriceAmount')),t:xN(xV(l,'LineExtensionAmount'))})});
+ }else return null;
+ if(!r.gross&&r.net)r.gross=Math.round((r.net+(r.tax||0))*100)/100;
+ return r;
+}
+/* liefert für den Ausgaben-Assistenten die Felder wie beim Auslesen eines Belegs */
+function einvToFill(r){
+ var s=r.rates.filter(function(x){return x.base||x.tax}),one=s.length===1?s[0]:null;
+ var o={datum:r.date,brutto:Math.abs(r.gross||r.due||0),lieferant:r.seller,rechnungsnr:r.no,beschreibung:r.lines.slice(0,3).map(function(l){return l.n}).filter(Boolean).join(', '),waehrung:r.cur||'EUR',unsicher:false};
+ if(one){o.ust_satz=one.rate;o.ust_betrag=Math.abs(one.tax)}else if(s.length>1){o.ust_satz=null;o.ust_betrag=Math.abs(r.tax||0)}
+ o.hinweis='E-Rechnung ('+r.fmt+') erkannt: Werte wurden exakt übernommen.'+(r.credit?' Achtung: Das ist eine Gutschrift bzw. Rechnungskorrektur.':'')+(s.length>1?' Mehrere Steuersätze: Umsatzsteuer als Betrag übernommen.':'');
+ return o;
+}
+function einvHtml(r){
+ var m=function(n){return eur(n||0)},h='<div class="card" style="margin-top:0"><b>'+(r.credit?'Gutschrift / Korrektur':'Rechnung')+' '+esc(r.no)+'</b><br><small class="note">'+esc(r.fmt)+' · maschinenlesbare E-Rechnung</small>';
+ h+=row('Rechnungsdatum',r.date?dt(r.date):'–')+row('Von',esc(r.seller||'–'))+(r.sAddr?row('Anschrift',esc(r.sAddr)):'')+(r.sTax?row('Steuer-Nr. / USt-IdNr.',esc(r.sTax)):'')+row('An',esc(r.buyer||'–'))+'</div>';
+ if(r.lines.length)h+='<div class="card"><b>Positionen</b>'+r.lines.map(function(l){return '<div class="bk"><span>'+esc(l.n||'Position')+'<br><small>'+String(l.q).replace('.',',')+' × '+m(l.p)+'</small></span><span>'+m(l.t)+'</span></div>'}).join('')+'</div>';
+ h+='<div class="card">'+row('Summe netto',m(r.net))+r.rates.map(function(x){return row('Umsatzsteuer '+String(x.rate).replace('.',',')+' %'+(x.cat&&x.cat!=='S'?' ('+esc(x.cat)+')':''),m(x.tax))}).join('')+row('Rechnungsbetrag',m(r.gross),'g')+(r.due!=null&&r.due!==r.gross?row('Zahlbetrag',m(r.due)):'')+(r.dueDate?row('Fällig am',dt(r.dueDate)):'')+(r.iban?row('IBAN',esc(r.iban)):'')+(r.terms?'<p class="note">'+esc(r.terms)+'</p>':'')+'</div>';
+ return h;
+}
+function pdfEinvXml(u8){
+ return loadPdfJs().then(function(l){return l.getDocument({data:u8.slice()}).promise}).then(function(doc){return doc.getAttachments()}).then(function(a){
+  if(!a)return null;var ks=Object.keys(a),k=ks.filter(function(x){return /factur-x\.xml|zugferd|xrechnung/i.test(x)})[0]||ks.filter(function(x){return /\.xml$/i.test(x)})[0];
+  if(!k)return null;var c=a[k].content;return c?new TextDecoder().decode(c):null;
+ }).catch(function(){return null});
+}
+function isXmlFile(f){return /\.xml$/i.test(f.name)||/xml/.test(f.type||'')}
+/* liest eine E-Rechnung (XML oder PDF mit eingebetteter XML) und füllt die Ausgabe aus; ergibt false, wenn keine E-Rechnung gefunden wurde */
+function einvRead(f){
+ var isPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
+ return f.arrayBuffer().then(function(ab){var u=new Uint8Array(ab);if(isXmlFile(f))return new TextDecoder().decode(u);if(isPdf)return pdfEinvXml(u);return null}).then(function(x){
+  var r=x?einvParse(x):null;if(!r)return false;aiFill(einvToFill(r));return true;
+ }).catch(function(){return false});
+}
+
+/* ===== Datenschutz: Auskunft und Löschung je Kundin ===== */
+function retEnd(d,y){return (+String(d||'0000').slice(0,4)+y)+'-12-31'}
+function kdRefs(k){
+ var kn=(S.set.kn||{})[k]||{};
+ return {inc:S.inc.filter(function(e){return kkey(e.n)===k}),inv:S.inv.filter(function(v){return kkey(v.cn)===k}),cust:S.cust.filter(function(c){return kkey(c.name)===k}),ap:(S.set.ap||[]).filter(function(a){return a.k===k||kkey(a.n)===k}),kn:kn};
+}
+function kdExport(k){
+ var R=kdRefs(k),o=custAll().filter(function(x){return x.k===k})[0],nm=o?o.name:k,c=R.cust[0]||{},L=[];
+ L.push('Auskunft über gespeicherte Daten (Art. 15 DSGVO)','Person: '+nm,'Stand: '+dt(today()),'','Verantwortlich: '+[S.set.co.name,S.set.co.street,S.set.co.city].filter(Boolean).join(', ')+(S.set.co.mail?' · '+S.set.co.mail:''),'');
+ L.push('Zwecke: Rechnungsstellung und Buchführung (Art. 6 Abs. 1 lit. b und c DSGVO), Terminplanung und Kundenbetreuung (Art. 6 Abs. 1 lit. b und f DSGVO). Gespeichert nur auf dem Gerät der Unternehmerin, keine Weitergabe an Dritte außer an die Steuerberatung bzw. das Finanzamt, soweit gesetzlich nötig.','');
+ L.push('Speicherdauer: Rechnungen 8 Jahre, Aufzeichnungen (Einnahmen) 10 Jahre nach Ablauf des Kalenderjahres (§ 147 AO, § 14b UStG). Freiwillige Angaben (Telefon, Notizen, Termine) bis zum Widerruf bzw. Ende der Kundenbeziehung.','');
+ L.push('STAMMDATEN','Kundennummer: '+(c.no||'–'),'Anschrift: '+([c.street,c.city].filter(Boolean).join(', ')||'–'),'Telefon: '+(R.kn.ph||'–'),'Notizen: '+(R.kn.nt||'–'));
+ if(c.mail||c.ustid)L.push('E-Mail (E-Rechnung): '+(c.mail||'–'),'USt-IdNr.: '+(c.ustid||'–'));
+ L.push('','TERMINE ('+R.ap.length+')');R.ap.forEach(function(a){L.push(dt(a.d)+(a.t?' '+a.t:'')+' '+(a.w||''))});
+ L.push('','EINNAHMEN ('+R.inc.length+')');R.inc.forEach(function(e){L.push(dt(e.d)+' · '+eur(e.a)+' · '+(e.lt||e.s||'')+' · '+(e.z||''))});
+ L.push('','RECHNUNGEN ('+R.inv.length+')');R.inv.forEach(function(v){L.push(v.no+' vom '+dt(v.d)+' · '+eur(v.gross)+' · '+(v.L||[]).map(function(l){return l.n}).join(', '))});
+ dl(fnm('Datenauskunft','',today(),nm,'txt'),new TextEncoder().encode(L.join('\r\n')).buffer);
+}
+function kdErase(k){
+ var R=kdRefs(k),t=today(),keepI=R.inv.filter(function(v){return retEnd(v.d,8)>=t}),keepE=R.inc.filter(function(e){return retEnd(e.d,10)>=t});
+ var till=[].concat(keepI.map(function(v){return retEnd(v.d,8)}),keepE.map(function(e){return retEnd(e.d,10)})).sort().pop();
+ askC('Daten dieser Kundin löschen?\n\nSofort gelöscht werden: Telefon, Notizen, Terminhinweis, Termine und die gespeicherte Anschrift.'+(till?'\n\n'+keepI.length+' Rechnung(en) und '+keepE.length+' Einnahme(n) müssen wegen der Aufbewahrungspflicht (§ 147 AO) noch bis '+dt(till)+' bleiben. Sie werden gesperrt und danach über „Datenschutz-Bereinigung“ anonymisiert.':'\n\nAlle Aufbewahrungsfristen sind abgelaufen: Einnahmen und Rechnungen werden anonymisiert.')).then(function(y){
+  if(!y)return;
+  var kn=S.set.kn||(S.set.kn={});
+  S.set.ap=(S.set.ap||[]).filter(function(a){return !(a.k===k||kkey(a.n)===k)});
+  S.cust=S.cust.filter(function(c){return kkey(c.name)!==k});
+  anonRefs(R.inc.filter(function(e){return keepE.indexOf(e)<0}),R.inv.filter(function(v){return keepI.indexOf(v)<0}));
+  if(till)kn[k]={del:t,till:till};else delete kn[k];
+  save();toast('Daten gelöscht');kdRef&&kdRef();
+ });
+}
+function anonRefs(inc,inv){var n=0;inc.forEach(function(e){if(e.n!=='Gelöscht'){e.n='Gelöscht';n++}});inv.forEach(function(v){if(v.cn!=='Gelöscht'){v.cn='Gelöscht';v.cs='';v.cc='';v.cm='';v.cv='';n++}});return n}
+function dsExpired(){
+ var t=today(),kn=S.set.kn||{},inc=S.inc.filter(function(e){return e.n&&e.n!=='Gelöscht'&&!e.iv&&e.s!=='Network Marketing'&&retEnd(e.d,10)<t}),inv=S.inv.filter(function(v){return v.cn&&v.cn!=='Gelöscht'&&retEnd(v.d,8)<t});
+ var del=Object.keys(kn).filter(function(k){return kn[k].del});
+ return {inc:inc,inv:inv,del:del};
+}
+function dsClean(){
+ var X=dsExpired(),t=today(),kn=S.set.kn||{};
+ if(!X.inc.length&&!X.inv.length){toast('Keine Daten mit abgelaufener Aufbewahrungsfrist');return}
+ askC('Datenschutz-Bereinigung\n\n'+X.inv.length+' Rechnung(en) älter als 8 Jahre und '+X.inc.length+' Einnahme(n) älter als 10 Jahre (jeweils ab Jahresende) enthalten noch Kundennamen. Die Beträge bleiben, die Namen und Anschriften werden durch „Gelöscht“ ersetzt.\n\nVorher bitte mit der Steuerberatung klären, ob noch eine Prüfung offen ist (dann gilt die Frist länger).').then(function(y){
+  if(!y)return;var n=anonRefs(X.inc,X.inv);
+  Object.keys(kn).forEach(function(k){if(kn[k].del&&kn[k].till&&kn[k].till<t)delete kn[k]});
+  save();toast(n+' Einträge anonymisiert');draw();
+ });
+}
+function dsCard(){
+ var X=dsExpired(),n=X.inc.length+X.inv.length;
+ return '<h2>Datenschutz (DSGVO)</h2><div class="card"><p class="note" style="margin-top:0">Für die Daten deiner Kundinnen bist du verantwortlich. Auskunft und Löschung für eine einzelne Kundin findest du in der Kundenliste (Kundin antippen). Nach Ablauf der Aufbewahrungsfristen (Rechnungen 8 Jahre, Aufzeichnungen 10 Jahre, jeweils ab Jahresende) sollten Namen entfernt werden.</p>'+row('Einträge mit abgelaufener Frist',String(n))+(X.del.length?row('Kundinnen mit Löschwunsch (gesperrt)',String(X.del.length)):'')+'<button class="sec" style="margin-top:10px" onclick="dsClean()"'+(n?'':' disabled')+'>Datenschutz-Bereinigung starten</button></div>';
+}
+
+/* ===== Zustimmung beim ersten Start (eigenständige Version) ===== */
+var TERMSV='2026-12';
+function termsCheck(){
+ if(!SA||$('tmw'))return;var v='';try{v=localStorage.getItem('gv_terms')||''}catch(e){}if(v===TERMSV)return;
+ var o=document.createElement('div');o.id='tmw';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Datenschutz und Nutzungsbedingungen');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:70;display:flex;align-items:center;justify-content:center;padding:16px';
+ o.innerHTML='<div class="card" style="max-width:460px;width:100%;margin:0;max-height:88vh;overflow:auto"><b>Willkommen bei Mein Geldverteiler</b><p class="note">Deine Daten bleiben auf diesem Gerät. Die App hat keine Werbung, kein Tracking und lädt keine Dienste Dritter. Den Abgleich über Google Drive nutzt du nur, wenn du ihn selbst einschaltest. Die App ist eine Planungshilfe und ersetzt keine Steuerberatung.</p><p><a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> · <a href="nutzungsbedingungen.html" target="_blank" rel="noopener">Nutzungsbedingungen</a> · <a href="impressum.html" target="_blank" rel="noopener">Impressum</a></p><label class="ck"><input type="checkbox" id="tmc">Ich habe die Datenschutzerklärung gelesen und stimme den Nutzungsbedingungen zu.</label><button class="gr" id="tmb" style="margin-top:12px" disabled>Weiter</button></div>';
+ document.body.appendChild(o);
+ o.querySelector('#tmc').onchange=function(){o.querySelector('#tmb').disabled=!this.checked};
+ o.querySelector('#tmb').onclick=function(){try{localStorage.setItem('gv_terms',TERMSV)}catch(e){}o.remove()};
+}
+function appInfo(){
+ var V=window.GV_VENDOR||{},c=function(x){x=String(x||'').trim();return /^\[.*\]$/.test(x)?'':x};
+ return {anbieter:c(V.name),anschrift:[c(V.street),c(V.city)].filter(Boolean).join('\n'),email:c(V.mail),telefon:c(V.phone),web:c(V.web)||(SA?location.origin+location.pathname.replace(/index\.html$/,''):'')};
+}
+
 function start(){
- GD.snap=null;gdTrack();autoBkk();autoFx();draw();cloudPull();gdTokLoad();gdKick(1200);
+ GD.snap=null;gdTrack();autoBkk();autoFx();draw();termsCheck();cloudPull();gdTokLoad();gdKick(1200);
  $('app').addEventListener('input',function(e){if(e.target.classList)e.target.classList.remove('ai')});
  $('app').addEventListener('change',function(e){if(e.target.classList)e.target.classList.remove('ai')});
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
@@ -1161,10 +1390,10 @@ function imgBlob(file){
 function loadPdfJs(){
  return new Promise(function(res,rej){
   if(window.pdfjsLib)return res(window.pdfjsLib);
-  var s=document.createElement('script');
-  s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-  s.onload=function(){try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}catch(e){}res(window.pdfjsLib)};
-  s.onerror=function(){rej({code:'pdfjs'})};document.head.appendChild(s);
+  var b=SA?'':'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/',s=document.createElement('script');
+  s.src=b+'pdf.min.js';
+  s.onload=function(){try{pdfjsLib.GlobalWorkerOptions.workerSrc=b+'pdf.worker.min.js'}catch(e){}res(window.pdfjsLib)};
+  s.onerror=function(){s.remove();rej({code:'pdfjs'})};document.head.appendChild(s);
  });
 }
 function pdfRead(file,max){
@@ -1243,6 +1472,8 @@ function aiFill(r){
 function aiRead(){
  if(aiBusy)return;
  var f=ATT.add[0];if(!f){toast('Bitte zuerst einen Beleg auswählen');return}
+ if(!f._ei){f._ei=1;aiBusy=1;einvRead(f).then(function(ok){aiBusy=0;if(ok)toast('E-Rechnung erkannt und übernommen');else if(isXmlFile(f))toast('Die XML-Datei ist keine lesbare E-Rechnung');else{f._ei=2;aiRead()}});return}
+ if(isXmlFile(f)){toast('Die XML-Datei ist keine lesbare E-Rechnung');return}
  if(!SM){if(!(f.type==='application/pdf'||/\.pdf$/i.test(f.name))){toast('Ohne Internet lassen sich nur PDF-Belege mit Text auslesen');return}
   aiBusy=1;pdfRead(f,2).then(function(d){var r=localParse(d.text);if(!r){toast('Im PDF wurde kein lesbarer Text gefunden. Bitte Werte selbst eintragen.');return}aiFill(r)}).catch(function(){toast('PDF konnte nicht gelesen werden')}).then(function(){aiBusy=0;attRender()});return}
  aiBusy=1;var b=$('aibtn');if(b){b.disabled=true;b.textContent='Beleg wird gelesen …'}
@@ -1527,7 +1758,7 @@ function invList(){
  var sum=0;L.forEach(function(v){sum+=v.gross});
  return row(L.length+' Rechnung'+(L.length===1?'':'en'),eur(sum))+(L.map(function(v){
   var s=invStat(v),pay=(v.stornoOf||v.storno)?'':(v.paid?B('Zahlung zurücknehmen','invUnpaid',v.id):B('Bezahlt','invPaid',v.id)+(s.key==='ueberfaellig'?' '+B('Mahnen','invMahn',v.id):''));
-  return '<div style="border-bottom:1px solid var(--line);padding:8px 0"><b>'+esc(v.no)+'</b> '+dt(v.d)+'<br><small>'+esc(v.cn)+' / '+eur(v.gross)+'</small><br><small class="'+s.cls+'"><b>'+s.txt+'</b>'+(v.stornoOf||v.storno?'':(v.lock?' · festgeschrieben':' · Entwurf'+(v.hist&&v.hist.length?', '+v.hist.length+'x geändert':'')))+'</small><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">'+B('PDF','invPdfId',v.id)+B('Bild','invImg',v.id)+B('Druck','invPrint',v.id)+pay+(v.lock?(v.storno||v.stornoOf?'':B('Storno','invStorno',v.id)):B('Bearbeiten','invEdit',v.id)+B('Festschreiben','invLock',v.id)+B('Löschen','invDel',v.id))+'</div></div>';
+  return '<div style="border-bottom:1px solid var(--line);padding:8px 0"><b>'+esc(v.no)+'</b> '+dt(v.d)+'<br><small>'+esc(v.cn)+' / '+eur(v.gross)+'</small><br><small class="'+s.cls+'"><b>'+s.txt+'</b>'+(v.stornoOf||v.storno?'':(v.lock?' · festgeschrieben':' · Entwurf'+(v.hist&&v.hist.length?', '+v.hist.length+'x geändert':'')))+'</small><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">'+B('PDF','invPdfId',v.id)+(v.b2b?B('E-Rechnung','einvDlId',v.id):(v.stornoOf||v.cn==='Gelöscht'?'':B('E-Rechnung','einvSet',v.id)))+B('Bild','invImg',v.id)+B('Druck','invPrint',v.id)+pay+(v.lock?(v.storno||v.stornoOf?'':B('Storno','invStorno',v.id)):B('Bearbeiten','invEdit',v.id)+B('Festschreiben','invLock',v.id)+B('Löschen','invDel',v.id))+'</div></div>';
  }).join('')||'<p class="note">Keine Rechnung gefunden.</p>');
 }
 function invPaid(i){
@@ -1550,11 +1781,11 @@ function ltList(){
 }
 function custAll(){
  var m={},kn=S.set.kn||{};
- function get(n){var k=kkey(n);if(!k)return null;return m[k]||(m[k]={k:k,name:String(n).trim(),no:'',street:'',city:'',v:[]})}
+ function get(n){var k=kkey(n);if(!k||k==='gelöscht')return null;return m[k]||(m[k]={k:k,name:String(n).trim(),no:'',street:'',city:'',v:[]})}
  S.cust.forEach(function(c){var o=get(c.name);if(o){o.no=c.no||'';o.street=c.street||'';o.city=c.city||''}});
  S.inc.forEach(function(e){if(e.iv||e.s==='Network Marketing'||!e.n||e.n.length>40)return;var o=get(e.n);if(o)o.v.push({d:e.d,w:e.lt||e.s,a:e.a,t:'Einnahme',s:e.s,z:e.z,lt:e.lt||'',r:e.r,inc:1})});
  S.inv.forEach(function(v){if(v.stornoOf||v.storno)return;var o=get(v.cn);if(o)o.v.push({d:v.d,w:(v.L||[]).map(function(l){return l.n}).filter(Boolean).join(', ')||'Rechnung',a:v.gross,t:'Rechnung '+v.no,s:v.src||'',inc:0})});
- var L=Object.keys(m).map(function(k){var o=m[k],x=kn[k]||{};o.v.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0});o.last=o.v.length?o.v[0].d:'';o.sum=0;o.v.forEach(function(e){o.sum+=e.a});o.nt=x.nt||'';o.ph=x.ph||'';o.iv=+x.iv||0;o.due=(o.last&&o.iv>0)?addDays(o.last,o.iv):'';return o});
+ var L=Object.keys(m).map(function(k){var o=m[k],x=kn[k]||{};o.v.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0});o.last=o.v.length?o.v[0].d:'';o.sum=0;o.v.forEach(function(e){o.sum+=e.a});o.nt=x.nt||'';o.ph=x.ph||'';o.iv=+x.iv||0;o.del=x.del||'';o.till=x.till||'';o.due=(o.last&&o.iv>0)?addDays(o.last,o.iv):'';return o});
  L.sort(function(a,b){return a.last<b.last?1:a.last>b.last?-1:a.name<b.name?-1:1});return L;
 }
 var KDQ='',KDO={};
@@ -1565,6 +1796,7 @@ function kdBody(){
  return L.map(function(o){
   var days=o.last?daysAgo(o.last):null,k=esc(o.k),st='';
   if(o.due){var n=Math.round((new Date(o.due+'T12:00:00')-new Date(t+'T12:00:00'))/864e5);st=n<0?'<span class="r"><b>seit '+(-n)+' Tag'+(n===-1?'':'en')+' fällig</b></span>':n===0?'<b class="o">heute fällig</b>':'<span class="g">in '+n+' Tagen</span>'}
+  if(o.del)return '<details class="card" data-k="'+k+'"><summary><b>'+esc(o.name)+'</b><br><small class="note">🔒 Gesperrt: Löschwunsch vom '+dt(o.del)+'. Aufbewahrung bis '+dt(o.till)+', danach „Datenschutz-Bereinigung“.</small></summary><p class="note">Telefon, Notizen, Termine und Anschrift sind gelöscht. Einnahmen und Rechnungen bleiben nur wegen der gesetzlichen Aufbewahrungspflicht und dürfen nicht mehr für andere Zwecke genutzt werden.</p><div class="btns"><button class="sec sm" data-k="'+k+'" onclick="kdExport(this.dataset.k)">Datenauskunft</button></div></details>';
   if(KDQ.trim()===''&&!KDO[o.k])return '<details class="card" data-k="'+k+'" ontoggle="kdTog(this)"><summary><b>'+esc(o.name)+'</b>'+(o.no?' <small>Nr. '+esc(o.no)+'</small>':'')+'<br><small class="note">'+(o.last?'zuletzt '+dt(o.last)+' (vor '+days+' Tag'+(days===1?'':'en')+')':'noch kein Besuch')+' · '+o.v.length+' Besuch'+(o.v.length===1?'':'e')+' · '+eur(o.sum)+'</small>'+(st?'<br>'+st+' <small class="note">nächster Termin ca. '+dt(o.due)+'</small>':'')+'</summary></details>';
   var vis=o.v.slice(0,40).map(function(e){return '<div class="bk"><span>'+dt(e.d)+'<br><small>'+esc(e.w)+(e.t!=='Einnahme'?' · '+esc(e.t):'')+'</small></span><span><b>'+eur(e.a)+'</b></span></div>'}).join('');
   return '<details class="card" data-k="'+k+'"'+(KDO[o.k]?' open':'')+'><summary><b>'+esc(o.name)+'</b>'+(o.no?' <small>Nr. '+esc(o.no)+'</small>':'')+'<br><small class="note">'+(o.last?'zuletzt '+dt(o.last)+' (vor '+days+' Tag'+(days===1?'':'en')+')':'noch kein Besuch')+' · '+o.v.length+' Besuch'+(o.v.length===1?'':'e')+' · '+eur(o.sum)+'</small>'+(st?'<br>'+st+' <small class="note">nächster Termin ca. '+dt(o.due)+'</small>':'')+'</summary>'
@@ -1572,7 +1804,8 @@ function kdBody(){
   +fld('Straße und Hausnummer (für Rechnungen)','<input data-k="'+k+'" value="'+esc(o.street||'')+'" onchange="kdAddr(this.dataset.k,\'street\',this.value)" autocomplete="street-address">')+fld('PLZ und Ort','<input data-k="'+k+'" value="'+esc(o.city||'')+'" onchange="kdAddr(this.dataset.k,\'city\',this.value)">')+fld('Telefon / WhatsApp (optional)','<input data-k="'+k+'" value="'+esc(o.ph)+'" onchange="kdSet(this.dataset.k,\'ph\',this.value)" inputmode="tel">')
   +fld('Notizen (z. B. Farbe, Form, Allergien, Vorlieben)','<textarea data-k="'+k+'" onchange="kdSet(this.dataset.k,\'nt\',this.value)">'+esc(o.nt)+'</textarea>')
   +fld('Kommt etwa alle … Tage (für den Terminhinweis)','<input data-k="'+k+'" value="'+(o.iv||'')+'" inputmode="numeric" placeholder="z. B. 21" onchange="kdSet(this.dataset.k,\'iv\',this.value)">')
-  +'<p style="margin:12px 0 4px"><b>Besuche und Behandlungen</b></p>'+(vis||'<p class="note">Noch nichts gebucht.</p>')+'</details>';
+  +'<p class="note">Gesundheitsangaben (z. B. Allergien) nur mit ausdrücklicher Einwilligung der Kundin notieren.</p>'
+  +'<p style="margin:12px 0 4px"><b>Besuche und Behandlungen</b></p>'+(vis||'<p class="note">Noch nichts gebucht.</p>')+'<div class="btns" style="margin-top:10px"><button class="sec sm" data-k="'+k+'" onclick="kdExport(this.dataset.k)">Datenauskunft (DSGVO)</button><button class="sec sm" data-k="'+k+'" onclick="kdErase(this.dataset.k)">Daten löschen</button></div></details>';
  }).join('');
 }
 function kdRef(){
@@ -2189,12 +2422,12 @@ function cloudErr(e){var m={'unavailable':'Keine Verbindung','network':'Keine Ve
 function cloudTap(){if(!CL.ok){CL.initTries=0;cloudInit();toast('Cloud wird neu verbunden …');return}CL.err='';CL.wtries=0;cloudNow()}
 function cloudStat(){
  var t,c;
- if(!CL.ok&&SA&&gdOn()){t=gdStatusText();c=GD.err?'warn':'hint'}else if(!CL.ok&&SA){t='📱 Offline-Version: Deine Daten liegen nur auf diesem Gerät. Speichere regelmäßig eine Sicherung als Datei (Einstellungen, Daten).';c=bkOld()?'warn':'hint'}else if(!CL.ok){t=CL.initTries<4?'☁ Cloud-Kopie wird verbunden …':'☁ Keine Cloud-Kopie möglich (Daten nur auf diesem Gerät). Bitte regelmäßig eine Datensicherung erstellen.';c=CL.initTries<4?'hint':'warn'}
+ if(!CL.ok&&SA&&gdOn()){t=gdStatusText();c=GD.err?'warn':'stl'}else if(!CL.ok&&SA){var lb=S&&S.set&&S.set.lastBk;if(bkOld()){t='💾 Sicherung fällig'+(lb?' (letzte vom '+dt(lb)+')':'')+'. Tippen und unter „Datensicherung“ als Datei speichern.';c='warn'}else{t='📱 Daten auf diesem Gerät · letzte Sicherung '+(lb===today()?'heute':dt(lb));c='stl'}}else if(!CL.ok){t=CL.initTries<4?'☁ Cloud-Kopie wird verbunden …':'☁ Keine Cloud-Kopie möglich (Daten nur auf diesem Gerät). Bitte regelmäßig eine Datensicherung erstellen.';c=CL.initTries<4?'hint':'warn'}
  else if(CL.err){t='☁ Cloud-Kopie: '+cloudErr(CL.err)+(CL.pend!=null&&CL.wtries<=5?' – neuer Versuch läuft automatisch.':'')+' Tippen für sofortigen neuen Versuch.';c=CL.wtries>=5?'warn':'hint'}
  else if(CL.pend!=null||CL.busy){t='☁ Cloud-Kopie wird gespeichert …';c='hint'}
  else if(CL.lastOk){var d=new Date(CL.lastOk);t='☁ Cloud-Kopie aktuell (Stand '+d.toLocaleDateString('de-DE')+' '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+')';c='hint'}
  else{t='☁ Cloud-Kopie wird geprüft …';c='hint'}
- ['cl','cl2'].forEach(function(i){var e=$(i);if(e){e.className=c;e.textContent=t;e.onclick=SA&&gdOn()?gdTap:(c==='warn'||CL.err)?cloudTap:null}});
+ ['cl','cl2'].forEach(function(i){var e=$(i);if(e){e.className=c;e.textContent=t;e.onclick=SA&&gdOn()?gdTap:SA?(c==='warn'?function(){goTo('set:d')}:null):(c==='warn'||CL.err)?cloudTap:null}});
 }
 function cloudNow(){
  if(!CL.ok){toast('Cloud-Kopie nicht verfügbar');return}
