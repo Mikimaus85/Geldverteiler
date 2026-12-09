@@ -393,7 +393,7 @@ function tpSave(){
 }
 
 /* ===== Info & Rechtliches ===== */
-var APPV='42';
+var APPV='43';
 /* Für eine veröffentlichte Version (App Store, Google Play, Webseite) hier die Anbieterangaben eintragen: */
 
 function infoSec(t,body,open){return '<details class="card"'+(open?' open':'')+'><summary><b>'+t+'</b></summary><div class="note" style="color:var(--tx);font-size:14px;line-height:1.5">'+body+'</div></details>'}
@@ -424,7 +424,7 @@ VIEWS.set=function(){
  P.t=h+tpCard()+'<p class="note">Fehlt der Hebesatz, wird keine Gewerbesteuer berechnet. Die Werte sind Planungsannahmen und ersetzen keine Steuerberatung.</p>';P.r=invSettings();P.f=fxSettings();h='';
  h+='<h2>Speicher</h2><div class="card" id="stm"></div>'+(SA?'':'<div class="card"><b>Cloud-Kopie (privat)</b><p class="note">Zusätzlich zum Gerät speichert die App eine Kopie in deinem privaten App-Speicher. Sie ist nur für dich lesbar. Ist ein Passwort gesetzt, liegt sie verschlüsselt dort. Geht der Gerätespeicher verloren, stellt die App die Daten selbst wieder her. Belege (lokale Dateien) sind nicht enthalten.</p><div id="cl2" class="hint"></div><button class="sec" style="margin-top:10px" onclick="cloudNow()">Jetzt in die Cloud speichern</button></div>');
  h+=gdCard()+dsCard();
- h+='<h2>Datensicherung (verschlüsselt)</h2><p class="note"><b>Letzte Sicherung: '+bkInfo()+'.</b> Die Daten liegen nur auf diesem Gerät. Erstelle regelmäßig eine verschlüsselte Sicherung: Passwort eingeben, Sicherung erstellen, Text kopieren und in Notizen oder Dateien ablegen. Lokale Belege sind nicht enthalten.</p>'+fld('Passwort der Sicherung (mind. 10 Zeichen)','<input type="password" id="bkpw" autocomplete="off">')+'<div class="btns"><button class="gr" onclick="bkMake()">Sicherung erstellen</button><button class="sec" onclick="bkLoad()">Sicherung einlesen</button></div><div class="btns"><button class="sec" onclick="bkCopy()">Text kopieren</button><button class="sec" onclick="bkShare()">Teilen (Notizen, Mail)</button></div><textarea id="bk" onclick="this.select()" placeholder="Hier erscheint die verschlüsselte Sicherung. Zum Einlesen den Text hier einfügen."></textarea><div class="card" style="margin-top:10px"><b>Sicherung als Datei</b><p class="note" style="margin:4px 0 8px">Mit allen Belegen, verschlüsselt mit dem Passwort oben. Ideal zum Ablegen in iCloud Drive oder zum Umziehen auf ein anderes Gerät.</p><div class="btns"><button class="gr" onclick="bkFile()">Als Datei speichern</button><label class="sec fbtn" style="justify-content:center">Datei einlesen<input type="file" class="vh" accept=".gvb,application/octet-stream" onchange="bkFileLoad(this)"></label></div></div><div class="btns"><button class="sec" onclick="bkReset()">Daten zurücksetzen</button><button class="sec" onclick="wipeAll()">Gerät komplett bereinigen</button></div>';
+ h+='<h2>Datensicherung (verschlüsselt)</h2><p class="note"><b>Letzte Sicherung: '+bkInfo()+'.</b> Die Daten liegen nur auf diesem Gerät. Erstelle regelmäßig eine verschlüsselte Sicherung: Passwort eingeben, Sicherung erstellen, Text kopieren und in Notizen oder Dateien ablegen. Lokale Belege sind nicht enthalten.</p>'+fld('Passwort der Sicherung (mind. 10 Zeichen)','<input type="password" id="bkpw" autocomplete="off">')+'<div class="btns"><button class="gr" onclick="bkMake()">Sicherung erstellen</button><button class="sec" onclick="bkLoad()">Sicherung einlesen</button></div><div class="btns"><button class="sec" onclick="bkCopy()">Text kopieren</button><button class="sec" onclick="bkShare()">Teilen (Notizen, Mail)</button></div><textarea id="bk" onclick="this.select()" placeholder="Hier erscheint die verschlüsselte Sicherung. Zum Einlesen den Text hier einfügen."></textarea><div class="card" style="margin-top:10px"><b>Sicherung als Datei</b><p class="note" style="margin:4px 0 8px">Mit allen Belegen, verschlüsselt mit dem Passwort oben. Ideal zum Ablegen in iCloud Drive oder zum Umziehen auf ein anderes Gerät.</p><div class="btns"><button class="gr" onclick="bkFile()">Als Datei speichern</button><label class="sec fbtn" style="justify-content:center">Datei einlesen<input type="file" class="vh" accept=".gvb,application/octet-stream" onchange="bkFileLoad(this)"></label></div></div><div class="card" style="margin-top:10px"><b>Sicherung als ZIP oder JSON</b><p class="note" style="margin:4px 0 8px">ZIP: alle Daten und alle Belege im Original. JSON: nur die Daten, ohne Belege. Beide sind ohne Passwort lesbar und enthalten Kundendaten – sicher ablegen, z. B. in iCloud Drive.</p><div class="btns"><button class="gr" onclick="bkZip()">ZIP (alles)</button><button class="gr" onclick="bkJson()">JSON (nur Daten)</button></div><label class="sec fbtn" style="justify-content:center">Sicherung einlesen (ZIP oder JSON)<input type="file" class="vh" accept=".zip,.json,application/zip,application/json" onchange="bkAnyLoad(this)"></label></div><div class="btns"><button class="sec" onclick="bkReset()">Daten zurücksetzen</button><button class="sec" onclick="wipeAll()">Gerät komplett bereinigen</button></div>';
  P.d=h;
  var T=[['s','🔒','Sicherheit'],['t','🧮','Steuern'],['r','🧾','Rechnung'],['f','📅','Fixkosten'],['d','💾','Daten']];
  if(!P[SETTAB])SETTAB='s';
@@ -435,7 +435,7 @@ function goTo(x){if(x.indexOf('set:')===0){SETTAB=x.slice(4);x='set'}go(x)}
 function setTab(k){SETTAB=k;draw();window.scrollTo(0,0)}
 function setSave(){S.set.vat=$('s_vat').value;S.set.vm=$('s_vm').value;S.set.gew=$('s_gew').checked?1:0;SET.forEach(function(q){S.set[q[0]]=p($('s_'+q[0]).value)});S.set.bks=$('s_bks').value;autoBkk();autoFx();save();toast('Gespeichert');draw()}
 
-function bkReset(){if(confirm('Wirklich alle Daten löschen?')){S=JSON.parse(JSON.stringify(D));norm();save();draw()}}
+function bkReset(){bkGate('Daten zurücksetzen','Alle Einnahmen, Ausgaben, Rechnungen, Kundinnen und Einstellungen auf diesem Gerät werden gelöscht. Ist der Abgleich eingeschaltet, wird die Löschung auch auf die anderen Geräte übertragen.','Alle Daten löschen',function(){var g=S.set.gd;S=JSON.parse(JSON.stringify(D));norm();if(g)S.set.gd=g;save();toast('Daten zurückgesetzt');draw()})}
 
 function tbl(h,rows,left){left=left||[];var c=function(x,i,t){return '<'+t+(left.indexOf(i)>-1?' style="text-align:left"':'')+'>'+String(x).replace(/</g,'&lt;')+'</'+t+'>'};return '<div class="sc"><table'+(h.length>=5?' class="w5"':'')+'><tr>'+h.map(function(x,i){return c(x,i,'th')}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(x,i){return c(x,i,'td')}).join('')+'</tr>'}).join('')+'</table></div>'}
 function eurRows(y){
@@ -1064,22 +1064,23 @@ function gdAuth(silent){var cid=gdCid();if(!cid){toast('Bitte zuerst die Google-
 /* Vor dem Entsperren: einmal pro Sitzung still anmelden, damit der Abgleich automatisch läuft */
 function gdPre(){if(!SA||!gdCid()||!navigator.onLine||gdTokLoad())return false;var t='';try{t=sessionStorage.getItem('gd_tried')}catch(e){}
  if(t||GD.err)return false;try{if(localStorage.getItem('gd_on')!=='1')return false}catch(e){return false}return gdAuth(true)}
-function gdKey(o){if(typeof o==='object'&&o){if(o.id!=null)return 'i'+o.id;var c=Object.assign({},o);delete c._u;return 'h'+JSON.stringify(c)}return 'v'+JSON.stringify(o)}
-function gdRest(st){var o={};Object.keys(st||{}).forEach(function(k){if(GSCOL.indexOf(k)<0&&k!=='_u'&&k!=='gd')o[k]=st[k]});return o}
-function gdTrack(){if(!S||!S.set)return 0;var now=Date.now(),old=GD.snap,n={},chg=0;S.del=S.del||{};
- var visit=function(arr,pref){(arr||[]).forEach(function(r){var k=pref+gdKey(r);if(r&&typeof r==='object'){var c=Object.assign({},r);delete c._u;var j=JSON.stringify(c);n[k]=j;if(old&&old[k]!==j){r._u=now;chg++}else if(r._u==null)r._u=0}else{n[k]='1';if(old&&!old[k])chg++}})};
+function gdKey(o){if(typeof o==='object'&&o){if(o.id!=null)return 'i'+o.id;var c=Object.assign({},o);delete c._u;delete c._dn;delete c._g;return 'h'+JSON.stringify(c)}return 'v'+JSON.stringify(o)}
+function gdRest(st){var o={};Object.keys(st||{}).forEach(function(k){if(GSCOL.indexOf(k)<0&&k!=='_u'&&k!=='_dn'&&k!=='_g'&&k!=='gd')o[k]=st[k]});return o}
+function gdTrack(){if(!S||!S.set)return 0;var now=Date.now(),old=GD.snap,n={},chg=0,dn=devName(),dg=devId();S.del=S.del||{};S.dell=S.dell||{};
+ var visit=function(arr,pref){(arr||[]).forEach(function(r){var k=pref+gdKey(r);if(r&&typeof r==='object'){var c=Object.assign({},r);delete c._u;delete c._dn;delete c._g;var j=JSON.stringify(c);n[k]=j;if(old&&old[k]!==j){r._u=now;r._dn=dn;r._g=dg;chg++}else if(r._u==null)r._u=0}else{n[k]='1';if(old&&!old[k])chg++}})};
  GCOL.forEach(function(c){visit(S[c],c+':')});GSCOL.forEach(function(c){visit(S.set[c],'set.'+c+':')});
- var sj=JSON.stringify(gdRest(S.set));n.__set=sj;if(old&&old.__set!==sj){S.set._u=now;chg++}else if(S.set._u==null)S.set._u=0;
- if(old)Object.keys(old).forEach(function(k){if(k!=='__set'&&!(k in n)){S.del[k]=now;chg++}});
+ var sj=JSON.stringify(gdRest(S.set));n.__set=sj;if(old&&old.__set!==sj){S.set._u=now;S.set._dn=dn;S.set._g=dg;chg++}else if(S.set._u==null)S.set._u=0;
+ if(old)Object.keys(old).forEach(function(k){if(k!=='__set'&&!(k in n)){S.del[k]=now;S.dell[k]={g:dg,dn:dn};chg++}});
  GD.snap=n;return chg}
 function gdMergeArr(a,b,pref,del){var m={},ord=[];[a||[],b||[]].forEach(function(arr){arr.forEach(function(r){var k=gdKey(r);if(!(k in m)){m[k]=r;ord.push(k)}else if(r&&typeof r==='object'&&(r._u||0)>((m[k]&&m[k]._u)||0))m[k]=r})});
  return ord.filter(function(k){var r=m[k],t=del[pref+k];return !(t&&t>=((r&&r._u)||0))}).map(function(k){return m[k]})}
 function gdMerge(L,R){var del={};[L.del||{},R.del||{}].forEach(function(d){Object.keys(d).forEach(function(k){del[k]=Math.max(del[k]||0,d[k])})});
- var M=Object.assign({},R,L);M.del=del;GCOL.forEach(function(c){M[c]=gdMergeArr(L[c],R[c],c+':',del)});
+ var M=Object.assign({},R,L);M.del=del;M.dell=Object.assign({},R.dell||{},L.dell||{});GCOL.forEach(function(c){M[c]=gdMergeArr(L[c],R[c],c+':',del)});
  var Ls=L.set||{},Rs=R.set||{},base=(Rs._u||0)>(Ls._u||0)?Rs:Ls;M.set=Object.assign({},gdRest(base));M.set._u=Math.max(Ls._u||0,Rs._u||0);M.set.gd=Ls.gd;
  M.set.sigs=Object.assign({},Rs.sigs||{},Ls.sigs||{});M.set.kn=Object.assign({},Rs.kn||{},Ls.kn||{},base.kn||{});
  GSCOL.forEach(function(c){M.set[c]=gdMergeArr(Ls[c],Rs[c],'set.'+c+':',del)});
- var cut=Date.now()-400*864e5;Object.keys(del).forEach(function(k){if(del[k]<cut)delete del[k]});
+ var cut=Date.now()-400*864e5;Object.keys(del).forEach(function(k){if(del[k]<cut)delete del[k]});Object.keys(M.dell).forEach(function(k){if(!del[k])delete M.dell[k]});
+ M.set._dn=(base===Rs?Rs:Ls)._dn;M.set._g=(base===Rs?Rs:Ls)._g;
  return M}
 function gdSaltKey(salt){var k=b64e(salt);if(GD.keys[k])return Promise.resolve(GD.keys[k]);return deriveKey(S.set.gd.pw,salt,600000).then(function(x){GD.keys[k]=x;return x})}
 function gdEnc(u8){if(!GD.salt)GD.salt=crypto.getRandomValues(new Uint8Array(16));var salt=GD.salt;return gdSaltKey(salt).then(function(k){return encU8(k,u8)}).then(function(c){var o=new Uint8Array(20+c.length);o.set(new TextEncoder().encode('GVS1'),0);o.set(salt,4);o.set(c,20);return o})}
@@ -1103,7 +1104,9 @@ function gdSync(manual){
   return rmeta?gdGet(rmeta.id).then(gdDec).then(function(u){remote=JSON.parse(new TextDecoder().decode(u))}):null})
  .then(function(){
   gdTrack();var local=JSON.parse(JSON.stringify(S)),M=remote?gdMerge(local,remote):local,mj=JSON.stringify(gdStrip(M));
-  if(mj!==JSON.stringify(gdStrip(local))){var ed=EDIT;applyState(M);GD.snap=null;gdTrack();save();if(!$('fv')&&!$('sgp')&&!ed)draw();GD.info='Neue Daten vom anderen Gerät übernommen'}
+  if(mj!==JSON.stringify(gdStrip(local))){var df=remote?gdDiff(local,M):[],first=!+(localStorage.getItem('gd_last')||0);var ed=EDIT;applyState(M);GD.snap=null;gdTrack();save();
+   if(df.length){if(first)feedAdd([{t:Date.now(),d:'Google Drive',a:'übernommen',w:'Erster Abgleich: '+df.length+(df.length===1?' Eintrag':' Einträge')+' von anderen Geräten übernommen'}]);else{feedAdd(df);var dv=[];df.forEach(function(x){if(dv.indexOf(x.d)<0)dv.push(x.d)});toast(df.length+(df.length===1?' Änderung':' Änderungen')+' von '+dv.join(', ')+' übernommen')}}
+   if(!$('fv')&&!$('sgp')&&!$('fdw')&&!ed)draw();GD.info=df.length?df.length+(df.length===1?' Änderung':' Änderungen')+' von '+(df[0].d)+' übernommen':'Neue Daten vom anderen Gerät übernommen'}
   var dup={};S.inv.forEach(function(v){dup[v.no]=(dup[v.no]||0)+1});var dd=Object.keys(dup).filter(function(k){return dup[k]>1});if(dd.length)toast('Achtung: Rechnungsnummer '+dd.join(', ')+' doppelt (auf zwei Geräten vergeben). Bitte prüfen.');
   if(!remote||mj!==JSON.stringify(gdStrip(remote)))return gdEnc(new TextEncoder().encode(JSON.stringify(gdStrip(S)))).then(function(u){return gdPut('gv-daten.bin',u,rmeta&&rmeta.id)});
  })
@@ -1128,17 +1131,160 @@ function gdStatusText(){if(!gdOn())return '';if(GD.busy)return '🔄 Abgleich mi
  return l?'🔄 Abgleich mit dem anderen Gerät aktuell ('+new Date(l).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+')':'🔄 Abgleich eingerichtet – erster Abgleich folgt.'}
 function gdStat(){cloudStat();var e=$('gdst');if(e)e.textContent=gdStatusText()}
 function gdTap(){if(GD.err==='need'||!gdTokLoad())gdAuth(false);else gdSync(true)}
+/* ===== Gerätename und Änderungsverlauf zwischen Geräten ===== */
+function devId(){var v='';try{v=localStorage.getItem('gd_did')||'';if(!v){v=Math.random().toString(36).slice(2,8);localStorage.setItem('gd_did',v)}}catch(e){v='x'}return v}
+function devDefault(){var u=navigator.userAgent||'';if(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return 'iPad';if(/iPhone/.test(u))return 'iPhone';if(/Android/.test(u))return /Mobile/.test(u)?'Android-Handy':'Android-Tablet';if(/Mac/.test(u))return 'Mac';if(/Windows/.test(u))return 'PC';return 'Gerät'}
+function devName(){var v='';try{v=localStorage.getItem('gd_dev')||''}catch(e){}return v||devDefault()}
+function devSet(v){v=String(v||'').trim().slice(0,30);try{if(v)localStorage.setItem('gd_dev',v);else localStorage.removeItem('gd_dev')}catch(e){}toast('Gerätename: '+devName())}
+var GDL={inc:'Einnahme',exp:'Ausgabe',inv:'Rechnung',cust:'Kundin',rcp:'Quittung',wd:'Privatentnahme',tr:'Rücklage-Überweisung',umb:'Umbuchung',pay:'Steuerzahlung',ka:'Kassenabgleich',kd:'Kassenkorrektur','set.ap':'Termin','set.pos':'Position','set.fx':'Fixkosten','set.txt':'Textbaustein'};
+var GDSKIP={log:1,skip:1};
+function gdLbl(c,r){
+ if(!r||typeof r!=='object')return GDL[c]||c;
+ var a=r.a!=null?' '+eur(r.a):'',d=r.d?' vom '+dt(r.d):'';
+ switch(c){
+  case 'inc':return 'Einnahme'+a+(r.n?' · '+r.n:'')+(r.s?' · '+r.s:'')+d;
+  case 'exp':return 'Ausgabe'+a+' · '+(r.n||r.c||'')+d;
+  case 'inv':return (r.stornoOf?'Stornorechnung ':'Rechnung ')+(r.no||'')+' · '+(r.cn||'')+(r.gross!=null?' · '+eur(r.gross):'');
+  case 'cust':return 'Kundin '+(r.name||'');
+  case 'rcp':return 'Quittung '+(r.no||'')+a+(r.cn?' · '+r.cn:'');
+  case 'set.ap':return 'Termin '+(r.n||'')+(r.d?' am '+dt(r.d):'')+(r.t?' '+r.t:'');
+  case 'set.pos':return 'Position '+(r.n||'');
+  case 'set.fx':return 'Fixkosten '+(r.n||'')+a;
+  default:return (GDL[c]||c)+a+d;
+ }
+}
+function gdLblKey(k,json){var i=k.indexOf(':'),c=k.slice(0,i);var r=null;try{r=JSON.parse(json)}catch(e){}return gdLbl(c,r)}
+/* vergleicht den Stand vor dem Abgleich mit dem zusammengeführten Stand und liefert die Änderungen der anderen Geräte */
+function gdDiff(L,M){
+ var me=devId(),out=[],now=Date.now();
+ var one=function(c,la,ma){
+  if(GDSKIP[c])return;var lm={};(la||[]).forEach(function(r){lm[gdKey(r)]=r});var mm={};
+  (ma||[]).forEach(function(r){var k=gdKey(r);mm[k]=1;if(!r||typeof r!=='object')return;var lr=lm[k];
+   if(r._g===me)return;
+   var who=r._dn||'anderes Gerät',t=r._u||now;
+   if(!lr)out.push({t:t,d:who,a:'neu',w:gdLbl(c,r)});
+   else if((r._u||0)>(lr._u||0)){var fa=(r.fl||[]).length,fb=(lr.fl||[]).length;out.push({t:t,d:who,a:fa>fb?'Beleg hinzugefügt':fa<fb?'Beleg entfernt':'geändert',w:gdLbl(c,r)})}
+  });
+  Object.keys(lm).forEach(function(k){if(!mm[k]){var x=(M.dell||{})[c+':'+k]||{};if(x.g===me)return;out.push({t:(M.del||{})[c+':'+k]||now,d:x.dn||'anderes Gerät',a:'gelöscht',w:gdLbl(c,lm[k])})}});
+ };
+ GCOL.forEach(function(c){one(c,L[c],M[c])});GSCOL.forEach(function(c){one('set.'+c,(L.set||{})[c],(M.set||{})[c])});
+ var ls=L.set||{},ms=M.set||{};if((ms._u||0)>(ls._u||0)&&ms._g!==me)out.push({t:ms._u,d:ms._dn||'anderes Gerät',a:'geändert',w:'Einstellungen'});
+ return out.sort(function(a,b){return b.t-a.t});
+}
+function feedGet(){try{return JSON.parse(localStorage.getItem('gd_feed')||'[]')}catch(e){return []}}
+function feedSeen(){try{return +(localStorage.getItem('gd_feed_seen')||0)}catch(e){return 0}}
+function feedAdd(list){if(!list.length)return;var now=Date.now();list.forEach(function(x){x.r=now});var f=list.concat(feedGet()).slice(0,300);try{localStorage.setItem('gd_feed',JSON.stringify(f))}catch(e){}}
+function fdt(t){return new Date(t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function feedCard(){
+ if(!SA)return '';var f=feedGet(),s=feedSeen(),n=f.filter(function(x){return (x.r||0)>s}).length;if(!n)return '';var x=f[0];
+ return '<div class="card" style="cursor:pointer;border-left:4px solid var(--g)" onclick="feedOpen()" role="button" aria-label="Änderungen von anderen Geräten ansehen"><b>🔄 '+n+(n===1?' Änderung':' Änderungen')+' von '+esc(x.d)+(f.slice(0,n).some(function(y){return y.d!==x.d})?' und weiteren Geräten':'')+'</b><br><small>'+esc(fdt(x.t))+' · '+esc(x.w)+' ('+esc(x.a)+')</small><br><small class="note">Tippen zum Ansehen</small></div>';
+}
+function feedOpen(){
+ var f=feedGet(),s=feedSeen(),o=document.createElement('div');o.id='fdw';o.setAttribute('role','dialog');o.setAttribute('aria-label','Änderungen von anderen Geräten');
+ o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:flex;align-items:center;justify-content:center;padding:16px';
+ var col={'neu':'var(--g)','gelöscht':'#c0392b','geändert':'#b8860b'};
+ o.innerHTML='<div class="card" style="max-width:520px;width:100%;margin:0;max-height:86vh;overflow:auto"><b>Änderungen von anderen Geräten</b><p class="note" style="margin-top:4px">Was auf deinen anderen Geräten neu erstellt, geändert oder gelöscht wurde. Uhrzeit vom jeweiligen Gerät. Dieses Gerät heißt „'+esc(devName())+'“.</p>'+(f.length?f.map(function(x){return '<div class="bk" style="align-items:flex-start;'+((x.r||0)>s?'font-weight:600':'')+'"><span>'+esc(x.w)+'<br><small class="note" style="font-weight:400">'+esc(x.d)+' · '+esc(fdt(x.t))+'</small></span><span style="color:'+(col[x.a]||'#b8860b')+';white-space:nowrap;padding-left:8px">'+esc(x.a)+'</span></div>'}).join(''):'<p class="note">Noch keine Änderungen von anderen Geräten.</p>')+'<div class="btns" style="margin-bottom:0;margin-top:12px"><button class="sec" id="fdc">Verlauf leeren</button><button class="gr" id="fdx">Schließen</button></div></div>';
+ document.body.appendChild(o);
+ try{localStorage.setItem('gd_feed_seen',String(Date.now()))}catch(e){}
+ o.querySelector('#fdx').onclick=function(){o.remove();draw()};
+ o.querySelector('#fdc').onclick=function(){askC('Den Änderungsverlauf auf diesem Gerät leeren? Die Daten selbst bleiben unverändert.').then(function(y){if(y){try{localStorage.removeItem('gd_feed')}catch(e){}o.remove();draw()}})};
+ o.addEventListener('click',function(e){if(e.target===o){o.remove();draw()}});
+}
+
+/* ===== Sicherung als ZIP (alles) oder JSON (nur Daten), lesbar und wieder einlesbar ===== */
+function bkPayload(){var c=gdStrip(S);return {app:'Mein Geldverteiler',format:'GV-JSON-1',version:APPV,erstellt:new Date().toISOString(),geraet:devName(),daten:c}}
+function bkAllFiles(){var L=[];['exp','inc'].forEach(function(t){(S[t]||[]).forEach(function(e){(e.fl||[]).forEach(function(d){L.push(d)})})});return L}
+function bkJson(){
+ var u=new TextEncoder().encode(JSON.stringify(bkPayload(),null,1));S.set.lastBk=today();save();cloudStat();
+ dl(fnm('Sicherung-Daten','',today(),devName(),'json'),u.buffer);return Promise.resolve(true);
+}
+function bkZip(){
+ var L=bkAllFiles(),te=new TextEncoder(),F=[],map={},miss=0,ch=Promise.resolve(),used={};
+ toast('ZIP wird erstellt ('+L.length+' Belege) …');
+ L.forEach(function(d){ch=ch.then(function(){return belegBytes(d).then(function(u){if(!u){miss++;return}var n=String(d.n||d.name||'beleg').replace(/[\\\/:*?"<>|]/g,'_').slice(-80),p='belege/'+d.id+'_'+n;if(used[p])p='belege/'+d.id+'_'+Object.keys(used).length+'_'+n;used[p]=1;map[d.id]=p;F.push({name:p,data:u})},function(){miss++})})});
+ return ch.then(function(){
+  var pl=bkPayload();pl.belege=map;
+  F.unshift({name:'LIESMICH.txt',data:te.encode('Sicherung von Mein Geldverteiler\r\nErstellt: '+fdt(Date.now())+' auf '+devName()+'\r\n\r\ngeldverteiler-daten.json enthält alle Daten (Einnahmen, Ausgaben, Rechnungen, Kundinnen, Einstellungen).\r\nDer Ordner belege enthält alle Belege im Original.\r\nEinlesen: App → Einstellungen → Daten → „Sicherung einlesen (ZIP/JSON)“.\r\n\r\nACHTUNG: Diese Datei ist nicht verschlüsselt und enthält Kundendaten. Nur an einem sicheren Ort ablegen (z. B. iCloud Drive).\r\n')});
+  F.splice(1,0,{name:'geldverteiler-daten.json',data:te.encode(JSON.stringify(pl,null,1))});
+  S.set.lastBk=today();save();cloudStat();
+  dl(fnm('Sicherung-Komplett','',today(),devName(),'zip'),zipBuild(F).buffer);
+  if(miss)toast(miss+' Beleg(e) waren auf diesem Gerät nicht verfügbar und fehlen im ZIP');return true;
+ }).catch(function(){toast('ZIP-Sicherung fehlgeschlagen');return false});
+}
+function inflateRaw(u8){if(typeof DecompressionStream==='undefined')return Promise.reject('noinflate');var ds=new DecompressionStream('deflate-raw');var w=new Blob([u8]).stream().pipeThrough(ds);return new Response(w).arrayBuffer().then(function(b){return new Uint8Array(b)})}
+function unzip(u8){
+ var dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength),e=-1;for(var i=u8.length-22;i>=Math.max(0,u8.length-66000);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break}}
+ if(e<0)return Promise.reject('nozip');var n=dv.getUint16(e+10,true),off=dv.getUint32(e+16,true),out={},ch=Promise.resolve(),td=new TextDecoder();
+ for(var k=0;k<n;k++){(function(){if(dv.getUint32(off,true)!==0x02014b50)throw 'cd';var m=dv.getUint16(off+10,true),cs=dv.getUint32(off+20,true),nl=dv.getUint16(off+28,true),xl=dv.getUint16(off+30,true),cl=dv.getUint16(off+32,true),lo=dv.getUint32(off+42,true),name=td.decode(u8.subarray(off+46,off+46+nl));
+  off+=46+nl+xl+cl;var ln=dv.getUint16(lo+26,true),lx=dv.getUint16(lo+28,true),data=u8.subarray(lo+30+ln+lx,lo+30+ln+lx+cs);
+  if(/\/$/.test(name))return;ch=ch.then(function(){return (m===0?Promise.resolve(data.slice()):m===8?inflateRaw(data):Promise.reject('method')).then(function(x){out[name]=x})})})()}
+ return ch.then(function(){return out});
+}
+/* liest ZIP, JSON oder .gvb; ok() wird nach erfolgreichem Einlesen aufgerufen */
+function bkAnyLoad(inp,ok){
+ var f=inp.files[0];inp.value='';if(!f)return;
+ f.arrayBuffer().then(function(ab){
+  var u=new Uint8Array(ab),head=new TextDecoder().decode(u.slice(0,4));
+  if(head==='GVB2'||/^GVB1/.test(head)){toast('Das ist eine verschlüsselte .gvb-Sicherung: bitte unter „Sicherung als Datei“ mit Passwort einlesen');if(window.GVB_HINT)GVB_HINT();return}
+  var P=(u[0]===0x50&&u[1]===0x4b)?unzip(u).then(function(z){var j=z['geldverteiler-daten.json'];if(!j)throw 'nojson';return {pl:JSON.parse(new TextDecoder().decode(j)),z:z}}):Promise.resolve({pl:JSON.parse(new TextDecoder().decode(u).replace(/^﻿/,'')),z:null});
+  return P.then(function(r){
+   var pl=r.pl,st=pl&&pl.daten?pl.daten:pl;if(!st||!st.set||!Array.isArray(st.inc))throw 'fmt';
+   var nb=r.z&&pl.belege?Object.keys(pl.belege).length:0,cnt=(st.inc||[]).length+' Einnahmen, '+(st.exp||[]).length+' Ausgaben, '+(st.inv||[]).length+' Rechnungen'+(nb?', '+nb+' Belege':'');
+   return askC('Sicherung einlesen?\n\n'+(pl.erstellt?'Erstellt am '+fdt(pl.erstellt)+(pl.geraet?' auf „'+pl.geraet+'“':'')+'\n':'')+'Inhalt: '+cnt+'\n\nAlle aktuellen Daten auf diesem Gerät werden durch die Sicherung ersetzt.').then(function(y){
+    if(!y)return;var ch=Promise.resolve(),keep=S&&S.set?S.set.gd:null;
+    if(nb)Object.keys(pl.belege).forEach(function(id){var x=r.z[pl.belege[id]];if(x)ch=ch.then(function(){return belegStore(id,x)})});
+    return ch.then(function(){[st.exp||[],st.inc||[]].forEach(function(A){A.forEach(function(e){(e.fl||[]).forEach(function(d){if(nb&&pl.belege[d.id]){d.s='l';d.n=0}})})});
+     applyState(st);if(keep)S.set.gd=keep;GD.snap=null;save();TH={};toast('Sicherung eingelesen: '+cnt);if(ok)ok(cnt);else draw()});
+   });
+  });
+ }).catch(function(e){toast(e==='noinflate'?'Dieses ZIP ist komprimiert und kann auf diesem Gerät nicht gelesen werden':'Die Datei ist keine gültige Sicherung (ZIP oder JSON)')});
+}
+/* Sicherheits-Abfrage: erst ZIP oder JSON sichern, dann löschen */
+function bkGate(title,text,act,fn){
+ var done=S&&S.set&&S.set.lastBk===today()&&BKG.today,o=document.createElement('div');o.id='bkg';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',title);
+ o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px';
+ o.innerHTML='<div class="card" style="max-width:460px;width:100%;margin:0;max-height:88vh;overflow:auto"><b>⚠️ '+esc(title)+'</b><p>'+esc(text)+'</p><p class="note"><b>Bitte zuerst sichern.</b> Wähle eine Sicherung und lege die Datei z. B. in iCloud Drive ab. Erst danach lässt sich löschen.</p><div class="btns"><button class="gr" id="bgz">ZIP-Sicherung (alles inkl. Belege)</button><button class="gr" id="bgj">JSON-Sicherung (nur Daten)</button></div><div id="bgs" class="note" style="min-height:1.2em"></div><div class="btns" style="margin-bottom:0"><button class="sec" id="bgn">Abbrechen</button><button class="sec" id="bgy" style="color:#c0392b;border-color:#c0392b" disabled>'+esc(act)+'</button></div></div>';
+ document.body.appendChild(o);
+ var y=o.querySelector('#bgy'),st=o.querySelector('#bgs'),ok=function(t){if(t){BKG.today=1;y.disabled=false;st.textContent='✅ '+t+' erstellt. Jetzt kannst du löschen.'}};
+ if(done){y.disabled=false;st.textContent='✅ Heute wurde bereits eine ZIP- oder JSON-Sicherung erstellt.'}
+ o.querySelector('#bgz').onclick=function(){bkZip().then(function(r){ok(r&&'ZIP-Sicherung')})};
+ o.querySelector('#bgj').onclick=function(){bkJson().then(function(){ok('JSON-Sicherung')})};
+ o.querySelector('#bgn').onclick=function(){o.remove()};
+ y.onclick=function(){o.remove();fn()};
+}
+var BKG={today:0};
+
+/* ===== Einrichtung des Abgleichs: zuerst fragen, ob es schon Daten gibt ===== */
+var GDS={step:'',imp:''};
+function gdSetupHtml(){
+ var nloc=(S.inc||[]).length+(S.exp||[]).length+(S.inv||[]).length,h='';
+ var stp=function(k,t,d){return '<button class="'+(GDS.step===k?'gr':'sec')+'" style="width:100%;text-align:left;margin:6px 0;white-space:normal;line-height:1.35" onclick="GDS.step=\''+k+'\';draw()"><b>'+t+'</b><br><small>'+d+'</small></button>'};
+ h+='<p class="note">Damit iPhone und iPad dieselben Daten haben. <b>Schritt 1:</b> Gibt es schon Daten?</p>';
+ h+=stp('neu','Nein, ich fange neu an','Erstes Gerät, noch keine Daten vorhanden.');
+ h+=stp('file','Ja, ich habe eine Sicherung (ZIP oder JSON)','Zuerst die Sicherung einlesen, danach den Abgleich einrichten.');
+ h+=stp('drive','Ja, ein anderes Gerät gleicht schon über Google Drive ab','Dieselbe Client-ID und dasselbe Abgleich-Passwort wie dort eingeben. Die Daten kommen dann automatisch.');
+ if(nloc&&GDS.step&&!GDS.imp)h+='<p class="hint" style="margin-top:8px">Auf diesem Gerät sind schon '+nloc+' Einträge. Sie bleiben erhalten und werden beim ersten Abgleich mit Google Drive zusammengeführt. Vorher sichern:</p><div class="btns"><button class="sec" onclick="bkZip()">ZIP-Sicherung</button><button class="sec" onclick="bkJson()">JSON-Sicherung</button></div>';
+ if(GDS.step==='file'&&!GDS.imp)return h+'<label class="gr fbtn" style="justify-content:center;margin-top:8px">Sicherung auswählen (ZIP oder JSON)<input type="file" class="vh" accept=".zip,.json,application/zip,application/json" onchange="bkAnyLoad(this,function(c){GDS.imp=c;draw()})"></label><p class="note">Eine verschlüsselte .gvb-Sicherung liest du unten unter „Sicherung als Datei“ mit ihrem Passwort ein und kommst dann hierher zurück.</p>';
+ if(!GDS.step)return h;
+ if(GDS.imp)h+='<p class="hint">✅ Sicherung eingelesen: '+esc(GDS.imp)+'</p>';
+ h+='<p class="note"><b>Schritt 2:</b> Google-Schlüssel eintragen. Die Anleitung zur Client-ID steht im Handbuch.</p>';
+ h+=fld('Name dieses Geräts (erscheint bei den anderen Geräten)','<input id="gddev" maxlength="30" value="'+esc(devName())+'">');
+ h+=fld('Google-Client-ID','<input id="gdcid" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="123456-abc….apps.googleusercontent.com" value="'+esc(gdCid())+'">')+fld('Abgleich-Passwort (auf allen Geräten gleich, mind. 10 Zeichen)','<input id="gdpw" type="password" autocomplete="new-password">')+'<button class="gr" style="margin-top:10px" onclick="devSet($(\'gddev\').value);gdSetup()">Mit Google Drive verbinden</button>';
+ return h;
+}
+
 function gdSetup(){var cid=$('gdcid').value.trim(),pw=$('gdpw').value;
  if(!/^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$/i.test(cid)){toast('Die Client-ID endet auf .apps.googleusercontent.com – bitte prüfen');return}
  if(pw.length<10){toast('Abgleich-Passwort: mindestens 10 Zeichen, auf beiden Geräten gleich');return}
  try{localStorage.setItem('gd_cid',cid);localStorage.setItem('gd_on','1')}catch(e){}S.set.gd={pw:pw};GD.keys={};GD.salt=null;GD.err='';save();
  flush().then(function(){gdAuth(false)})}
 function gdOff(){if(!confirm('Abgleich auf diesem Gerät ausschalten? Die Daten auf dem Gerät bleiben erhalten.'))return;try{localStorage.removeItem('gd_on');localStorage.removeItem('gd_tok')}catch(e){}S.set.gd=null;GD.tok=null;save();draw()}
-function gdWipe(){if(!gdTokLoad()){toast('Bitte zuerst mit Google verbinden');return}if(!confirm('Alle Abgleich-Daten (verschlüsselt) aus Google Drive löschen? Die Daten auf den Geräten bleiben erhalten.'))return;
+function gdWipe(){if(!gdTokLoad()){toast('Bitte zuerst mit Google verbinden');return}bkGate('Daten in Google Drive löschen','Alle Abgleich-Daten und Belege werden aus Google Drive gelöscht. Die anderen Geräte können danach nicht mehr abgleichen, bis ein Gerät neu hochlädt.','Endgültig aus Drive löschen',gdWipeDo)}
+function gdWipeDo(){
  gdList().then(function(fs){var ch=Promise.resolve();fs.forEach(function(x){ch=ch.then(function(){return gdFetch(GAPI+'/'+x.id,{method:'DELETE'})})});return ch}).then(function(){toast('Abgleich-Daten in Google Drive gelöscht')},function(){toast('Löschen fehlgeschlagen')})}
 function gdCard(){if(!SA)return '';var on=gdOn(),h='<h2>Abgleich iPhone ↔ iPad (Google Drive)</h2><div class="card">';
- if(on){h+='<div id="gdst" class="hint" onclick="gdTap()" style="cursor:pointer">'+esc(gdStatusText())+'</div><div class="btns" style="margin-top:10px"><button class="gr" onclick="gdSync(true)">Jetzt abgleichen</button><button class="sec" onclick="gdAuth(false)">Google neu verbinden</button></div><div class="btns"><button class="sec" onclick="gdOff()">Abgleich ausschalten</button><button class="sec" onclick="gdWipe()">Daten in Drive löschen</button></div><p class="note">Der Abgleich läuft automatisch beim Öffnen der App und kurz nach jeder Änderung, wenn Internet da ist. Die Daten liegen verschlüsselt in einem versteckten App-Ordner deines Google Drive; Google kann sie nicht lesen. Rechnungen möglichst auf einem Gerät zur Zeit schreiben, damit keine Nummer doppelt vergeben wird.</p>'}
- else h+='<p class="note">Damit iPhone und iPad dieselben Daten haben. Einmal auf jedem Gerät einrichten – mit derselben Client-ID und demselben Abgleich-Passwort. Die Anleitung zur Client-ID steht im Handbuch.</p>'+fld('Google-Client-ID','<input id="gdcid" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="123456-abc….apps.googleusercontent.com" value="'+esc(gdCid())+'">')+fld('Abgleich-Passwort (auf beiden Geräten gleich, mind. 10 Zeichen)','<input id="gdpw" type="password" autocomplete="new-password">')+'<button class="gr" style="margin-top:10px" onclick="gdSetup()">Mit Google Drive verbinden</button><p class="note">Adresse für die Google-Einrichtung (Weiterleitungs-URI): <b>'+esc(gdRedir())+'</b></p>';
+ if(on){h+='<div id="gdst" class="hint" onclick="gdTap()" style="cursor:pointer">'+esc(gdStatusText())+'</div><div class="btns" style="margin-top:10px"><button class="gr" onclick="gdSync(true)">Jetzt abgleichen</button><button class="sec" onclick="gdAuth(false)">Google neu verbinden</button></div><div class="btns"><button class="sec" onclick="feedOpen()">Änderungsverlauf</button><button class="sec" onclick="gdOff()">Abgleich ausschalten</button></div><div class="btns"><button class="sec" onclick="gdWipe()">Daten in Drive löschen</button></div>'+fld('Name dieses Geräts (erscheint bei den anderen Geräten)','<input maxlength="30" value="'+esc(devName())+'" onchange="devSet(this.value)">')+'<p class="note">Der Abgleich läuft automatisch beim Öffnen der App und kurz nach jeder Änderung, wenn Internet da ist. Die Daten liegen verschlüsselt in einem versteckten App-Ordner deines Google Drive; Google kann sie nicht lesen. Rechnungen möglichst auf einem Gerät zur Zeit schreiben, damit keine Nummer doppelt vergeben wird.</p>'}
+ else h+=gdSetupHtml();
  return h+'</div>'}
 window.addEventListener('online',function(){gdKick(2000)});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&gdOn()){if(GD.last&&Date.now()-GD.last<60000)return;gdKick(1000)}});
@@ -1719,9 +1865,8 @@ function bkLoad(){
  }
  applyBackup(t);
 }
-function wipeAll(){
- if(!confirm('ALLES auf diesem Gerät unwiderruflich löschen (Daten, Belege, Passwort)? Belege in der Cloud bleiben bestehen.'))return;
- if(!confirm('Wirklich? Das kann nicht rückgängig gemacht werden.'))return;
+function wipeAll(){bkGate('Gerät komplett bereinigen','Alle Daten, Belege und das Passwort werden auf diesem Gerät unwiderruflich gelöscht.','Alles auf dem Gerät löschen',function(){askC('Wirklich alles auf diesem Gerät löschen? Das kann nicht rückgängig gemacht werden.').then(function(y){if(y)wipeAllDo()})})}
+function wipeAllDo(){
  S=null;KEY=null;try{localStorage.clear()}catch(e){}
  Promise.all(['gv_state','gv_belege'].map(function(n){return new Promise(function(r){var q=indexedDB.deleteDatabase(n);q.onsuccess=q.onerror=q.onblocked=function(){r()}})})).then(function(){location.reload()});
 }
@@ -2433,7 +2578,7 @@ function cloudNow(){
  if(!CL.ok){toast('Cloud-Kopie nicht verfügbar');return}
  flush().then(function(){return sdbGet()}).then(function(v){CL.lastStr='';if(v){CL.pulled=true;CL.pend=String(v);return cloudFlush()}}).then(function(){toast(CL.err?'Cloud-Kopie fehlgeschlagen: '+CL.err:'Cloud-Kopie gespeichert')});
 }
-function cloudLine(){return '<div id="cl" class="hint" style="margin-top:14px;font-size:12px"></div>'}
+function cloudLine(){return feedCard()+'<div id="cl" class="hint" style="margin-top:14px;font-size:12px"></div>'}
 
 var MAIN=['home','inc','exp','inv'];
 function navDraw(){
