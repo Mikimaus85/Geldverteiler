@@ -16,6 +16,16 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <style>
 .stl{color:var(--mut);font-size:12px;padding:6px 2px;margin:10px 0}
+:root{--cin:#1f6fc5;--cex:#c25e00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cin:#4a95e6;--cex:#d97a22}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.kpi span{display:block;color:var(--mut);font-size:13px}.kpi b{display:block;font-size:20px;margin-top:2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.kpi div{font-size:12px;color:var(--mut);margin-top:2px}
+.lgd{display:flex;gap:14px;font-size:12px;color:var(--mut);margin:6px 0}.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.hbr{margin:9px 0}.hbl{display:flex;justify-content:space-between;gap:10px;font-size:14px}.hbl span{min-width:0;overflow-wrap:anywhere}.hbl b{white-space:nowrap;font-variant-numeric:tabular-nums}.hbl small{color:var(--mut);font-weight:400}
+.hbt{height:8px;border-radius:4px;background:var(--line);margin-top:4px;overflow:hidden}.hbt i{display:block;height:100%;border-radius:4px}
+.pot{border-top:1px solid var(--line);padding:10px 0}.pot:first-of-type{border-top:0}.pot p{margin:4px 0 8px;font-size:14px}.pot button{width:auto;padding:8px 14px}
+.wzh{display:flex;gap:8px;justify-content:center;margin:6px 0 4px}.wzh span{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--mut)}.wzh span.on{background:var(--green);color:#fff;border-color:var(--green)}.wzh span.ok{background:var(--gbg);color:var(--green);border-color:var(--green)}
 :root{--bg:#f4f6f5;--card:#fff;--tx:#17211d;--mut:#5d6b65;--line:#dbe3df;--green:#0f7a4a;--gbg:#dff3e8;--orange:#b85c00;--obg:#fdecd6;--red:#b3261e;--rbg:#fbe0dd;--ink:#17211d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101613;--card:#18211d;--tx:#eaf1ed;--mut:#9aa9a2;--line:#2a3730;--green:#4cd08c;--gbg:#123524;--orange:#ffa94d;--obg:#3a2713;--red:#ff8a80;--rbg:#41201d;--ink:#eaf1ed;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#101613;--card:#18211d;--tx:#eaf1ed;--mut:#9aa9a2;--line:#2a3730;--green:#4cd08c;--gbg:#123524;--orange:#ffa94d;--obg:#3a2713;--red:#ff8a80;--rbg:#41201d;--ink:#eaf1ed;color-scheme:dark}
@@ -192,13 +202,13 @@ function calcY(st,y){
  return {vat:vat,vi:vi,ve:ve,profit:profit,est:est,gw:gw,req:req,res:res,miss:miss,missT:missT,reqT:req.v+req.e+req.g,paidT:pd('v')+pd('e')+pd('g'),resT:res.v+res.e+res.g,bal:bal,bk:bk,ks:ks,pp:pp,fixm:fixm,buf:buf,avail:Math.max(0,free),short:free<0,gewMiss:!!(s.gew&&!s.heb)};
 }
 
-var tab='home';var YEAR=new Date().getFullYear();
+var tab='dash';var YEAR=new Date().getFullYear();
 function allYears(st){var o={};o[YEAR]=1;o[new Date().getFullYear()]=1;st.inc.concat(st.exp,st.tr).forEach(function(e){o[e.yr||e.d.slice(0,4)]=1});return Object.keys(o).sort()}
 function calc(st,y){y=String(y||YEAR);var out=calcY(st,y),mt=0;allYears(st).forEach(function(k){mt+=calcY(st,k).missT});var free=out.bal-mt-out.buf;out.missAll=mt;out.avail=Math.max(0,free);out.short=free<0;return out}
 function yearBar(){var ys=allYears(S),c=new Date().getFullYear();var lo=Math.min(c-1,+ys[0]);for(var x=lo;x<=Math.max(2035,+ys[ys.length-1]);x++){if(ys.indexOf(String(x))<0)ys.push(String(x))}ys.sort();return '<div style="display:flex;align-items:center;gap:10px;margin:0 0 10px"><span class="note" style="margin:0">Steuerjahr</span><select style="width:auto;margin:0;padding:8px 12px;font-size:16px" onchange="setYear(this.value)">'+ys.map(function(x){return '<option'+(+x===YEAR?' selected':'')+'>'+x+'</option>'}).join('')+'</select></div>'}
 function setYear(v){YEAR=+v;draw()}
-var TABS=[['home','🏠','Start'],['inc','➕','Einnahme'],['exp','➖','Ausgabe'],['inv','🧾','Rechnung'],['wd','👛','Privat'],['acc','💶','Konten'],['res','🏦','Reserve'],['rep','📊','Berichte'],['set','⚙️','Einstell.']];
-var hist=['home'],hp=0,EDIT=null;
+var TABS=[['dash','📊','Dashboard'],['home','🏠','Verteilung'],['wiz','🧭','Einrichtung'],['inc','➕','Einnahme'],['exp','➖','Ausgabe'],['inv','🧾','Rechnung'],['wd','👛','Privat'],['acc','💶','Konten'],['res','🏦','Reserve'],['rep','📊','Berichte'],['set','⚙️','Einstell.']];
+var hist=['dash'],hp=0,EDIT=null;
 function go(t){EDIT=null;ATT={old:[],add:[],del:[]};if(t!==tab){hist=hist.slice(0,hp+1);hist.push(t);hp=hist.length-1}tab=t;draw()}
 function nav(d){var n=hp+d;if(n<0||n>=hist.length)return;EDIT=null;ATT={old:[],add:[],del:[]};hp=n;tab=hist[hp];draw()}
 function histBar(){return '<div class="hb noprint"><button class="sec sm" onclick="nav(-1)"'+(hp<=0?' disabled':'')+'>‹ Zurück</button><button class="sec sm" onclick="nav(1)"'+(hp>=hist.length-1?' disabled':'')+'>Vor ›</button></div>'}
@@ -208,6 +218,130 @@ function fld(l,h){return '<label>'+l+h+'</label>'}
 function opts(a,sel){return a.map(function(o){var v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;return '<option value="'+v+'"'+(v===sel?' selected':'')+'>'+l+'</option>'}).join('')}
 
 var VIEWS={};
+/* ===== Dashboard: Kennzahlen, Grafiken, Analysen, Potenziale ===== */
+var MONN=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+function dashData(y){
+ y=String(y);var s=S.set,R=s.vat==='regel',t=today(),cur=y===t.slice(0,4);
+ var vo=function(a,r){return R?a*(+r||0)/(100+(+r||0)):0};
+ var cut=cur?t.slice(5):'12-31';
+ var M=[];for(var i=0;i<12;i++)M.push({i:0,e:0,n:0,c:0});
+ var src={},pay={},wd=[0,0,0,0,0,0,0],wdn=[0,0,0,0,0,0,0],ppfee=0,fee=0,inc=0,ex=0,vis=0,visA=0,cat={};
+ var prev={i:0,e:0},catPrev={};
+ S.inc.forEach(function(e){var yy=e.d.slice(0,4),net=e.a-vo(e.a,e.r);
+  if(yy===y){var m=+e.d.slice(5,7)-1;M[m].i+=net;M[m].n++;inc+=net;fee+=e.f||0;M[m].e+=e.f||0;
+   src[e.s]=(src[e.s]||0)+net;pay[e.z]=(pay[e.z]||0)+e.a;if(e.z==='PayPal')ppfee+=e.f||0;
+   if(e.s!=='Network Marketing'&&!e.iv){var w=new Date(e.d+'T12:00:00').getDay();wd[w]+=net;wdn[w]++;vis++;visA+=net}}
+  else if(+yy===+y-1&&e.d.slice(5)<=cut){prev.i+=net;prev.e+=e.f||0}});
+ S.exp.forEach(function(e){if(!e.ded)return;var yy=e.d.slice(0,4),net=e.a-(R?(e.v||0):0)-(e.nd||0);
+  if(yy===y){var m=+e.d.slice(5,7)-1;M[m].e+=net;ex+=net;cat[e.c||'Sonstiges']=(cat[e.c||'Sonstiges']||0)+net}
+  else if(+yy===+y-1&&e.d.slice(5)<=cut){prev.e+=net;catPrev[e.c||'Sonstiges']=(catPrev[e.c||'Sonstiges']||0)+net}});
+ ex+=fee;var profit=inc-ex,pp=prev.i-prev.e;
+ var C=custAll(),lim=addDays(t,-90),y12=addDays(t,-365),act=0,nw=0,stamm=0,lapsed=[];
+ C.forEach(function(o){var V=o.v.filter(function(x){return x.inc});if(!V.length)return;var first=V[V.length-1].d;
+  if(o.last>=lim)act++;if(first.slice(0,4)===y)nw++;if(V.filter(function(x){return x.d>=y12}).length>=3)stamm++;
+  if(V.length>=2){var span=daysAgo(V[V.length-1].d)-daysAgo(V[0].d),avg=span/(V.length-1),gap=daysAgo(o.last);if(gap>Math.max(45,2*avg)&&gap<400)lapsed.push(o)}});
+ var c=calc(S,y),openInv=S.inv.filter(function(v){var k=invStat(v).key;return k==='offen'||k==='ueberfaellig'}),od=openInv.filter(function(v){return invStat(v).key==='ueberfaellig'});
+ var doy=cur?Math.max(1,daysAgo(y+'-01-01')+1):365,f=Math.min(1,doy/365);
+ var gross=sum(S.inc.filter(function(e){return e.d.slice(0,4)===y}),function(e){return e.a});
+ return {y:y,cur:cur,R:R,M:M,inc:inc,ex:ex,profit:profit,prev:prev,pp:pp,margin:inc>0?profit/inc*100:0,src:src,pay:pay,wd:wd,wdn:wdn,ppfee:ppfee,cat:cat,catPrev:catPrev,
+  vis:vis,avgVis:vis?visA/vis:0,cust:C.length,act:act,nw:nw,stamm:stamm,lapsed:lapsed,c:c,openInv:openInv,od:od,openSum:sum(openInv,function(v){return v.gross}),odSum:sum(od,function(v){return v.gross}),
+  f:f,projInc:f>0.08?inc/f:inc,projProfit:f>0.08?profit/f:profit,gross:gross,projGross:f>0.08?gross/f:gross,nb:noBeleg(y),fixm:c.fixm};
+}
+function dPct(a,b,inv){if(!(b>0.5))return '';var d=(a-b)/b*100;return '<small class="'+((d>=0)!==!!inv?'g':'r')+'">'+(d>=0?'▲ +':'▼ ')+d.toFixed(0).replace('.',',')+' % zum Vorjahr</small>'}
+function kpi(l,v,sub,cls){return '<div class="kpi"><span>'+l+'</span><b class="'+(cls||'')+'">'+v+'</b>'+(sub?'<div>'+sub+'</div>':'')+'</div>'}
+function eur0(n){return (Math.round(n)).toLocaleString('de-DE')+' €'}
+/* Monatsbalken Einnahmen und Ausgaben (eine Achse) */
+function dashChart(d){
+ var W=340,H=170,pl=40,pb=20,pt=8,iw=W-pl-6,ih=H-pb-pt,mx=0;d.M.forEach(function(m){mx=Math.max(mx,m.i,m.e)});
+ if(mx<=0)return '<p class="note">Noch keine Buchungen in '+d.y+'.</p>';
+ var st=Math.pow(10,Math.floor(Math.log10(mx))),nice=[1,2,2.5,5,10].map(function(k){return k*st}).filter(function(k){return k*4>=mx})[0]||st*10;var top=nice*Math.ceil(mx/nice);
+ var g='',bw=iw/12,b=Math.max(3,(bw-6)/2);
+ for(var k=0;k<=top+0.001;k+=nice){var yy=pt+ih-ih*k/top;g+='<line x1="'+pl+'" x2="'+(W-6)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--line)" stroke-width="1"/><text x="'+(pl-4)+'" y="'+(yy+3)+'" text-anchor="end" font-size="9" fill="var(--mut)">'+(k>=1000?(k/1000).toLocaleString('de-DE')+' T':Math.round(k))+'</text>'}
+ d.M.forEach(function(m,i){var x=pl+i*bw+2,hi=ih*m.i/top,he=ih*m.e/top,y0=pt+ih;
+  if(hi>0)g+='<path d="M'+x+','+y0+'v'+(-Math.max(0,hi-3))+'q0,-3 3,-3h'+(b-6)+'q3,0 3,3v'+Math.max(0,hi-3)+'z" fill="var(--cin)"/>';
+  if(he>0)g+='<path d="M'+(x+b+2)+','+y0+'v'+(-Math.max(0,he-3))+'q0,-3 3,-3h'+(b-6)+'q3,0 3,3v'+Math.max(0,he-3)+'z" fill="var(--cex)"/>';
+  g+='<text x="'+(x+b)+'" y="'+(H-6)+'" text-anchor="middle" font-size="9" fill="var(--mut)">'+MONN[i].charAt(0)+'</text>';
+  g+='<rect x="'+(pl+i*bw)+'" y="'+pt+'" width="'+bw+'" height="'+ih+'" fill="transparent" style="cursor:pointer" onclick="dashTip('+i+')"><title>'+MONN[i]+': Einnahmen '+eur(m.i)+', Ausgaben '+eur(m.e)+'</title></rect>'});
+ return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block;max-height:300px;margin:0 auto" role="img" aria-label="Einnahmen und Ausgaben je Monat '+d.y+'">'+g+'</svg>';
+}
+var DTIP=null;
+function dashTip(i){var d=dashData(YEAR),m=d.M[i],e=$('dtip');if(!e)return;DTIP=i;e.innerHTML='<b>'+MONN[i]+' '+d.y+':</b> Einnahmen '+eur(m.i)+' · Ausgaben '+eur(m.e)+' · Gewinn <b class="'+(m.i-m.e>=0?'g':'r')+'">'+eur(m.i-m.e)+'</b>'+(m.n?' · '+m.n+' Buchung'+(m.n===1?'':'en'):'')}
+function hbars(obj,total,col,lim){
+ var L=Object.keys(obj).map(function(k){return [k,obj[k]]}).filter(function(x){return x[1]>0.005}).sort(function(a,b){return b[1]-a[1]});
+ if(!L.length)return '<p class="note">Noch keine Daten.</p>';
+ var rest=L.slice(lim||6);L=L.slice(0,lim||6);if(rest.length)L.push(['Übrige ('+rest.length+')',sum(rest,function(x){return x[1]})]);
+ var mx=L[0][1];
+ return L.map(function(x){var p=total>0?x[1]/total*100:0;return '<div class="hbr"><div class="hbl"><span>'+esc(x[0])+'</span><b>'+eur(x[1])+' <small>'+p.toFixed(0)+' %</small></b></div><div class="hbt"><i style="width:'+Math.max(2,x[1]/mx*100).toFixed(1)+'%;background:var('+col+')"></i></div></div>'}).join('');
+}
+function potList(d){
+ var P=[],rnd=function(n){return Math.round(n/10)*10};
+ if(d.lapsed.length&&d.avgVis>0)P.push({v:d.lapsed.length*d.avgVis,t:'📞 Kundinnen zurückholen',x:d.lapsed.length+' Kundin'+(d.lapsed.length===1?'':'nen')+' war'+(d.lapsed.length===1?'':'en')+' deutlich länger nicht da als sonst (z. B. '+esc(d.lapsed.slice(0,3).map(function(o){return o.name.split(' ')[0]}).join(', '))+'). Ein Besuch jeder dieser Kundinnen bringt etwa <b>'+eur0(d.lapsed.length*d.avgVis)+'</b>.',a:['Kundenliste','go(\'kd\')']});
+ var serv=d.inc-(d.src['Network Marketing']||0);
+ if(serv>200)P.push({v:(d.cur?serv/d.f:serv)*0.05,t:'💶 Preise um 5 % anpassen',x:'Auf deine Behandlungen hochgerechnet bringt das etwa <b>'+eur0((d.cur?serv/d.f:serv)*0.05)+'</b> mehr im Jahr (netto), bei gleich vielen Terminen.'});
+ if(d.vis>=10)P.push({v:d.avgVis*48,t:'📅 Ein Termin mehr pro Woche',x:'Bei durchschnittlich '+eur(d.avgVis)+' je Besuch sind das etwa <b>'+eur0(d.avgVis*48)+'</b> im Jahr (48 Arbeitswochen).'});
+ if(d.odSum>0)P.push({v:d.odSum,t:'⏰ Überfällige Rechnungen einfordern',x:d.od.length+' Rechnung'+(d.od.length===1?'':'en')+' mit zusammen <b>'+eur(d.odSum)+'</b> sind überfällig. Eine freundliche Zahlungserinnerung hilft meist.',a:['Rechnungen','go(\'inv\')']});
+ if(d.nb.length){var nbs=sum(d.nb,function(e){return e.a});P.push({v:nbs*0.3,t:'🧾 Fehlende Belege nachreichen',x:d.nb.length+' Ausgabe'+(d.nb.length===1?'':'n')+' über '+eur(nbs)+' ohne Beleg. Ohne Beleg erkennt das Finanzamt Betriebsausgabe'+(d.R?' und Vorsteuer':'')+' oft nicht an.',a:['Berichte','go(\'rep\')']})}
+ if(d.ppfee>5)P.push({v:d.cur?d.ppfee/d.f:d.ppfee,t:'💳 Zahlungsgebühren senken',x:'PayPal-Gebühren '+d.y+': <b>'+eur(d.ppfee)+'</b>'+(d.cur?' (hochgerechnet '+eur0(d.ppfee/d.f)+' im Jahr)':'')+'. Bei Stammkundinnen Überweisung oder Bargeld anbieten spart diese Kosten.'});
+ Object.keys(d.cat).forEach(function(k){var a=d.cat[k],b=d.catPrev[k]||0;if(b>50&&a>b*1.25&&a-b>50)P.push({v:a-b,t:'📈 '+esc(k)+' gestiegen',x:'Bis heute '+eur(a)+' statt '+eur(b)+' im gleichen Zeitraum des Vorjahres (+'+((a/b-1)*100).toFixed(0)+' %). Lohnt sich ein Preisvergleich oder Sammelbestellung?'})});
+ if(d.fixm>0)P.push({v:d.fixm*12*0.1,t:'🏠 Fixkosten prüfen',x:'Fixkosten '+eur(d.fixm)+' im Monat = <b>'+eur0(d.fixm*12)+'</b> im Jahr. Schon 10 % weniger (z. B. Versicherungen oder Verträge vergleichen) sparen etwa '+eur0(d.fixm*12*0.1)+' jährlich.',a:['Fixkosten','goTo(\'set:f\')']});
+ var wdn=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],wi=[1,2,3,4,5,6].filter(function(i){return d.wdn[i]>0});
+ if(d.vis>=20&&wi.length>=3){var lo=wi.sort(function(a,b){return d.wd[a]-d.wd[b]})[0],hi=wi[wi.length-1],tot=sum(d.wd,function(x){return x});P.push({v:d.avgVis*12,t:'🗓 Schwächster Tag: '+wdn[lo],x:'Am '+wdn[lo]+' machst du nur '+(d.wd[lo]/tot*100).toFixed(0)+' % des Umsatzes ('+wdn[hi]+': '+(d.wd[hi]/tot*100).toFixed(0)+' %). Eine Aktion an diesem Tag (z. B. Stammkunden-Termin) füllt Lücken.'})}
+ P.sort(function(a,b){return b.v-a.v});
+ return P;
+}
+VIEWS.dash=function(){
+ var d=dashData(YEAR),c=d.c,h='<h1>Dashboard</h1>'+yearBar();
+ h+='<div class="hero'+(c.short?' bad':'')+'" style="cursor:pointer" onclick="go(\'home\')" role="button"><div class="t">PRIVAT VERFÜGBAR</div><div class="v">'+eur(c.avail)+'</div><small class="note" style="margin:0">Tippen für die genaue Verteilung</small></div>';
+ h+=feedCard();
+ var pv=d.prev,prof=d.profit;
+ h+='<h2>Kennzahlen '+d.y+(d.cur?' (bis heute)':'')+'</h2><div class="kpis">'+
+  kpi(d.R?'Umsatz netto':'Umsatz',eur(d.inc),dPct(d.inc,pv.i))+
+  kpi('Gewinn',eur(prof),dPct(prof,d.pp),prof<0?'r':'g')+
+  kpi('Ausgaben',eur(d.ex),dPct(d.ex,pv.e,1))+
+  kpi('Gewinnmarge',d.inc>0?d.margin.toFixed(0)+' %':'–','vom Umsatz bleibt übrig')+
+  kpi('Ø pro Monat',eur(d.inc/(d.cur?Math.max(1,+today().slice(5,7)):12)),'Umsatz')+
+  kpi('Offene Rechnungen',eur(d.openSum),d.openInv.length?(d.openInv.length+' offen'+(d.od.length?', <span class="r" style="font-weight:700">'+d.od.length+' überfällig</span>':'')):'keine',d.od.length?'r':'')+
+  kpi('Steuerrücklage',c.missT>0.005?eur(c.missT)+' fehlt':'vollständig',c.missT>0.005?'jetzt überweisen':'alles zurückgelegt',c.missT>0.005?'o':'g')+
+  kpi('Kontostand gesamt',eur(c.bal),'Bank, Bar, PayPal')+'</div>';
+ h+='<div class="card"><b>Einnahmen und Ausgaben je Monat ('+(d.R?'netto':'brutto')+')</b><div class="lgd"><span><i style="background:var(--cin)"></i>Einnahmen</span><span><i style="background:var(--cex)"></i>Ausgaben</span></div>'+dashChart(d)+'<p class="note" id="dtip" style="min-height:1.3em">Monat antippen für die genauen Werte.</p><details><summary class="note">Tabelle anzeigen</summary><div class="sc"><table><tr><th>Monat</th><th>Einnahmen</th><th>Ausgaben</th><th>Gewinn</th></tr>'+d.M.map(function(m,i){return '<tr><td>'+MONN[i]+'</td><td>'+eur(m.i)+'</td><td>'+eur(m.e)+'</td><td class="'+(m.i-m.e<0?'r':'')+'">'+eur(m.i-m.e)+'</td></tr>'}).join('')+'</table></div></details></div>';
+ h+='<h2>Zu erledigen</h2>'+ampel()+homeExtra(1)+setupCard();
+ if(d.cur&&d.f>0.08&&d.inc>0){var kl=S.set.vat==='klein',t=tp(d.y),pe=Math.max(0,d.projProfit)*t.est/100;
+  h+='<div class="card"><b>Prognose für das ganze Jahr '+d.y+'</b><p class="note" style="margin:4px 0 6px">Hochrechnung aus den ersten '+Math.round(d.f*365)+' Tagen. Je später im Jahr, desto genauer.</p>'+row('Umsatz (hochgerechnet)',eur(d.projInc))+row('Gewinn (hochgerechnet)',eur(d.projProfit),d.projProfit<0?'r':'g')+row('Einkommensteuer-Rücklage (Planwert '+String(t.est).replace('.',',')+' %)',eur(pe),'o');
+  if(kl){var p1=d.projGross/t.ku2*100;h+='<p style="margin:10px 0 4px"><b>Kleinunternehmergrenze</b></p><div class="hbt"><i style="width:'+Math.min(100,d.gross/t.ku2*100).toFixed(1)+'%;background:var(--'+(d.projGross>t.ku1?'orange':'green')+')"></i></div><p class="note">Bisher '+eur(d.gross)+', hochgerechnet '+eur0(d.projGross)+'. Grenze Vorjahr '+eur0(t.ku1)+', laufendes Jahr '+eur0(t.ku2)+'.'+(d.projGross>t.ku1?' <b class="o">Die Hochrechnung liegt über '+eur0(t.ku1)+': Für '+(+d.y+1)+' entfällt dann voraussichtlich die Kleinunternehmerregelung. Bitte mit der Steuerberatung sprechen.</b>':'')+'</p>'}
+  h+='</div>'}
+ var P=potList(d);
+ h+='<h2>Potenziale</h2><div class="card">'+(P.length?'<p class="note" style="margin-top:0">Automatisch aus deinen Zahlen berechnet, sortiert nach dem geschätzten Betrag. Schätzungen, keine Garantie.</p>'+(function(){var f=function(x){return '<div class="pot"><b>'+x.t+'</b><p>'+x.x+'</p>'+(x.a?'<button class="sec sm" onclick="'+x.a[1]+'">'+x.a[0]+' öffnen</button>':'')+'</div>'};return P.slice(0,5).map(f).join('')+(P.length>5?'<details><summary class="note">'+(P.length-5)+' weitere Hinweise anzeigen</summary>'+P.slice(5).map(f).join('')+'</details>':'')})():'<p class="note">Sobald genug Einnahmen und Ausgaben gebucht sind, zeigt die App hier, wo du wachsen oder sparen kannst.</p>')+'</div>';
+ h+='<h2>Woher das Geld kommt</h2><div class="card"><b>Umsatz nach Bereich</b>'+hbars(d.src,d.inc,'--cin')+'</div>';
+ h+='<div class="card"><b>Ausgaben nach Kategorie</b>'+hbars(d.cat,d.ex-0,'--cex',6)+'</div>';
+ var pt=sum(Object.keys(d.pay),function(k){return d.pay[k]});
+ h+='<div class="card"><b>Zahlungsarten (brutto)</b>'+hbars(d.pay,pt,'--cin',5)+'</div>';
+ var wdn=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],wo={},wt=0;[1,2,3,4,5,6,0].forEach(function(i){if(d.wd[i]>0){wo[wdn[i]]=d.wd[i];wt+=d.wd[i]}});
+ h+='<h2>Kundinnen</h2><div class="kpis">'+kpi('Kundinnen gesamt',String(d.cust))+kpi('Aktiv',String(d.act),'Besuch in den letzten 90 Tagen')+kpi('Neu in '+d.y,String(d.nw))+kpi('Stammkundinnen',String(d.stamm),'3 und mehr Besuche in 12 Monaten')+kpi('Ø je Besuch',eur(d.avgVis),d.vis+' Besuche '+d.y)+kpi('Länger nicht da',String(d.lapsed.length),d.lapsed.length?'siehe Potenziale':'alles gut',d.lapsed.length?'o':'')+'</div>';
+ var top=custAll().map(function(o){return [o.name,sum(o.v.filter(function(x){return x.d.slice(0,4)===d.y}),function(x){return x.a})]}).filter(function(x){return x[1]>0}).sort(function(a,b){return b[1]-a[1]}).slice(0,5),to={};top.forEach(function(x){to[x[0]]=x[1]});
+ h+='<div class="card"><b>Top 5 Kundinnen '+d.y+' (brutto)</b>'+hbars(to,sum(top,function(x){return x[1]}),'--cin',5)+'</div>';
+ h+='<div class="card"><b>Umsatz nach Wochentag</b>'+hbars(wo,wt,'--cin',7)+'</div>';
+ h+='<div class="btns"><button class="gr" onclick="go(\'inc\')">Neue Einnahme</button><button class="or" onclick="go(\'exp\')">Neue Ausgabe</button></div><button class="sec" onclick="go(\'rep\')">Alle Berichte und Export</button>';
+ h+='<div id="cl" class="hint" style="margin-top:14px;font-size:12px"></div><p class="note">Alle Werte '+(d.R?'netto (ohne Umsatzsteuer) ':'')+'nach Buchungsdatum, Gewinn wie in der Einnahmen-Überschuss-Rechnung der App. Planungswerte, keine Steuerberatung.</p>';
+ return h;
+};
+
+/* ===== Einrichtungsassistent beim ersten Start ===== */
+var WZ=0;
+function wizNeeded(){if(S.set.wiz)return false;try{if(localStorage.getItem('gv_nowiz')){S.set.wiz=1;return false}}catch(e){}if(S.inc.length||S.exp.length||S.inv.length||(S.set.co&&S.set.co.name)){S.set.wiz=1;return false}return true}
+function wizIn(k,l,ph,t){var v=k.indexOf('co.')===0?(S.set.co[k.slice(3)]||''):(S.set[k]!=null&&S.set[k]!==0?S.set[k]:'');return fld(l,'<input data-wk="'+k+'"'+(t?' inputmode="decimal"':'')+' placeholder="'+(ph||'')+'" value="'+esc(String(v).replace('.',t?',':'.'))+'">')}
+function wizSave(){document.querySelectorAll('[data-wk]').forEach(function(e){var k=e.dataset.wk,v=e.value.trim();if(k.indexOf('co.')===0)S.set.co[k.slice(3)]=v;else if(v===''&&e.tagName==='INPUT')return;else if(e.dataset.wt==='s')S.set[k]=v;else S.set[k]=p(v)});save()}
+function wizGo(n){wizSave();if(n>4){S.set.wiz=1;save();autoBkk();toast('Einrichtung abgeschlossen');hist=['dash'];hp=0;tab='dash';draw();return}WZ=n;draw()}
+VIEWS.wiz=function(){
+ var st=['Willkommen','Dein Betrieb','Steuern','Startwerte','Feste Kosten'],h='<div class="wzh">'+st.map(function(x,i){return '<span class="'+(i===WZ?'on':i<WZ?'ok':'')+'">'+(i<WZ?'✓':i+1)+'</span>'}).join('')+'</div><h1>'+st[WZ]+'</h1>';
+ if(WZ===0)h+='<p>Damit das Dashboard von Anfang an stimmt, trägst du einmal die wichtigsten Angaben ein. Das dauert etwa 3 Minuten. Alles lässt sich später unter Einstellungen ändern.</p><div class="card">'+row('1. Dein Betrieb','Name, Anschrift')+row('2. Steuern','Kleinunternehmer, Steuersätze')+row('3. Startwerte','Kontostände')+row('4. Feste Kosten','Krankenkasse, Reserve')+'</div><p class="note">Du hast schon eine Sicherung? Dann unter „Überspringen“ und danach Einstellungen → Daten → „Sicherung einlesen“.</p>';
+ if(WZ===1)h+=wizIn('co.name','Name des Betriebs (wie auf der Rechnung)','z. B. Beauty Studio Jelena')+wizIn('co.owner','Inhaberin','Vor- und Nachname')+wizIn('co.street','Straße und Hausnummer')+wizIn('co.city','PLZ und Ort','12345 Musterstadt')+wizIn('co.stnr','Steuernummer','vom Finanzamt')+wizIn('co.mail','E-Mail (optional)')+wizIn('co.phone','Telefon (optional)');
+ if(WZ===2)h+=fld('Umsatzsteuer','<select data-wk="vat" data-wt="s"><option value="klein"'+(S.set.vat==='klein'?' selected':'')+'>Kleinunternehmerin (§ 19 UStG, keine Umsatzsteuer)</option><option value="regel"'+(S.set.vat==='regel'?' selected':'')+'>Regelbesteuerung (19 % Umsatzsteuer)</option></select>')+'<p class="note">Im Zweifel steht das im Fragebogen zur steuerlichen Erfassung oder fragst du die Steuerberatung.</p>'+wizIn('est','Einkommensteuer-Rücklage in % vom Gewinn','z. B. 20',1)+'<p class="note">Planwert für die Rücklage. Ohne Angabe nimmt die App 18 %.</p>'+fld('Gewerbesteuer','<select data-wk="gew"><option value="1"'+(S.set.gew?' selected':'')+'>Ja, Gewerbebetrieb</option><option value="0"'+(!S.set.gew?' selected':'')+'>Nein</option></select>')+wizIn('heb','Hebesatz der Gemeinde in %','z. B. 400',1);
+ if(WZ===3)h+=wizIn('sy','Ab welchem Jahr nutzt du die App?','z. B. '+today().slice(0,4),1)+wizIn('gk','Kontostand Geschäftskonto am Start (€)','0,00',1)+wizIn('kasse0','Bargeld in der Kasse am Start (€)','0,00',1)+wizIn('pp0','PayPal-Guthaben am Start (€)','0,00',1)+'<p class="note">Schon zurückgelegtes Geld für Steuern trägst du später unter Reserve ein.</p>';
+ if(WZ===4)h+=wizIn('bkk','Krankenkasse pro Monat (€)','0,00',1)+wizIn('bkd','Abbuchungstag im Monat (1 bis 28)','1',1)+wizIn('res','Betriebskostenreserve (€)','z. B. 500',1)+'<p class="note">Weitere Fixkosten (Miete, Versicherung, Handy) legst du unter Einstellungen → Fixkosten an. Danach zeigt dir das Dashboard alles auf einen Blick.</p>';
+ h+='<div class="btns" style="margin-top:16px">'+(WZ>0?'<button class="sec" onclick="wizGo('+(WZ-1)+')">Zurück</button>':'<button class="sec" onclick="S.set.wiz=1;save();go(\'dash\')">Überspringen</button>')+'<button class="gr" onclick="wizGo('+(WZ+1)+')">'+(WZ===4?'Fertig: zum Dashboard':'Weiter')+'</button></div>';
+ return h;
+};
+
 VIEWS.home=function(){
  var c=calc(S),m=today().slice(0,7);
  var mi=sum(S.inc.filter(function(e){return e.d.slice(0,7)===m}),function(e){return e.a});
@@ -393,7 +527,7 @@ function tpSave(){
 }
 
 /* ===== Info & Rechtliches ===== */
-var APPV='43';
+var APPV='44';
 /* Für eine veröffentlichte Version (App Store, Google Play, Webseite) hier die Anbieterangaben eintragen: */
 
 function infoSec(t,body,open){return '<details class="card"'+(open?' open':'')+'><summary><b>'+t+'</b></summary><div class="note" style="color:var(--tx);font-size:14px;line-height:1.5">'+body+'</div></details>'}
@@ -1177,7 +1311,7 @@ function feedAdd(list){if(!list.length)return;var now=Date.now();list.forEach(fu
 function fdt(t){return new Date(t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}
 function feedCard(){
  if(!SA)return '';var f=feedGet(),s=feedSeen(),n=f.filter(function(x){return (x.r||0)>s}).length;if(!n)return '';var x=f[0];
- return '<div class="card" style="cursor:pointer;border-left:4px solid var(--g)" onclick="feedOpen()" role="button" aria-label="Änderungen von anderen Geräten ansehen"><b>🔄 '+n+(n===1?' Änderung':' Änderungen')+' von '+esc(x.d)+(f.slice(0,n).some(function(y){return y.d!==x.d})?' und weiteren Geräten':'')+'</b><br><small>'+esc(fdt(x.t))+' · '+esc(x.w)+' ('+esc(x.a)+')</small><br><small class="note">Tippen zum Ansehen</small></div>';
+ return '<div class="card" style="cursor:pointer;border-left:4px solid var(--green)" onclick="feedOpen()" role="button" aria-label="Änderungen von anderen Geräten ansehen"><b>🔄 '+n+(n===1?' Änderung':' Änderungen')+' von '+esc(x.d)+(f.slice(0,n).some(function(y){return y.d!==x.d})?' und weiteren Geräten':'')+'</b><br><small>'+esc(fdt(x.t))+' · '+esc(x.w)+' ('+esc(x.a)+')</small><br><small class="note">Tippen zum Ansehen</small></div>';
 }
 function feedOpen(){
  var f=feedGet(),s=feedSeen(),o=document.createElement('div');o.id='fdw';o.setAttribute('role','dialog');o.setAttribute('aria-label','Änderungen von anderen Geräten');
@@ -1503,6 +1637,7 @@ function appInfo(){
 }
 
 function start(){
+ if(wizNeeded()){tab='wiz';hist=['wiz'];hp=0}
  GD.snap=null;gdTrack();autoBkk();autoFx();draw();termsCheck();cloudPull();gdTokLoad();gdKick(1200);
  $('app').addEventListener('input',function(e){if(e.target.classList)e.target.classList.remove('ai')});
  $('app').addEventListener('change',function(e){if(e.target.classList)e.target.classList.remove('ai')});
@@ -2189,21 +2324,21 @@ function remTxt(v){
  var s=invStat(v);return 'Guten Tag '+(v.cn||'')+',\n\nich möchte dich freundlich an die Rechnung '+v.no+' vom '+dt(v.d)+' über '+eur(v.gross)+' erinnern. Sie war am '+dt(addDays(v.d,v.days||14))+' fällig. Falls die Zahlung bereits unterwegs ist, ist diese Nachricht hinfällig.\n\nVielen Dank und liebe Grüße'+(S.set.co&&S.set.co.owner?'\n'+S.set.co.owner:'');
 }
 function remCopy(i){var v=byId(S.inv,i);if(!v)return;var t=remTxt(v);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Erinnerungstext kopiert')},function(){showText(t)});else showText(t)}
-function homeExtra(){
+function homeExtra(dsh){
  var h='',c0=calc(S);
  if(S.set.vat==='klein'){var ys=sum(S.inc.filter(function(e){return e.d.slice(0,4)===String(YEAR)}),function(e){return e.a});if(ys>=tp(YEAR).ku1*0.8)h+='<div class="'+(ys>=tp(YEAR).ku2?'warn':'hint')+'">Kleinunternehmerregelung: Dein Umsatz '+YEAR+' liegt bei '+eur(ys)+'. Nach meinem Kenntnisstand (§ 19 UStG) gilt sie nur bei höchstens '+eur(tp(YEAR).ku1)+' Umsatz im Vorjahr und höchstens '+eur(tp(YEAR).ku2)+' im laufenden Jahr. Sprich bitte rechtzeitig mit dem Steuerberater.</div>'}
  if(c0.ks<-0.005)h+='<div class="warn">Das Bargeld im Kassenbuch ist negativ ('+eur(c0.ks)+'). Es fehlen Bareinnahmen oder Einzahlungen. Prüfe unter Konten.</div>';
  if(S.inc.length+S.exp.length+S.inv.length>0&&(!S.set.lastBk||daysAgo(S.set.lastBk)>=14))
   h+='<div class="warn">Sicherung überfällig: '+(S.set.lastBk?'Die letzte ist '+daysAgo(S.set.lastBk)+' Tage her.':'Es wurde noch keine erstellt.')+' Deine Daten liegen nur auf diesem Gerät.<br><button class="sec sm" style="margin-top:8px" onclick="goTo(\'set:d\')">Jetzt sichern</button></div>';
  var op=S.inv.filter(function(v){var k=invStat(v).key;return k==='offen'||k==='ueberfaellig'});
- if(op.length){
+ if(op.length&&!dsh){
   var osum=0,od=0,os=0;op.forEach(function(v){osum+=v.gross;if(invStat(v).key==='ueberfaellig'){od++;os+=v.gross}});
   h+='<div class="card"><b>Offene Rechnungen</b>'+row(op.length+' offen',eur(osum),'o')+(od?row(od+' überfällig',eur(os),'r'):'')+(od?'<button class="sec sm" style="margin-top:8px;margin-right:8px" onclick="invMahn(\''+firstOver(op)+'\')">Mahntext kopieren</button>':'')+'<button class="sec sm" style="margin-top:8px" onclick="INVF.st=\''+(od?'ueberfaellig':'offen')+'\';go(\'inv\');setTimeout(function(){var e=$(\'invl\');if(e)e.scrollIntoView()},50)">Anzeigen</button></div>';
  }
  if(+today().slice(5,7)<=3&&!tp(YEAR).ok)h+='<div class="hint">Neues Jahr: Bitte die <b>Steuerwerte '+YEAR+'</b> prüfen (Einkommensteuer-Satz, Hebesatz, Grenzen). <button class="sec sm" style="margin-top:8px" onclick="TPO=true;goTo(\'set:t\')">Steuerwerte öffnen</button></div>';
  h+=apHome()+kdDueCard();
  h+=taxDates();
- h+=cloudLine();setTimeout(cloudStat,0);
+ if(!dsh)h+=cloudLine();setTimeout(cloudStat,0);
  return h;
 }
 
@@ -2580,7 +2715,7 @@ function cloudNow(){
 }
 function cloudLine(){return feedCard()+'<div id="cl" class="hint" style="margin-top:14px;font-size:12px"></div>'}
 
-var MAIN=['home','inc','exp','inv'];
+var MAIN=['dash','inc','exp','inv'];
 function navDraw(){
  var m=TABS.filter(function(t){return MAIN.indexOf(t[0])>-1});
  $('nav').innerHTML=m.map(function(t){return '<button class="'+(t[0]===tab?'on':'')+'" onclick="moreClose();go(\''+t[0]+'\')"><i>'+t[1]+'</i>'+t[2]+'</button>'}).join('')+'<button id="nmore" class="'+(MAIN.indexOf(tab)<0?'on':'')+'" onclick="moreOpen()" aria-haspopup="dialog"><i>☰</i>Mehr</button>';
@@ -2588,7 +2723,7 @@ function navDraw(){
 function moreClose(){var e=$('mo');if(e)e.remove()}
 function moreOpen(){
  if($('mo')){moreClose();return}
- var L=[['kd','👥','Kundinnen'],['wd','👛','Privat'],['acc','💶','Konten'],['res','🏦','Reserve'],['rep','📊','Berichte'],['set','⚙️','Einstellungen'],['info','ℹ️','Info & Recht']];
+ var L=[['home','🏠','Verteilung'],['kd','👥','Kundinnen'],['wd','👛','Privat'],['acc','💶','Konten'],['res','🏦','Reserve'],['rep','📊','Berichte'],['set','⚙️','Einstellungen'],['info','ℹ️','Info & Recht']];
  var d=document.createElement('div');d.id='mo';d.setAttribute('role','dialog');
  d.innerHTML='<div class="mob" onclick="moreClose()"></div><div class="mos"><div class="mog">'+L.map(function(t){return '<button class="'+(t[0]===tab?'on':'')+'" onclick="moreClose();go(\''+t[0]+'\')"><i>'+t[1]+'</i>'+t[2]+'</button>'}).join('')+'</div></div>';
  document.body.appendChild(d);
@@ -2613,7 +2748,7 @@ function draw(){
  if(tab==='exp')attRender();
  if(tab==='inc'&&!EDIT)incSrc();
  if(tab==='set')stMeter();
- $('nav').style.display=(tab==='print'||tab==='invp')?'none':'flex';
+ $('nav').style.display=(tab==='print'||tab==='invp'||tab==='wiz')?'none':'flex';
  navDraw();
  lsAll();
  thLoad();
