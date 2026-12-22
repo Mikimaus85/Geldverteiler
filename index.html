@@ -148,6 +148,14 @@ button.rd{background:var(--red,#c8402f);color:#fff}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:340px){.btns{grid-template-columns:1fr!important}.row,.hb,.bk{flex-wrap:wrap}main button{white-space:normal;max-width:100%}}
 @media (orientation:landscape) and (max-height:540px){#toast{bottom:calc(52px + env(safe-area-inset-bottom,0px))}.ovl .card,#cfm .card{max-height:92vh}}
+
+/* V48 Bank-Import */
+.bkup{display:block;text-align:center;padding:14px;border-radius:12px;font-weight:700;cursor:pointer;border:1.5px dashed var(--green);color:var(--green);background:var(--gbg)}
+.bkr{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.bkr:first-child{border-top:0}.bku{background:linear-gradient(90deg,rgba(224,138,30,.10),transparent 60%)}.bkoff{opacity:.55}
+.bkc{flex:none;padding-top:2px}.bkc input{width:22px;height:22px}.bkm{flex:1;min-width:0}.bkh{display:flex;justify-content:space-between;gap:8px}.bkh span{min-width:0;overflow-wrap:anywhere}.bkh b{white-space:nowrap}
+.bkp{display:block;color:var(--mut);overflow-wrap:anywhere;margin:2px 0}.bksel{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.bksel select{flex:1 1 140px;min-width:0;padding:8px;font-size:14px}
+#bkl{background:var(--card);border-radius:14px;padding:4px 12px;border:1px solid var(--line)}.bkgo{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:5;display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:10px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 -4px 16px rgba(0,0,0,.10)}.bkgo button{margin:0}
+@media (orientation:landscape) and (max-height:540px){.bkgo{position:static}}
 </style>
 <script>(function(){var sa=!(window.claude&&window.claude.use),C='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',L=sa?['jspdf.umd.min.js']:[C],i=0;
 function nx(){if(i>=L.length)return;var s=document.createElement('script');s.src=L[i++];s.onerror=function(){s.remove();nx()};document.head.appendChild(s)}nx();
@@ -463,6 +471,7 @@ function hintList(){var t=today(),R=S.set.vat==='regel',L=[],m=+t.slice(5,7),y=+
   L.push(['🧾','Umsatzsteuer-Voranmeldung '+lab+' bis '+dt(due),'Über ELSTER oder die Steuerberatung. Zahlen dazu: Mehr → Berichte → Umsatzsteuer-Übersicht. Mit Dauerfristverlängerung einen Monat später.','rep'])}}}
  var est=nextDates(['03-10','06-10','09-10','12-10'],t,1)[0];if(est&&in21(est))L.push(['🏦','Einkommensteuer-Vorauszahlung am '+dt(est),'Nur wenn das Finanzamt Vorauszahlungen festgesetzt hat. Betrag aus der Rücklage überweisen und unter Mehr → Reserve als Steuerzahlung buchen.','res']);
  if(S.set.gew){var gw=nextDates(['02-15','05-15','08-15','11-15'],t,1)[0];if(gw&&in21(gw))L.push(['🏛️','Gewerbesteuer-Vorauszahlung am '+dt(gw),'Nur wenn die Gemeinde Vorauszahlungen festgesetzt hat. Danach als Steuerzahlung buchen.','res'])}
+ if(S.set.bankSaldo&&daysAgo(S.set.bankSaldo.at)>=14)L.push(['🏛️','Bankumsätze einlesen','Der letzte Bank-Import ist '+daysAgo(S.set.bankSaldo.at)+' Tage her. CSV aus dem Online-Banking hochladen, dann sind Kontostand und Buchungen wieder aktuell.','bank']);
  if(m===12)L.push(['📅','Jahresende vorbereiten','Alle Belege vollständig? Bargeld zählen und Kassenbestand abgleichen (Mehr → Konten). Anschaffungen vor dem 31.12. mindern den Gewinn noch in diesem Jahr.','acc']);
  if(m===1)L.push(['📦','Neues Jahr: Unterlagen für '+(y-1)+' abschließen','Jahrespaket für die Steuerberatung erstellen (Mehr → Berichte → Jahr '+(y-1)+'), Protokoll '+(y-1)+' sichern, Steuerwerte für '+y+' prüfen (Einstellungen → Steuern).','rep']);
  var oy=y-11,ho=S.inc.concat(S.exp).some(function(e){return e.d&&+e.d.slice(0,4)<=oy});if(ho)L.push(['🗂️','Alte Daten dürfen gelöscht werden','Buchungen bis '+oy+' sind über die Aufbewahrungsfrist hinaus (§ 147 AO). Bereinigung unter Einstellungen → Daten.','set']);
@@ -503,6 +512,162 @@ function findList(){var q=FQ.toLowerCase().trim();if(q.length<2)return '<p class
  var ws=q.split(/\s+/),R=findHay().filter(function(o){return ws.every(function(w){return o.h.indexOf(w)>-1})}),n=R.length;
  if(!n)return '<p class="note">Nichts gefunden.</p>';
  return '<p class="note">'+n+' Treffer'+(n>80?' – die neuesten 80':'')+'</p>'+R.slice(0,80).map(function(o){return '<div class="bk fnd" onclick="'+esc(o.go)+'"><span><small>'+o.k+(o.d?' · '+dt(o.d):'')+'</small><br>'+esc(o.x)+'</span>'+(o.a!=null?'<b>'+eur(o.a)+'</b>':'')+'</div>'}).join('')}
+
+/* ===== V48: Bankumsätze (CSV) einlesen, abgleichen, übernehmen ===== */
+var BKI=null;
+function bkNorm(s){return String(s||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'')}
+function bkDecode(buf){try{return new TextDecoder('utf-8',{fatal:true}).decode(buf).replace(/^\uFEFF/,'')}catch(e){try{return new TextDecoder('windows-1252').decode(buf)}catch(e2){return new TextDecoder('iso-8859-1').decode(buf)}}}
+function bkSplit(txt,dl){var R=[],row=[],f='',q=false;for(var i=0;i<txt.length;i++){var c=txt[i];if(q){if(c==='"'){if(txt[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===dl){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&txt[i+1]==='\n')i++;row.push(f);R.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);R.push(row)}return R.filter(function(r){return r.some(function(x){return String(x).trim()!==''})})}
+function bkNum(s){s=String(s||'').trim().replace(/\s|€|EUR/gi,'');if(!s)return null;var neg=/^-|-$/.test(s)||/^\(.*\)$/.test(s);s=s.replace(/[-+()]/g,'');if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');else if(/\.\d{1,2}$/.test(s))s=s.replace(/,/g,'');else s=s.replace(/[.,]/g,'');var v=parseFloat(s);if(isNaN(v))return null;return neg?-v:v}
+function bkDate(s){s=String(s||'').trim();var m=/^(\d{1,2})\.(\d{1,2})\.(\d{2,4})$/.exec(s);if(m){var y=m[3].length===2?'20'+m[3]:m[3];return y+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2)}m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);if(m)return m[1]+'-'+m[2]+'-'+m[3];return null}
+function bkHash(s){var h=5381,h2=52711;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);h=(h*33)^c;h2=(h2*31)^c}return (h>>>0).toString(36)+(h2>>>0).toString(36)}
+var BKCOL={d:['buchungstag','buchungsdatum','datum','buchung'],v:['valutadatum','valuta','wertstellung','wertstellungsdatum'],a:['betrag','umsatz','betrageur','umsatzineur','betragineur','betrag€'],sh:['sollhaben','sh'],so:['soll','belastung','ausgang','lastschrift'],ha:['haben','gutschrift','eingang'],n:['namezahlungsbeteiligter','auftraggeberzahlungsempfaenger','beguenstigterzahlungspflichtiger','zahlungsempfaengerauftraggeber','empfaengerzahlungspflichtiger','zahlungsbeteiligter','empfaenger','zahlungsempfaenger','auftraggeber','name','gegenkonto'],i:['ibanzahlungsbeteiligter','kontonummeriban','ibangegenkonto','iban','kontonummer'],p:['verwendungszweck','vorgangverwendungszweck','buchungsinformation','beschreibung','verwendung'],t:['buchungstext','umsatzart','vorgang','transaktionsart','art'],s:['saldonachbuchung','saldo','kontostand','neuersaldo'],o:['ibanauftragskonto','auftragskonto','eigeneiban','kontoiban']};
+function bkParse(txt,fname){
+ var first=txt.split(/\r?\n/).slice(0,40).join('\n'),cnt=function(c){return (first.match(new RegExp(c==='|'?'\\|':c,'g'))||[]).length},dl=[';','\t',','].sort(function(a,b){return cnt(b)-cnt(a)})[0];
+ var R=bkSplit(txt,dl),hi=-1,map={},endSaldo=null,endSaldoD=null,ownHdr='';
+ for(var r=0;r<Math.min(R.length,40);r++){var H=R[r].map(bkNorm),m={};
+  Object.keys(BKCOL).forEach(function(k){for(var j=0;j<BKCOL[k].length;j++){var ix=H.indexOf(BKCOL[k][j]);if(ix>-1&&Object.keys(m).map(function(x){return m[x]}).indexOf(ix)<0){m[k]=ix;break}}});
+  if(m.d===undefined||m.a===undefined){['d','a','n','p','s'].forEach(function(k){if(m[k]!==undefined)return;for(var j=0;j<BKCOL[k].length;j++){var kw=BKCOL[k][j];if(kw.length<4)continue;var ix=H.findIndex(function(h,hx){return h.indexOf(kw)>-1&&Object.keys(m).map(function(x){return m[x]}).indexOf(hx)<0&&!(k==='d'&&/valuta|wert/.test(h))});if(ix>-1){m[k]=ix;break}}})}
+  if(H.indexOf('empfaengerzahlungspflichtiger')>-1&&H.indexOf('auftraggeberzahlungsempfaenger')>-1)m.n=H.indexOf('empfaengerzahlungspflichtiger');
+  if(m.d!==undefined&&(m.a!==undefined||m.so!==undefined||m.ha!==undefined)){hi=r;map=m;break}
+  var line=R[r].join(' ');var ib=/\b(DE\d{20})\b/.exec(line.replace(/\s/g,''));if(ib&&!ownHdr)ownHdr=ib[1]}
+ if(hi<0)return {err:'In der Datei wurde keine Kopfzeile mit Buchungstag und Betrag gefunden. Bitte die Umsätze im Online-Banking als CSV exportieren.'};
+ var rows=[],seen={};
+ for(var r2=hi+1;r2<R.length;r2++){var x=R[r2],g=function(k){return map[k]===undefined?'':String(x[map[k]]==null?'':x[map[k]]).trim()};
+  var d=bkDate(g('d'))||bkDate(g('v')),a=null;
+  if(map.a!==undefined){a=bkNum(g('a'));var sh=(map.sh!==undefined?g('sh'):String(x[map.a+1]||'')).trim().toUpperCase();if(a!==null&&sh==='S'&&a>0)a=-a}
+  else{var so=bkNum(g('so')),ha=bkNum(g('ha'));if(so)a=-Math.abs(so);else if(ha)a=Math.abs(ha)}
+  var lineTxt=x.join(' ');
+  if(/endsaldo|schlusssaldo|kontostand am|neuer kontostand/i.test(lineTxt)){var vals=x.map(bkNum).filter(function(v){return v!==null});if(vals.length){var v=vals[vals.length-1];if(/(^|;)\s*S\s*(;|$)/.test(x.join(';')))v=-Math.abs(v);endSaldo=v;var dd=x.map(bkDate).filter(Boolean);endSaldoD=dd[dd.length-1]||null}continue}
+  if(!d||a===null||Math.abs(a)<0.005)continue;
+  var o={d:d,a:Math.round(a*100)/100,n:g('n'),i:g('i').replace(/\s/g,''),p:g('p').replace(/\s+/g,' '),t:g('t'),sal:map.s!==undefined?bkNum(g('s')):null,o:(g('o')||ownHdr).replace(/\s/g,''),ix:r2};
+  if(!o.n&&o.p){var mm=/^([^0-9]{3,40}?)(\s{2,}|\/|,|$)/.exec(o.p);if(mm)o.n=mm[1].trim()}
+  var base=[o.o,o.d,o.a.toFixed(2),bkNorm(o.n),bkNorm(o.p).slice(0,80),o.sal==null?'':o.sal.toFixed(2)].join('|');seen[base]=(seen[base]||0)+1;o.fp=bkHash(base+'#'+seen[base]);
+  rows.push(o)}
+ if(!rows.length)return {err:'Die Datei enthält keine Umsätze.'};
+ // Kontostand: jüngste Buchung mit Saldo
+ var sal=null,salD=null,withS=rows.filter(function(o){return o.sal!==null});
+ if(withS.length){var maxD=withS.reduce(function(m,o){return o.d>m?o.d:m},'');var lastD=withS.filter(function(o){return o.d===maxD});var desc=rows.length>1&&rows[0].d>=rows[rows.length-1].d;var pick=desc?lastD[0]:lastD[lastD.length-1];sal=pick.sal;salD=maxD}
+ else if(endSaldo!==null){sal=endSaldo;salD=endSaldoD||rows.reduce(function(m,o){return o.d>m?o.d:m},'')}
+ rows.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:a.ix-b.ix});
+ return {rows:rows,saldo:sal,saldoD:salD,own:rows[0].o||ownHdr,file:fname,dl:dl,cols:Object.keys(map)}}
+/* Zuordnung */
+var BKKW=[[/finanzamt|steuerverwaltung|bundeskasse|landeshauptkasse/,{t:'pay'}],[/trade ?republic/,{t:'tr'}],[/stadtkasse|gemeindekasse|stadt .*gewerbesteuer|gewerbesteuer/,{t:'pay',p:'g'}],
+ [/bargeldauszahlung|geldautomat|auszahlung ga|ga-?auszahlung|bargeld(abhebung|auszahlung)|atm/,{t:'umb',f:'b',to:'k'}],[/bareinzahlung|einzahlung bar|bargeldeinzahlung|einzahlung automat/,{t:'umb',f:'k',to:'b'}],
+ [/paypal/,{t:'pp'}],[/monat global|monatglobal|monat europe|\bmonat\b/,{t:'nm'}],
+ [/\bbkk\b|krankenkasse|\baok\b|techniker krankenkasse|barmer|\bdak\b|ikk/,{t:'exp',c:'BKK-Krankenversicherung'}],
+ [/telekom|vodafone|\bo2\b|telefonica|1&1|1und1|congstar|fraenk|freenet/,{t:'exp',c:'Telefon und Internet'}],
+ [/versicherung|allianz|huk|ergo|axa|signal iduna|\bdebeka\b|generali|zurich|haftpflicht/,{t:'exp',c:'Versicherungen'}],
+ [/steuerberat|stb-?kanzlei/,{t:'exp',c:'Steuerberater'}],
+ [/dm[- ]drogerie|dm fil|rossmann|drogerie|douglas|mueller handels|müller handels/,{t:'exp',c:'Kosmetik und Verbrauchsmaterial'}],
+ [/adobe|canva|microsoft|apple\.com|google \*|google cloud|icloud|spotify|dropbox|netflix|chatgpt|openai|anthropic|claude/,{t:'exp',c:'Software und Abonnements'}],
+ [/facebook|meta platforms|instagram|google ads|vistaprint|flyeralarm|wir-machen-druck|saxoprint/,{t:'exp',c:'Werbung und Marketing'}],
+ [/aral|shell|esso|\btotal\b|jet tankstelle|tankstelle|db vertrieb|deutsche bahn|\brmv\b|flixbus|parkhaus|parken|easypark/,{t:'exp',c:'Fahrtkosten'}],
+ [/entgelt|kontofuehrung|kontoführung|abschluss|rechnungsabschluss|zinsen|gebuehr|gebühr|porto/,{t:'exp',c:'Sonstige Betriebsausgaben',r0:1}],
+ [/miete|vermietung/,{t:'exp',c:'Sonstige Betriebsausgaben',r0:1}],
+ [/amazon|amzn|ebay|otto/,{t:'exp',c:'Sonstige Betriebsausgaben'}],
+ [/nagel|nail|gel |lack|kosmetik|beauty|lash|brow/,{t:'exp',c:'Nagelprodukte'}]];
+function bkKey(o){return bkNorm(o.n||o.p.slice(0,30))||bkNorm(o.i)}
+function bkRate(c){return S.set.vat!=='regel'||/Versicherungen|BKK|Nicht abzugsfähig/.test(c)?0:19}
+function bkPool(){var P=[];
+ S.inc.forEach(function(e){if(zacc(e.z)==='b'&&!e.bt)P.push({t:'inc',id:e.id,d:e.d,a:r2(e.a-(e.f||0)),a2:e.a,n:e.n||''})});
+ S.exp.forEach(function(e){if((e.k||'b')==='b'&&!e.bt)P.push({t:'exp',id:e.id,d:e.d,a:-e.a,n:e.lf||e.n||''})});
+ S.wd.forEach(function(e){if((e.k||'b')==='b'&&!e.bt)P.push({t:'wd',id:e.id,d:e.d,a:-e.a,n:'Privat'})});
+ S.tr.forEach(function(e){if(!e.bt)P.push({t:'tr',id:e.id,d:e.d,a:-e.a,n:'Rücklage'})});
+ (S.pay||[]).forEach(function(e){if(e.src==='b'&&!e.bt)P.push({t:'pay',id:e.id,d:e.d,a:-e.a,n:'Finanzamt'})});
+ (S.umb||[]).forEach(function(e){if(e.bt)return;if(e.f==='b')P.push({t:'umb',id:e.id,d:e.d,a:-e.a,n:'Umbuchung'});if(e.t==='b')P.push({t:'umb',id:e.id,d:e.d,a:e.a,n:'Umbuchung'})});
+ return P}
+function bkClassify(B){
+ var seen={};(S.bkh||[]).forEach(function(f){seen[f]=1});['inc','exp','wd','tr','pay','umb','kd'].forEach(function(c){(S[c]||[]).forEach(function(e){if(e.bt)seen[e.bt]=1})});
+ var pool=bkPool(),used={},rules=S.set.bkRules||{},owner=bkNorm(S.set.co&&S.set.co.owner),lock=S.set.lockTo||'',R=S.set.vat==='regel';
+ var srcOf={};S.inc.forEach(function(e){if(e.n)srcOf[bkNorm(e.n)]=e.s});
+ var openInv=S.inv.filter(function(v){return v.lock&&!v.paid&&!v.incId&&!v.stornoOf&&!v.storno});
+ B.rows.forEach(function(o){
+  o.on=true;o.why='';o.sure=true;
+  if(seen[o.fp]){o.k='old';o.on=false;return}
+  if(lock&&o.d.slice(0,7)<=lock){o.k='lock';o.on=false;o.why='Monat ist abgeschlossen';return}
+  // schon in der App gebucht?
+  var best=null,bd=99;pool.forEach(function(q,qi){if(used[qi])return;if(Math.abs(q.a-o.a)>0.005&&!(q.a2&&Math.abs(q.a2-o.a)<0.005))return;var dd=Math.abs(new Date(q.d+'T12:00:00')-new Date(o.d+'T12:00:00'))/864e5;if(dd>5)return;var sc=dd-(q.n&&o.n&&bkNorm(o.n).indexOf(bkNorm(q.n).slice(0,6))>-1?2:0);if(sc<bd){bd=sc;best=qi}});
+  if(best!==null){used[best]=1;o.k='match';o.m=pool[best];o.why='schon gebucht am '+dt(pool[best].d);return}
+  var txt=(o.n+' '+o.p+' '+o.t).toLowerCase(),key=bkKey(o),ru=rules[key];
+  // offene Rechnung?
+  if(o.a>0){var iv=openInv.filter(function(v){return Math.abs(v.gross-o.a)<0.005&&(txt.indexOf(String(v.no).toLowerCase())>-1||bkNorm(o.n).indexOf(bkNorm(v.cn).slice(0,6))>-1||bkNorm(v.cn).indexOf(bkNorm(o.n).slice(0,6))>-1)})[0];if(iv){o.k='inv';o.iv=iv.id;o.why='Zahlung zu Rechnung '+iv.no;openInv=openInv.filter(function(v){return v!==iv});return}}
+  if(ru){o.k=ru.t;if(ru.c)o.c=ru.c;if(ru.s)o.s=ru.s;if(ru.p)o.pt=ru.p;if(ru.f){o.f=ru.f;o.to=ru.to}o.why='wie beim letzten Mal';return}
+  if(owner&&bkNorm(o.n).indexOf(owner)>-1&&owner.length>4){o.k=o.a>0?'einl':'wd';o.why=o.a>0?'Überweisung vom eigenen Konto':'Überweisung auf eigenes Konto';o.sure=false;return}
+  for(var i=0;i<BKKW.length;i++){if(BKKW[i][0].test(txt)){var r=BKKW[i][1];
+   if(r.t==='pay'){o.k='pay';o.pt=r.p||(/umsatzst|ust|vorauszahlung u/.test(txt)?'v':/gewerbe/.test(txt)?'g':/einkommen|est/.test(txt)?'e':'v');o.sure=!!r.p||/umsatzst|einkommen|gewerbe/.test(txt);o.why='Finanzamt';if(o.a>0){o.k='inc';o.s='Sonstige Einnahmen';o.why='Erstattung vom Finanzamt – bitte prüfen';o.sure=false}return}
+   if(r.t==='tr'){o.k=o.a<0?'tr':'umb';o.pt='e';o.why='Rücklagenkonto';if(o.a>0){o.f='o';o.to='b';o.k='ign';o.why='Rückzahlung vom Rücklagenkonto – bitte prüfen';o.sure=false}return}
+   if(r.t==='umb'){if((o.a<0&&r.f==='b')||(o.a>0&&r.to==='b')){o.k='umb';o.f=r.f;o.to=r.to;o.why='Bargeld';return}continue}
+   if(r.t==='pp'){if(o.a>0){o.k='umb';o.f='p';o.to='b';o.why='PayPal-Auszahlung';return}if(/einkauf bei|ihr einkauf|purchase/.test(txt)){o.k='exp';o.c='Sonstige Betriebsausgaben';o.sure=false;o.why='Einkauf über PayPal';return}o.k='umb';o.f='b';o.to='p';o.why='Aufladung PayPal';o.sure=false;return}
+   if(r.t==='nm'){if(o.a>0){o.k='inc';o.s='Network Marketing';o.why='Provision';return}o.k='exp';o.c='Network-Marketing-Wareneinkauf';o.why='Network Marketing';return}
+   if(o.a<0){o.k='exp';o.c=r.c;o.r0=r.r0;o.why=r.c+(r.r0?' (ohne Vorsteuer)':'');o.sure=!/Sonstige/.test(r.c)||!!r.r0;return}
+  }}
+  if(o.a>0){o.k='inc';o.s=srcOf[bkNorm(o.n)]||'Sonstige Einnahmen';o.sure=!!srcOf[bkNorm(o.n)];o.why=o.sure?'bekannte Kundin':'Eingang – Bereich bitte prüfen';if(!o.sure){var pt=(o.n+' '+o.p).toLowerCase();if(/n[aä]gel|nail|gel|manik|pedik|modellage|shellac/.test(pt)){o.s='Nägel';o.why='Nägel (aus dem Verwendungszweck)'}else if(/braue|brow|wimper|lash|lifting/.test(pt)){o.s='Augenbrauen';o.why='Augenbrauen (aus dem Verwendungszweck)'}}if(/erstattung|rueckueberweisung|rücküberweisung|retoure|storno|rueckzahlung|rückzahlung/.test((o.n+' '+o.p).toLowerCase())){o.why='Erstattung? bitte prüfen';o.sure=false}}
+  else{o.k='exp';o.c='Sonstige Betriebsausgaben';o.sure=false;o.why='Kategorie bitte prüfen'}
+ });
+ return B}
+var BKT=[['inc','Einnahme'],['exp','Ausgabe'],['inv','Rechnung bezahlt'],['umb','Umbuchung'],['wd','Privatentnahme'],['einl','Privateinlage'],['tr','Rücklage (Trade Republic)'],['pay','Steuerzahlung'],['match','schon gebucht'],['ign','nicht übernehmen']];
+function bkPick(inp){var f=inp.files&&inp.files[0];inp.value='';if(!f)return;
+ f.arrayBuffer().then(function(buf){var r=bkParse(bkDecode(new Uint8Array(buf)),f.name);if(r.err){fb(r.err,'err');BKI={err:r.err,file:f.name};draw();return}BKI=bkClassify(r);audLog('Bank-CSV gelesen','Bank',f.name,null,r.rows.length+' Umsätze');go('bank');setTimeout(function(){fb(r.rows.length+' Umsätze gelesen','ok')},50)}).catch(function(e){fb('Datei konnte nicht gelesen werden','err')})}
+function bkSet(i,k,v){var o=BKI.rows[i];o[k]=v;o.chg=1;if(k==='k'){o.on=v!=='ign'&&v!=='old'&&v!=='lock';if(v==='exp'&&!o.c)o.c='Sonstige Betriebsausgaben';if(v==='inc'&&!o.s)o.s='Sonstige Einnahmen';if((v==='pay'||v==='tr')&&!o.pt)o.pt=v==='tr'?'e':'v';if(v==='umb'&&!o.f){o.f=o.a<0?'b':'k';o.to=o.a<0?'k':'b'}}bkRef()}
+function bkRef(){var e=$('bkl');if(e)e.innerHTML=bkRows();var s=$('bks');if(s)s.innerHTML=bkSum()}
+var BKSHOW='neu';
+function bkCounts(){var c={neu:0,match:0,old:0,lock:0,on:0,inc:0,exp:0,oth:0,unsure:0};BKI.rows.forEach(function(o){if(o.k==='old')c.old++;else if(o.k==='lock')c.lock++;else if(o.k==='match')c.match++;else{c.neu++;if(!o.sure)c.unsure++}if(o.on&&o.k!=='match'&&o.k!=='old'&&o.k!=='lock'){c.on++;if(o.k==='inc'||o.k==='inv')c.inc++;else if(o.k==='exp')c.exp++;else if(o.k!=='ign')c.oth++}});return c}
+function bkSum(){var c=bkCounts(),B=BKI,app=accBal('b',B.saldoD||undefined);
+ var h='<div class="card"><b>📄 '+esc(B.file)+'</b>'+row('Konto',B.own?esc(B.own.replace(/^(.{4})(.*)(.{4})$/,'$1 … $3')):'–')+row('Zeitraum',dt(B.rows[0].d)+' – '+dt(B.rows[B.rows.length-1].d))+row('Umsätze in der Datei',B.rows.length)+row('Neu',c.neu+(c.unsure?' ('+c.unsure+' bitte prüfen)':''),c.unsure?'o':'')+row('Schon in der App gebucht',c.match)+(c.old?row('Schon früher eingelesen',c.old):'')+(c.lock?row('In abgeschlossenen Monaten (übersprungen)',c.lock):'')+'</div>';
+ if(B.saldo!=null){var sim=app;BKI.rows.forEach(function(o){if(o.on&&['inc','exp','inv','wd','einl','tr','pay','umb'].indexOf(o.k)>-1&&(!B.saldoD||o.d<=B.saldoD)){if(o.k==='umb'){if(o.f==='b')sim-=Math.abs(o.a);if(o.to==='b')sim+=Math.abs(o.a)}else sim+=o.a}});sim=r2(sim);var df=r2(B.saldo-sim);
+  h+='<div class="card"><b>🏦 Kontostand</b>'+row('Laut Bank am '+dt(B.saldoD),eur(B.saldo),'g')+row('Laut App nach dem Übernehmen',eur(sim))+row('Differenz',eur(df),Math.abs(df)<0.01?'g':'r')+(Math.abs(df)>=0.01?'<p class="note">Eine Differenz entsteht meist, weil ältere Umsätze nicht in der Datei sind oder der Anfangsbestand des Bankkontos in der App fehlt. Nach dem Übernehmen kannst du den App-Bestand auf den Bankstand angleichen.</p>':'<p class="note">✅ Passt genau.</p>')+'</div>'}
+ return h}
+function bkSel(o,i){var R=S.set.vat==='regel';
+ var t='<select onchange="bkSet('+i+',\'k\',this.value)">'+opts(BKT.filter(function(x){return (x[0]!=='inv'||o.iv)&&(x[0]!=='match'||o.m)&&(o.a>0||['inc','inv','einl'].indexOf(x[0])<0)&&(o.a<0||['exp','wd','tr','pay'].indexOf(x[0])<0)}),o.k)+'</select>',x='';
+ if(o.k==='exp')x='<select onchange="bkSet('+i+',\'c\',this.value)">'+opts(CATS,o.c)+'</select>';
+ if(o.k==='inc')x='<select onchange="bkSet('+i+',\'s\',this.value)">'+opts(['Augenbrauen','Nägel','Network Marketing','Sonstige Einnahmen'],o.s)+'</select>';
+ if(o.k==='pay'||o.k==='tr')x='<select onchange="bkSet('+i+',\'pt\',this.value)">'+opts(POTS,o.pt)+'</select>';
+ if(o.k==='umb')x='<select onchange="bkSet('+i+',\'f\',this.value)">'+opts(ACOPT,o.f)+'</select><select onchange="bkSet('+i+',\'to\',this.value)">'+opts(ACOPT,o.to)+'</select>';
+ return t+x}
+function bkRows(){var L=BKI.rows.map(function(o,i){return [o,i]}).filter(function(x){var o=x[0];return BKSHOW==='alle'||(BKSHOW==='neu'?(o.k!=='match'&&o.k!=='old'&&o.k!=='lock'):BKSHOW==='pruefen'?!o.sure&&o.k!=='match'&&o.k!=='old'&&o.k!=='lock':o.k==='match'||o.k==='old')}).reverse();
+ if(!L.length)return '<p class="note">Keine Umsätze in dieser Ansicht.</p>';
+ return L.map(function(x){var o=x[0],i=x[1],dis=o.k==='old'||o.k==='lock';return '<div class="bkr'+(o.sure?'':' bku')+(o.on?'':' bkoff')+'"><label class="bkc"><input type="checkbox"'+(o.on?' checked':'')+(dis||o.k==='match'?' disabled':'')+' onchange="bkSet('+i+',\'on\',this.checked)"></label><div class="bkm"><div class="bkh"><span><small>'+dt(o.d)+'</small> '+esc(o.n||'–')+'</span><b class="'+(o.a>0?'g':'r')+'">'+(o.a>0?'+':'')+eur(o.a)+'</b></div>'+(o.p?'<small class="bkp">'+esc(o.p.slice(0,140))+'</small>':'')+(dis?'<small class="note">'+(o.k==='old'?'schon früher eingelesen':o.why)+'</small>':'<div class="bksel">'+bkSel(o,i)+'</div><small class="'+(o.sure?'note':'o')+'">'+(o.sure?'✓ ':'⚠️ ')+esc(o.why)+'</small>')+'</div></div>'}).join('')}
+VIEWS.bank=function(){
+ var h='<h1>Bankumsätze einlesen</h1>';
+ h+='<div class="card"><p class="note" style="margin-top:0">Im Online-Banking der Bank die Umsätze als <b>CSV</b> exportieren (z. B. Umsätze → Export → CSV) und hier auswählen. Die App liest alle Eingänge und Abgänge, erkennt, was schon gebucht ist, schlägt für den Rest Einnahme, Ausgabe, Umbuchung usw. vor und übernimmt alles mit einem Tipp. Schon eingelesene Umsätze werden nie doppelt übernommen.</p><label class="sec bkup">📄 CSV-Datei auswählen<input type="file" accept=".csv,.txt,text/csv,text/plain" onchange="bkPick(this)" style="display:none"></label>'+(S.set.bankSaldo?'<p class="note">Zuletzt eingelesen am '+dt(S.set.bankSaldo.at)+': Kontostand '+eur(S.set.bankSaldo.v)+' am '+dt(S.set.bankSaldo.d)+'.</p>':'')+'</div>';
+ if(BKI&&BKI.err)h+='<div class="warn">'+esc(BKI.err)+'</div>';
+ if(BKI&&BKI.rows){var c=bkCounts();
+  h+='<div id="bks">'+bkSum()+'</div>';
+  h+='<div class="seg" style="margin:10px 0">'+[['neu','Neu ('+c.neu+')'],['pruefen','Prüfen ('+c.unsure+')'],['gebucht','Schon gebucht ('+(c.match+c.old)+')'],['alle','Alle']].map(function(x){return '<button class="'+(BKSHOW===x[0]?'on':'')+'" onclick="BKSHOW=\''+x[0]+'\';draw()">'+x[1]+'</button>'}).join('')+'</div>';
+  h+='<p class="note">Orange markierte Umsätze bitte kurz prüfen. Übernommene Ausgaben haben noch keinen Beleg und erscheinen unter „Ausgaben ohne Beleg“, bis du ihn nachreichst. Änderungen an Art oder Kategorie merkt sich die App für die nächste Datei.</p><div id="bkl">'+bkRows()+'</div>';
+  h+='<div class="bkgo"><button class="gr" onclick="bkApply()">✅ Übernehmen</button><button class="sec" onclick="if(confirm(\'Einlesen abbrechen? Es wird nichts übernommen.\')){BKI=null;draw()}">Abbrechen</button></div>'}
+ else if(S.set.bankSaldo){var d=r2(S.set.bankSaldo.v-accBal('b',S.set.bankSaldo.d));h+='<div class="card"><b>🏦 Letzter Abgleich</b>'+row('Bank am '+dt(S.set.bankSaldo.d),eur(S.set.bankSaldo.v))+row('App am selben Tag',eur(accBal('b',S.set.bankSaldo.d)))+row('Differenz',eur(d),Math.abs(d)<0.01?'g':'r')+(Math.abs(d)>=0.01?'<button class="sec" style="margin-top:8px" onclick="bkAlign()">App-Bestand auf Bankstand angleichen</button>':'')+'</div>'}
+ return h};
+function bkApply(){
+ var c=bkCounts();if(!c.on){fb('Nichts ausgewählt','info');return}
+ if(!confirm('Bankumsätze übernehmen?\n\n'+(c.inc?c.inc+' Einnahme(n) bzw. bezahlte Rechnung(en)\n':'')+(c.exp?c.exp+' Ausgabe(n)\n':'')+(c.oth?c.oth+' Umbuchung(en), Privat, Rücklage oder Steuer\n':'')+'\nAlles wird im Protokoll festgehalten.'))return;
+ var R=S.set.vat==='regel',n=0,rules=S.set.bkRules=S.set.bkRules||{};S.bkh=S.bkh||[];
+ BKI.rows.forEach(function(o){
+  if(o.k==='old'||o.k==='lock')return;
+  if(o.k==='match'&&o.m){var col={inc:'inc',exp:'exp',wd:'wd',tr:'tr',pay:'pay',umb:'umb'}[o.m.t],r=byId(S[col],o.m.id);if(r)r.bt=o.fp;S.bkh.push(o.fp);return}
+  if(!o.on){if(o.k==='ign'||o.chg)S.bkh.push(o.fp);return}
+  var A=Math.abs(o.a),pur=(o.p||'').slice(0,90),bt=o.fp;
+  if(o.k==='inc')S.inc.push({id:id(),d:o.d,a:A,s:o.s||'Sonstige Einnahmen',z:'Überweisung',r:R?19:0,f:0,n:(o.n||'').slice(0,60),lt:pur,bt:bt,bank:1});
+  else if(o.k==='inv'){var v=byId(S.inv,o.iv);if(v&&!v.paid){v.paid=o.d;v.payInc=id();S.inc.push({id:v.payInc,d:o.d,a:v.gross,s:v.src||'Sonstige Einnahmen',z:'Überweisung',r:v.rate,f:0,iv:1,n:'Rechnung '+v.no+' '+v.cn,bt:bt,bank:1})}}
+  else if(o.k==='exp'){var rt=o.r0?0:bkRate(o.c),rn=/(?:re(?:chnung)?|rg|rnr|invoice|beleg)[\s.:#-]*(?:nr\.?|nummer)?[\s.:#-]*([A-Z0-9][A-Z0-9\/-]{2,})/i.exec(o.p||'');S.exp.push({id:id(),d:o.d,a:A,c:o.c||'Sonstige Betriebsausgaben',v:rt?Math.round(A*rt/(100+rt)*100)/100:0,ded:o.c!=='Nicht abzugsfähig (privat)',n:(pur||o.n||'').slice(0,80),lf:(o.n||'').slice(0,60)||undefined,rn:rn?rn[1]:undefined,k:'b',fl:[],bt:bt,bank:1})}
+  else if(o.k==='umb')S.umb.push({id:id(),d:o.d,a:A,f:o.f||(o.a<0?'b':'k'),t:o.to||(o.a<0?'k':'b'),n:'Bank: '+(o.n||pur).slice(0,50),bt:bt});
+  else if(o.k==='wd')S.wd.push({id:id(),d:o.d,a:A,k:'b',bt:bt});
+  else if(o.k==='einl')S.kd.push({id:id(),d:o.d,a:A,k:'b',n:'Privateinlage: '+(o.n||'').slice(0,40),bt:bt});
+  else if(o.k==='tr')S.tr.push({id:id(),d:o.d,a:A,p:o.pt||'e',yr:o.d.slice(0,4),bt:bt});
+  else if(o.k==='pay')S.pay.push({id:id(),d:o.d,a:A,p:o.pt||'v',src:'b',yr:o.d.slice(0,4),bt:bt});
+  else if(o.k==='ign'){S.bkh.push(bt);return}
+  S.bkh.push(bt);n++;
+  if(o.chg&&['inc','exp','umb','wd','einl','tr','pay','ign'].indexOf(o.k)>-1){var key=bkKey(o);if(key)rules[key]={t:o.k,c:o.c,s:o.s,p:o.pt,f:o.f,to:o.to}}
+ });
+ if(S.bkh.length>30000)S.bkh=S.bkh.slice(-30000);
+ if(BKI.saldo!=null)S.set.bankSaldo={v:BKI.saldo,d:BKI.saldoD,at:today(),file:BKI.file};
+ audLog('Bankumsätze übernommen','Bank',BKI.file,null,n+' neue Buchungen');
+ BKI=null;save();draw();fb(n+' Bankumsätze übernommen','ok');
+}
+function bkAlign(){var b=S.set.bankSaldo;if(!b)return;var soll=accBal('b',b.d),df=r2(b.v-soll);if(Math.abs(df)<0.01){fb('Stimmt bereits überein','ok');return}
+ if(!confirm('App-Bestand des Bankkontos angleichen?\n\nBank am '+dt(b.d)+': '+eur(b.v)+'\nApp: '+eur(soll)+'\nKorrektur: '+eur(df)+'\n\nDie Korrektur ändert nur den Kontostand, nicht den Gewinn.'))return;
+ if(closedChk(b.d))return;S.ka.push({id:id(),d:b.d,k:'b',ist:b.v,soll:soll,diff:df});S.kd.push({id:id(),d:b.d,a:df,k:'b',n:'Korrektur nach Bank-Kontoauszug'});save();draw();fb('Bankkonto angeglichen','ok')}
 
 var MONN=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
 function dashData(y){return memo('dd'+(y||'')+today(),function(){return dashData0(y)})}
@@ -814,7 +979,7 @@ function tpSave(){
 }
 
 /* ===== Info & Rechtliches ===== */
-var APPV='47';
+var APPV='48';
 /* Für eine veröffentlichte Version (App Store, Google Play, Webseite) hier die Anbieterangaben eintragen: */
 
 function infoSec(t,body,open){return '<details class="card"'+(open?' open':'')+'><summary><b>'+t+'</b></summary><div class="note" style="color:var(--tx);font-size:14px;line-height:1.5">'+body+'</div></details>'}
@@ -2716,6 +2881,7 @@ VIEWS.acc=function(){
  if(!KBM)KBM=today().slice(0,7);
  var c=calc(S),h='<h1>Konten und Kasse</h1>';
  h+='<div class="card">'+row('Bargeld (Kasse)',eur(c.ks))+row('PayPal',eur(c.pp))+row('Bankkonto',eur(c.bk))+row('Gesamt',eur(c.bal),'g')+'</div>';
+ h+='<div class="card"><b>🏛️ Bankumsätze einlesen</b><p class="note" style="margin:4px 0 8px">CSV aus dem Online-Banking hochladen: Kontostand und alle Eingänge und Abgänge werden erkannt und übernommen.'+(S.set.bankSaldo?' Zuletzt: '+dt(S.set.bankSaldo.at)+', Bank '+eur(S.set.bankSaldo.v)+'.':'')+'</p><button class="gr" onclick="go(\'bank\')">Bank-CSV einlesen</button></div>';
  h+='<h2>Umbuchung</h2><div class="card"><div class="btns"><button class="sec" onclick="umbPre(\'k\',\'b\')">Bargeld einzahlen</button><button class="sec" onclick="umbPre(\'p\',\'b\')">PayPal auszahlen</button></div>'+fld('Datum','<input type="date" id="ud" value="'+today()+'">')+fld('Betrag (€)','<input id="ua" inputmode="decimal" placeholder="0,00">')+'<div style="display:flex;gap:8px"><div style="flex:1">'+fld('Von','<select id="uf">'+opts(ACOPT,'k')+'</select>')+'</div><div style="flex:1">'+fld('Nach','<select id="ut">'+opts(ACOPT,'b')+'</select>')+'</div></div>'+fld('Notiz (optional)','<input id="un">')+'<button class="gr" style="margin-top:12px" onclick="umbSave()">Umbuchung speichern</button><p class="note">Umbuchungen verschieben Geld zwischen deinen Konten. Sie sind weder Einnahme noch Ausgabe und verändern den Gewinn nicht.</p></div>';
  LSR.umb=function(){return VIEWS.acc()};if(S.umb.length)h+='<div class="card"><b>Umbuchungen</b>'+(S.umb.length>5?lsBar('umb','Umbuchungen suchen'):'')+'<div id="ls_umb">'+S.umb.slice().sort(function(a,b){return a.d<b.d?1:-1}).slice(0,lsOn('umb')?1e9:8).map(function(u){return '<div class="bk"><span>'+dt(u.d)+'<br><small>'+ACN[u.f]+' nach '+ACN[u.t]+(u.n?' ('+esc(u.n)+')':'')+'</small></span><span><b>'+eur(u.a)+'</b> '+B('✕','umbDel',u.id)+'</span></div>'}).join('')+'</div></div>';
  h+='<h2>Kontoabgleich / Kassensturz</h2><div class="card"><p class="note">Zähle das Bargeld oder lies den PayPal- oder Bank-Kontostand ab und trage ihn ein. Die App zeigt dir die Differenz.</p>'+fld('Konto','<select id="gk" onchange="abgPv()">'+opts(ACOPT,'k')+'</select>')+fld('Datum','<input type="date" id="gd" value="'+today()+'" onchange="abgPv()">')+fld('Tatsächlicher Bestand (€)','<input id="ga" inputmode="decimal" placeholder="0,00" oninput="abgPv()">')+'<div id="gpv"></div><button class="sec" style="margin-top:12px" onclick="abgSave()">Abgleich speichern</button></div>';
@@ -3001,7 +3167,7 @@ function navDraw(){
 function moreClose(){var e=$('mo');if(e)e.remove()}
 function moreOpen(){
  if($('mo')){moreClose();return}
- var L=[['home','🏠','Verteilung'],['kd','👥','Kundinnen'],['wd','👛','Privat'],['acc','💶','Konten'],['res','🏦','Reserve'],['rep','📊','Berichte'],['set','⚙️','Einstellungen'],['info','ℹ️','Info & Recht']];
+ var L=[['home','🏠','Verteilung'],['kd','👥','Kundinnen'],['wd','👛','Privat'],['acc','💶','Konten'],['bank','🏛️','Bank-Import'],['res','🏦','Reserve'],['rep','📊','Berichte'],['chk','🔎','Prüfung'],['set','⚙️','Einstellungen'],['info','ℹ️','Info & Recht']];
  var d=document.createElement('div');d.id='mo';d.setAttribute('role','dialog');
  d.innerHTML='<div class="mob" onclick="moreClose()"></div><div class="mos"><div class="mog">'+L.map(function(t){return '<button class="'+(t[0]===tab?'on':'')+'" onclick="moreClose();go(\''+t[0]+'\')"><i>'+t[1]+'</i>'+t[2]+'</button>'}).join('')+'</div></div>';
  document.body.appendChild(d);
