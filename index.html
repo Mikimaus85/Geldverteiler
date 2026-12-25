@@ -1121,7 +1121,7 @@ function tpSave(){
 }
 
 /* ===== Info & Rechtliches ===== */
-var APPV='56';
+var APPV='57';
 /* Für eine veröffentlichte Version (App Store, Google Play, Webseite) hier die Anbieterangaben eintragen: */
 
 function infoSec(t,body,open){return '<details class="card"'+(open?' open':'')+'><summary><b>'+t+'</b></summary><div class="note" style="color:var(--tx);font-size:14px;line-height:1.5">'+body+'</div></details>'}
@@ -1264,7 +1264,7 @@ function fv(o){
  }).catch(function(){toast('Vorschau nicht möglich')});
 }
 function fvPdf(u8,c,url){
- loadPdfJs().then(function(lib){return lib.getDocument({data:u8.slice()}).promise}).then(function(doc){
+ loadPdfJs().then(function(lib){return lib.getDocument({isEvalSupported:false,data:u8.slice()}).promise}).then(function(doc){
   var n=Math.min(doc.numPages,15),ch=Promise.resolve();c.innerHTML='<p class="note" style="margin:0 0 6px">'+doc.numPages+' Seite'+(doc.numPages>1?'n':'')+'</p>';
   for(var i=1;i<=n;i++)(function(i){ch=ch.then(function(){return doc.getPage(i).then(function(pg){
    var v0=pg.getViewport({scale:1}),w=Math.min(c.clientWidth||600,820)*Math.min(2,window.devicePixelRatio||1),vp=pg.getViewport({scale:w/v0.width}),cv=document.createElement('canvas');
@@ -1281,7 +1281,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('fv'))fvC
 var TH={};
 function thumbOf(u8){var t=sniff(u8,'');
  if(/^image\//.test(t))return new Promise(function(res){var u=URL.createObjectURL(new Blob([u8],{type:t})),im=new Image();im.onload=function(){var k=Math.min(1,160/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.width*k));cv.height=Math.max(1,Math.round(im.height*k));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);res(cv.toDataURL('image/jpeg',0.8))};im.onerror=function(){URL.revokeObjectURL(u);res('')};im.src=u});
- if(t==='application/pdf')return loadPdfJs().then(function(l){return l.getDocument({data:u8.slice()}).promise}).then(function(doc){return doc.getPage(1)}).then(function(pg){var v0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:160/v0.height}),cv=document.createElement('canvas');cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);return pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise.then(function(){return cv.toDataURL('image/jpeg',0.8)})}).catch(function(){return ''});
+ if(t==='application/pdf')return loadPdfJs().then(function(l){return l.getDocument({isEvalSupported:false,data:u8.slice()}).promise}).then(function(doc){return doc.getPage(1)}).then(function(pg){var v0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:160/v0.height}),cv=document.createElement('canvas');cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);return pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise.then(function(){return cv.toDataURL('image/jpeg',0.8)})}).catch(function(){return ''});
  return Promise.resolve('');
 }
 function thSet(el,u){if(u){el.style.backgroundImage='url('+u+')';el.textContent='';el.classList.add('ok')}}
@@ -2187,7 +2187,7 @@ function einvHtml(r){
  return h;
 }
 function pdfEinvXml(u8){
- return loadPdfJs().then(function(l){return l.getDocument({data:u8.slice()}).promise}).then(function(doc){return doc.getAttachments()}).then(function(a){
+ return loadPdfJs().then(function(l){return l.getDocument({isEvalSupported:false,data:u8.slice()}).promise}).then(function(doc){return doc.getAttachments()}).then(function(a){
   if(!a)return null;var ks=Object.keys(a),k=ks.filter(function(x){return /factur-x\.xml|zugferd|xrechnung/i.test(x)})[0]||ks.filter(function(x){return /\.xml$/i.test(x)})[0];
   if(!k)return null;var c=a[k].content;return c?new TextDecoder().decode(c):null;
  }).catch(function(){return null});
@@ -2319,7 +2319,7 @@ function loadPdfJs(){
  });
 }
 function pdfRead(file,max){
- return Promise.all([loadPdfJs(),file.arrayBuffer()]).then(function(a){return a[0].getDocument({data:a[1]}).promise}).then(function(doc){
+ return Promise.all([loadPdfJs(),file.arrayBuffer()]).then(function(a){return a[0].getDocument({isEvalSupported:false,data:a[1]}).promise}).then(function(doc){
   var n=Math.min(doc.numPages,max),out={imgs:[],text:''},chain=Promise.resolve();
   for(var i=1;i<=n;i++)(function(i){chain=chain.then(function(){
    return doc.getPage(i).then(function(pg){

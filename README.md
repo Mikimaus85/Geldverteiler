@@ -1,6 +1,6 @@
 # Mein Geldverteiler
 
-Version 56 · © 2026 Miroslav Bojanic · alle Rechte vorbehalten
+Version 57 · © 2026 Miroslav Bojanic · alle Rechte vorbehalten
 
 App: https://mikimaus85.github.io/Geldverteiler/ · Werbeseite: https://mikimaus85.github.io/Geldverteiler/werbung.html
 
