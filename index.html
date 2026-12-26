@@ -1208,7 +1208,7 @@ function tpSave(){
 }
 
 /* ===== Info & Rechtliches ===== */
-var APPV='58';
+var APPV='59';
 /* Für eine veröffentlichte Version (App Store, Google Play, Webseite) hier die Anbieterangaben eintragen: */
 
 function infoSec(t,body,open){return '<details class="card"'+(open?' open':'')+'><summary><b>'+t+'</b></summary><div class="note" style="color:var(--tx);font-size:14px;line-height:1.5">'+body+'</div></details>'}
@@ -1542,9 +1542,9 @@ function invSettings(){
  h+='<label class="ck" style="margin-top:16px"><input type="checkbox"'+(S.set.qr!==0?' checked':'')+' onchange="S.set.qr=this.checked?1:0;save();draw()">QR-Code zum Bezahlen auf neue Rechnungen setzen</label><p class="note">'+(S.set.qr===0?'Ausgeschaltet.':GIRO.ok(co.iban)?'Bereit. Die Kundin scannt den Code mit ihrer Banking-App und muss nichts abtippen. Bereits erstellte Rechnungen bleiben unverändert.':'<b class="o">Es fehlt eine gültige IBAN.</b> Bitte oben prüfen, sonst erscheint kein QR-Code.')+'</p>';
  h+=fld('Logo (PNG oder JPG)','<input type="file" accept="image/png,image/jpeg" onchange="logoUp(this)">');
  if(S.set.logo)h+='<p><img alt="Logo" src="'+S.set.logo+'" style="max-width:160px;max-height:80px"><br><button class="sec sm" onclick="logoDel()">Logo entfernen</button></p>';
- h+='</div>'+sigCard()+'<h2>Positionen (Preise netto)</h2>'+(S.set.pos.length>5?lsBar('pos','Position suchen'):'')+'<div class="card" id="ls_pos" data-row=".lr">';
+ h+='</div>'+sigCard()+'<h2>Positionen (Preise netto)</h2>'+(S.set.pos.length>5?lsBar('pos','Position suchen'):'')+'<div class="card" id="ls_pos" data-row=".lr">'+zhField();
  S.set.pos.forEach(function(q){
-  h+='<div class="lr" style="border-bottom:1px solid var(--line);padding-bottom:10px"><input placeholder="Bezeichnung" value="'+esc(q.n)+'" data-i="'+q.id+'" data-k="n" oninput="posSet(this)"><div style="display:flex;gap:8px"><input placeholder="Einheit" value="'+esc(q.u)+'" data-i="'+q.id+'" data-k="u" oninput="posSet(this)"><input inputmode="decimal" placeholder="Preis netto" value="'+esc(String(q.p).replace('.',','))+'" data-i="'+q.id+'" data-k="p" oninput="posSet(this)"><button class="sec sm" data-i="'+q.id+'" onclick="posDel(this)">✕</button></div></div>';
+  h+='<div class="lr" style="border-bottom:1px solid var(--line);padding-bottom:10px"><input placeholder="Bezeichnung" value="'+esc(q.n)+'" data-i="'+q.id+'" data-k="n" oninput="posSet(this)"><div style="display:flex;gap:8px"><input placeholder="Einheit" value="'+esc(q.u)+'" data-i="'+q.id+'" data-k="u" oninput="posSet(this)"><input inputmode="decimal" placeholder="Preis netto" value="'+esc(String(q.p).replace('.',','))+'" data-i="'+q.id+'" data-k="p" oninput="posSet(this)"><button class="sec sm" data-i="'+q.id+'" onclick="posDel(this)">✕</button></div>'+posKalk(q)+'</div>';
  });
  h+='<button class="sec" style="margin-top:12px" onclick="posAdd()">+ Position hinzufügen</button><p class="note">Auf der Rechnung werden 19 % Umsatzsteuer automatisch aufgerechnet (bei Kleinunternehmerregelung keine).</p></div>';
  h+='<h2>Bemerkungen am Rechnungsende</h2><div class="card">';
@@ -3570,7 +3570,7 @@ function navDraw(){
 function moreClose(){var e=$('mo');if(e)e.remove()}
 function moreOpen(){
  if($('mo')){moreClose();return}
- var L=[['home','🏠','Verteilung'],['kd','👥','Kundinnen'],['wd','👛','Privat'],['acc','💶','Konten'],['bank','🏛️','Bank-Import'],['res','🏦','Reserve'],['rep','📊','Berichte'],['chk','🔎','Prüfung'],['ki','🤖','KI-Assistent'],['set','⚙️','Einstellungen'],['info','ℹ️','Info & Recht']];
+ var L=[['todo','📋','Heute zu tun'+(todoN()?' ('+todoN()+')':'')],['home','🏠','Verteilung'],['kd','👥','Kundinnen'],['wd','👛','Privat'],['acc','💶','Konten'],['bank','🏛️','Bank-Import'],['res','🏦','Reserve'],['rep','📊','Berichte'],['chk','🔎','Prüfung'],['ki','🤖','KI-Assistent'],['set','⚙️','Einstellungen'],['info','ℹ️','Info & Recht']];
  var d=document.createElement('div');d.id='mo';d.setAttribute('role','dialog');
  d.innerHTML='<div class="mob" onclick="moreClose()"></div><div class="mos"><div class="mog">'+L.map(function(t){return '<button class="'+(t[0]===tab?'on':'')+'" onclick="moreClose();go(\''+t[0]+'\')"><i>'+t[1]+'</i>'+t[2]+'</button>'}).join('')+'</div></div>';
  document.body.appendChild(d);
@@ -3615,6 +3615,87 @@ function draw(){aiInit();
   return dl0(name,data).then(function(ok){if(ok)log('gespeichert/geteilt',kind,name,null);return ok})};
  [['bkZip','Komplettsicherung wird erstellt …'],['stbZip','Paket für die Steuerberatung wird erstellt …'],['belegZip','Belege werden gepackt …']].forEach(function(x){busyWrap(x[0],x[1])});
 })();
+
+/* ===== V59: Heute zu tun (Assistent ohne Schlüssel) und Preisrechner ===== */
+(function(){var c=document.createElement('style');c.textContent='.tdi{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;border-top:1px solid var(--line);padding:10px 0 10px 10px;border-left:4px solid var(--line)}.tdi.r{border-left-color:var(--red)}.tdi.o{border-left-color:var(--orange)}.tdi.g{border-left-color:var(--green)}.tdi>div:first-child{min-width:0;flex:1;overflow-wrap:anywhere}.tdb{display:flex;flex-direction:column;gap:6px;flex:none;max-width:46%}.tdb button{white-space:normal}.pk{font-size:14px;margin-top:6px;color:var(--mut)}.pk b.r{color:var(--red)}.pk b.o{color:var(--orange)}.pk b.g{color:var(--green)}.pkr{display:flex;gap:8px}.pkr label{flex:1;margin:0}@media(max-width:360px){.tdi{flex-direction:column}.tdb{max-width:none;flex-direction:row;flex-wrap:wrap}}';document.head.appendChild(c)})();
+
+function tdSnoozed(k){var o=S.set.tdSn||{};return o[k]===today()}
+function tdSnooze(k){var o=Object.assign({},S.set.tdSn||{}),t=today();Object.keys(o).forEach(function(x){if(o[x]!==t)delete o[x]});o[k]=t;S.set.tdSn=o;save();var sy=window.scrollY;draw();window.scrollTo(0,sy);fb('Für heute ausgeblendet','info')}
+function tdCopy(t,msg){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast(msg||'Text kopiert')},function(){showText(t)});else showText(t)}
+
+/* Sammelt alles, was offen ist. Jeder Punkt: p = Dringlichkeit (r, o, i, g), k = Schlüssel, t = Titel, x = Erklärung, b = Knöpfe [Beschriftung, onclick] */
+function todoItems(){return memo('todo'+today(),todoItems0)}
+function todoItems0(){
+ var L=[],t=today(),add=function(p,k,ic,ti,x,b){if(!tdSnoozed(k))L.push({p:p,k:k,ic:ic,t:ti,x:x,b:b||[]})};
+ // 1. Rechnungen
+ S.inv.forEach(function(v){var s=invStat(v);if(!v.lock&&!v.paid)return;
+  if(s.key==='ueberfaellig'){var st=Math.min(3,(v.mahn||[]).length),last=(v.mahn||[]).slice(-1)[0],wait=last&&daysAgo(last.d)<7;
+   add(wait?'o':'r','inv|'+v.id,'⏰','Rechnung '+v.no+' an '+(v.cn||'–')+' über '+eur(v.gross)+' ist überfällig',s.txt+(wait?'. Die letzte Erinnerung ist erst '+daysAgo(last.d)+' Tage her, warte noch etwas.':'. Ich habe '+(st?'die '+MST[st]:'eine freundliche Zahlungserinnerung')+' vorbereitet. Du entscheidest, ob sie rausgeht.'),
+    (wait?[]:[[MST[st]+' vorbereiten',"invMahn('"+v.id+"')"]]).concat([['Ist bezahlt? Öffnen',"INVF.st='ueberfaellig';go('inv')"]]))}
+  else if(s.key==='offen'){var due=addDays(v.d,+v.days||0),n=daysTo(due);if(n>=0&&n<=3)add('i','invd|'+v.id,'📄','Rechnung '+v.no+' ('+eur(v.gross)+') wird '+(n===0?'heute':'in '+n+' Tag'+(n===1?'':'en'))+' fällig',(v.cn||'')+'. Noch nichts zu tun, nur zur Info.',[])}});
+ var dr=S.inv.filter(function(v){return !v.lock&&!v.stornoOf}).length;
+ if(dr)add('o','draft','📝',dr+' Rechnungsentwurf'+(dr===1?'':'e')+' noch nicht abgeschlossen','Ein Entwurf zählt noch nicht als Umsatz und hat noch keine feste Nummer.',[['Entwürfe ansehen',"INVF.st='entwurf';go('inv')"]]);
+ // 2. Termine und Stammkundinnen
+ var tm=addDays(t,1);(S.set.ap||[]).forEach(function(a){if(a.done)return;
+  if(a.d===t)add('i','apt|'+a.id,'💅','Heute: '+a.n+(a.t?' um '+a.t:'')+(a.w?' ('+a.w+')':''),'Nach der Behandlung „Erledigt“ tippen, dann ist die Einnahme schon vorbereitet.',[['Erledigt → Einnahme',"apDone('"+a.id+"')"]]);
+  else if(a.d===tm)add('i','apm|'+a.id,'📅','Morgen: '+a.n+(a.t?' um '+a.t:''),'Ich habe eine kurze Erinnerung vorbereitet. Sie wird nur kopiert, du schickst sie selbst.',[['Erinnerung kopieren',"apRem('"+a.id+"')"]]);
+  else if(a.d<t&&daysAgo(a.d)<=14)add('o','apo|'+a.id,'❓','Termin vom '+dt(a.d)+' mit '+a.n+' ist noch offen','War sie da? Dann „Erledigt“, sonst löschen.',[['Erledigt → Einnahme',"apDone('"+a.id+"')"],['Zu den Terminen',"go('kd')"]])});
+ var fut={};(S.set.ap||[]).forEach(function(a){if(!a.done&&a.d>=t)fut[a.k]=1});
+ custAll().forEach(function(o){if(!o.due||o.del||fut[o.k]||o.due>t||daysAgo(o.due)>60)return;
+  add('i','kd|'+o.k+'|'+o.due,'🔁',o.name+' wäre wieder dran','Letzter Besuch '+dt(o.last)+', Abstand '+o.iv+' Tage. Ich habe eine Nachricht vorbereitet, du schickst sie selbst.',[['Nachricht kopieren',"tdKdTxt('"+String(o.k).replace(/\\/g,'').replace(/'/g,"\\'")+"')"]])});
+ // 3. Sicherung und Steuerberatung (bestehende Erinnerungen)
+ var b=bkDue();if(b)add('r','bk','💾','Komplettsicherung erstellen',b.n===null?'Es gibt noch keine Komplettsicherung mit Belegen.':'Die letzte ist '+b.n+' Tage her. Deine Daten liegen sonst nur auf diesem Gerät.',[['Jetzt ZIP sichern','remBk()'],['Morgen erinnern',"remSnooze('bk')"]]);
+ var sb=stbDue();if(sb)add('o','stb','📦','Paket für die Steuerberatung: '+sb.lab,'Der Zeitraum ist abgeschlossen. Das Paket enthält alle Buchungen und Belege.',[['Paket erstellen',"remStb('"+sb.per+"')"],['Morgen erinnern',"remSnooze('stb')"]]);
+ // 4. Fristen und buchhalterische Hinweise
+ hintList().forEach(function(h,i){add('i','h|'+h[1],h[0],h[1],h[2],[['Öffnen',"go('"+h[3]+"')"]])});
+ // 5. Belege, Kasse, Prüfung
+ var y=String(+t.slice(0,4)),nb=noBeleg(y).concat(t.slice(5,7)<='03'?noBeleg(+y-1):[]);
+ if(nb.length)add('o','nb','🧾',nb.length+' Ausgabe'+(nb.length===1?'':'n')+' ohne Beleg ('+eur(sum(nb,function(e){return e.a}))+')','Ohne Beleg erkennt das Finanzamt die Ausgabe oft nicht an. Foto oder PDF nachreichen.',[['Erste öffnen',"edit('exp','"+nb[0].id+"')"]]);
+ var c0=calc(S);if(c0.ks<-0.005)add('r','kasse','💶','Bargeld im Kassenbuch ist negativ ('+eur(c0.ks)+')','Es fehlen Bareinnahmen oder eine Einzahlung in die Kasse.',[['Konten öffnen',"go('acc')"]]);
+ if(c0.short)add('r','short','⚠️','Geld reicht nicht für Rücklagen und Puffer','Bitte gerade nichts privat entnehmen.',[['Verteilung ansehen',"go('home')"]]);
+ if(S.set.vat==='klein'){var ys=sum(S.inc.filter(function(e){return e.d.slice(0,4)===y}),function(e){return e.a}),kp=tp(+y);if(ys>=kp.ku1*0.8)add(ys>=kp.ku2*0.9?'r':'o','ku','📈','Umsatz '+y+' nähert sich der Kleinunternehmergrenze ('+eur(ys)+')','Grenzen nach § 19 UStG: '+eur(kp.ku1)+' im Vorjahr, '+eur(kp.ku2)+' im laufenden Jahr. Bitte rechtzeitig mit der Steuerberatung sprechen.',[['Berichte',"go('rep')"]])}
+ if(!S.set.bankSaldo&&(S.set.gk||0)>0&&S.inc.length>20)add('i','bank0','🏛️','Kontoauszug noch nie eingelesen','Mit dem Bank-Import stimmen Kontostand und Buchungen automatisch.',[['Bank-Import',"go('bank')"]]);
+ var F=pruef(),fr=F.filter(function(f){return f.l==='r'}).length,fo=F.length-fr;
+ if(F.length)add(fr?'r':'o','chk|'+F.length,'🔎','Prüfung: '+(fr?fr+' Fehler':'')+(fr&&fo?', ':'')+(fo?fo+' Hinweis'+(fo===1?'':'e'):''),'Zum Beispiel '+F[0].t+'.',[['Prüfung öffnen',"go('chk')"]]);
+ // 6. Preise (Preisrechner)
+ var zh=+S.set.zh||0,pp=S.set.pos.filter(function(q){if(!q.n)return false;if(!(q.p>0))return true;var k=posK(q);return k&&(k.h<=0||(zh>0&&k.h<zh*0.9))});
+ if(pp.length)add('o','pos|'+pp.length,'💰',pp.length+' Preis'+(pp.length===1?'':'e')+' prüfen: '+pp.slice(0,3).map(function(q){return q.n}).join(', ')+(pp.length>3?' …':''),'Preis 0 € oder dein Stundenlohn liegt unter deinem Ziel. Die Kalkulation steht bei der Position.',[['Zu den Positionen',"goTo('set:r')"]]);
+ // 7. Einrichtung
+ var su=setupOpen();if(su.length&&!S.set.setupHide)add('i','setup','⚙️','Einrichtung: '+su.length+' Punkt'+(su.length===1?'':'e')+' offen',su.join(' · '),[['Einstellungen',"goTo('set:r')"]]);
+ var pr={r:0,o:1,i:2,g:3};L.sort(function(a,b){return pr[a.p]-pr[b.p]});return L;
+}
+function setupOpen(){var s=S.set,co=s.co||{},a=[];if(!(s.gk||s.kasse0||s.pp0))a.push('Anfangsbestände');if(!(co.name&&co.street&&co.city&&(co.stnr||co.ustid)))a.push('Rechnungsdaten');if(!(s.bkk>0||(s.fx||[]).some(function(q){return q.a>0})))a.push('BKK und Fixkosten');if(!s.pos.some(function(q){return q.n}))a.push('Positionen und Preise');if(!META)a.push('Passwortschutz');return a}
+function todoN(){try{return S?todoItems().filter(function(x){return x.p==='r'||x.p==='o'}).length:0}catch(e){return 0}}
+function tdKdTxt(k){var o=custAll().filter(function(x){return x.k===k})[0];if(!o)return;var vn=o.name.split(' ')[0],co=S.set.co||{};
+ tdCopy('Hallo '+vn+', es ist wieder Zeit für deinen nächsten Termin. Sag mir gern, wann es dir passt. Liebe Grüße'+(co.name?'\n'+co.name:'')+(co.web?'\n'+co.web:''),'Nachricht kopiert')}
+VIEWS.todo=function(){
+ var L=todoItems(),n={r:0,o:0,i:0};L.forEach(function(x){n[x.p]=(n[x.p]||0)+1});
+ var h='<h1>Heute zu tun</h1><p class="note">Der Assistent sammelt, was offen ist, sortiert nach Dringlichkeit und bereitet den nächsten Schritt vor. Er arbeitet ohne KI-Schlüssel und ohne Internet. Versenden, Buchen und Löschen macht er nie von selbst: Mahnungen und Nachrichten bereitet er nur vor, du entscheidest.</p>';
+ if(!L.length)return h+'<div class="card chk-ok"><b>✅ Für heute ist alles erledigt</b><p class="note" style="margin:6px 0 0">Neue Punkte erscheinen hier automatisch.</p></div>';
+ h+='<div class="kpis">'+kpi('Dringend',String(n.r),'',n.r?'r':'g')+kpi('Bald erledigen',String(n.o),'',n.o?'o':'')+kpi('Zur Info',String(n.i),'')+'</div>';
+ var grp=[['r','Dringend'],['o','Bald erledigen'],['i','Zur Info']];
+ grp.forEach(function(g){var G=L.filter(function(x){return x.p===g[0]});if(!G.length)return;
+  h+='<h2>'+g[1]+'</h2><div class="card">'+G.map(function(x){return '<div class="tdi '+x.p+'"><div><b>'+x.ic+' '+esc(x.t)+'</b><br><small>'+esc(x.x)+'</small></div><div class="tdb">'+x.b.map(function(b,i){return '<button class="'+(i?'sec':'gr')+' sm" onclick="'+esc(b[1])+'">'+esc(b[0])+'</button>'}).join('')+'<button class="sec sm" onclick="tdSnooze(\''+esc(x.k).replace(/'/g,"\\'")+'\')">Heute ausblenden</button></div></div>'}).join('')+'</div>'});
+ return h;
+};
+/* Dashboard: statt der einzelnen Erinnerungen eine Zusammenfassung */
+remTop=function(){if(!S)return '';var L=todoItems(),u=L.filter(function(x){return x.p!=='i'});if(!u.length)return '';
+ return '<div class="card todo" style="cursor:pointer;border-left:4px solid var(--'+(u.some(function(x){return x.p==='r'})?'red':'orange')+')" role="button" onclick="go(\'todo\')"><b>📋 Heute zu tun: '+u.length+' Punkt'+(u.length===1?'':'e')+'</b>'+u.slice(0,3).map(function(x){return '<br><small>'+x.ic+' '+esc(x.t)+'</small>'}).join('')+(u.length>3?'<br><small class="note">und '+(u.length-3)+' weitere</small>':'')+'<br><small class="note">Tippen zum Erledigen</small></div>'};
+
+/* ---------- Preisrechner für Positionen ---------- */
+function posK(q){var m=+q.m||0,mi=+q.min||0;if(!(mi>0))return null;return {m:m,mi:mi,h:r2((q.p-m)/mi*60)}}
+function posSug(q){var zh=+S.set.zh||0,k=posK(q);if(!k||!(zh>0))return 0;return Math.ceil((k.m+k.mi/60*zh)*2-1e-9)/2}
+function zhField(){return '<label>Ziel-Stundenlohn (für den Preisrechner)<input inputmode="decimal" placeholder="z. B. 45" value="'+(S.set.zh?String(S.set.zh).replace('.',','):'')+'" oninput="S.set.zh=p(this.value);save();pkAll()"></label><p class="note" style="margin-top:0">Was dir je Arbeitsstunde bleiben soll, bevor Miete, Versicherungen, Krankenkasse und Steuern bezahlt sind. Trägst du bei einer Position Material und Minuten ein, rechnet die App deinen Stundenlohn aus und schlägt einen Preis vor. Übernommen wird nur, was du bestätigst.</p>'}
+function posKalkTxt(q){var k=posK(q),zh=+S.set.zh||0,R=S.set.vat==='regel';if(!k)return 'Material und Minuten eintragen, dann siehst du deinen Stundenlohn.';
+ var cls=k.h<=0?'r':(zh>0&&k.h<zh)?'o':'g',t='Material '+eur(k.m)+' · '+String(k.mi).replace('.',',')+' Min. → dein Stundenlohn <b class="'+cls+'">'+eur(k.h)+'</b>'+(R?' (aus dem Nettopreis)':'');
+ if(k.h<=0)t+='<br><b class="r">Der Preis deckt nicht einmal das Material.</b>';else if(zh>0&&k.h<zh)t+='<br>Unter deinem Ziel von '+eur(zh)+' je Stunde.';
+ var sg=posSug(q);if(sg>0&&sg-q.p>=0.5)t+='<br>Vorschlag für '+eur(zh)+' je Stunde: <b>'+eur(sg)+'</b> <button class="sec sm" style="margin-left:6px" onclick="posTake(\''+q.id+'\')">übernehmen</button>';
+ return t}
+function posKalk(q){return '<details class="pkd"'+((q.m||q.min)?' open':'')+'><summary class="note" style="margin-top:6px">Kalkulation</summary><div class="pkr"><label>Material €<input inputmode="decimal" placeholder="0" value="'+(q.m?String(q.m).replace('.',','):'')+'" data-i="'+q.id+'" data-k="m" oninput="posSet(this)"></label><label>Minuten<input inputmode="decimal" placeholder="z. B. 60" value="'+(q.min?String(q.min).replace('.',','):'')+'" data-i="'+q.id+'" data-k="min" oninput="posSet(this)"></label></div></details><div class="pk" id="pk_'+q.id+'">'+posKalkTxt(q)+'</div>'}
+function pkAll(){S.set.pos.forEach(function(q){var e=$('pk_'+q.id);if(e)e.innerHTML=posKalkTxt(q)})}
+posSet=function(el){var q=byId(S.set.pos,el.dataset.i);if(!q)return;var k=el.dataset.k;q[k]=(k==='p'||k==='m'||k==='min')?Math.max(0,p(el.value)||0):el.value;save();var e=$('pk_'+q.id);if(e)e.innerHTML=posKalkTxt(q)};
+function posTake(i){var q=byId(S.set.pos,i),sg=q&&posSug(q);if(!sg)return;
+ askC('Preis für „'+(q.n||'Position')+'“ von '+eur(q.p)+' auf '+eur(sg)+' ändern?\n\nGilt für neue Rechnungen. Bestehende Rechnungen bleiben unverändert.').then(function(y){if(!y)return;var old=q.p;q.p=sg;logAdd('Preis geändert '+eur(old)+' → '+eur(sg),{c:q.n||'Position',a:sg,d:today()});save();var sy=window.scrollY;draw();window.scrollTo(0,sy);fb('Preis übernommen','ok',function(){q.p=old;save();draw();window.scrollTo(0,sy)})})}
 
 boot();
 </script>
