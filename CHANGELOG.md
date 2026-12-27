@@ -1,5 +1,18 @@
 # Änderungen / Changelog
 
+## 62 – 27.12.2026
+
+**Sicherheit**
+- PDF-Bibliotheken jsPDF 4.2.1 und PDF.js 6.5.438 sowie ZIP-Baustein fflate 0.8.4: bekannte Sicherheitslücken geschlossen.
+- Namen von Bereichen und Kategorien werden überall als reiner Text ausgegeben (vorher konnte darin Programmcode stecken).
+- Präparierte ZIP-Dateien mit falschen Größenangaben werden abgewiesen.
+
+**Neu**
+- Quittungen sind bei neuen Betrieben ausgeschaltet und lassen sich nach einem Hinweis zur Kassenpflicht einschalten. Bestehende Betriebe behalten sie.
+- Google-Abgleich ohne eigene Client-ID möglich, sobald der Anbieter seine in `anbieter.js` einträgt.
+- Bauanleitung für Apple App Store und Google Play (`build-app.yml`).
+- Nutzungsbedingungen ergänzt: keine elektronische Kasse, Updates.
+
 ## 61 – 27.12.2026
 
 **Neu**

@@ -1,0 +1,15 @@
+{
+  "appId": "de.bojanic.geldverteiler",
+  "appName": "Mein Geldverteiler",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "never",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

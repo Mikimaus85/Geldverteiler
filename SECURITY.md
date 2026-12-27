@@ -7,3 +7,5 @@
 Unterstützt wird immer die neueste Version / only the latest version is supported.
 
 Bitte nie echte Kundendaten, Passwörter oder Sicherungsdateien mitschicken. / Never attach real customer data, passwords or backup files.
+
+Verwendete Bausteine mit Version / bundled components: [sbom.json](sbom.json)

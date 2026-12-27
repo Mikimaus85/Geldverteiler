@@ -1,0 +1,58 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "version": 1,
+ "serialNumber": "urn:uuid:1e3b6d5f-78ab-4b8a-b8cb-012b052033c3",
+ "metadata": {
+  "timestamp": "2026-12-27T12:00:00Z",
+  "component": {
+   "type": "application",
+   "name": "Mein Geldverteiler",
+   "version": "62"
+  },
+  "supplier": {
+   "name": "Miroslav Bojanic"
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "name": "jspdf",
+   "version": "4.2.1",
+   "purl": "pkg:npm/jspdf@4.2.1",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pdfjs-dist",
+   "version": "6.5.438",
+   "purl": "pkg:npm/pdfjs-dist@6.5.438",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fflate",
+   "version": "0.8.4",
+   "purl": "pkg:npm/fflate@0.8.4",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  }
+ ]
+}

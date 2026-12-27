@@ -1,9 +1,9 @@
 /* Mein Geldverteiler – Offline-Speicher (Service Worker)
    Bei jeder neuen App-Version VERSION erhöhen, damit die Geräte das Update laden.
    Alle Programmteile liegen auf dem eigenen Server; es werden keine Dienste Dritter geladen. */
-const VERSION = 'gv-61-1';
+const VERSION = 'gv-62-1';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'anbieter.js', 'datenschutz.html', 'impressum.html', 'nutzungsbedingungen.html', 'support.html', 'werbung.html',
-  'jspdf.umd.min.js', 'pdf.min.js', 'pdf.worker.min.js',
+  'jspdf.umd.min.js', 'pdf.min.js', 'pdf.worker.min.js', 'jbig2_nowasm_fallback.js', 'openjpeg_nowasm_fallback.js',
   'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'favicon-32.png'];
 /* Diese Dateien zuerst frisch vom Server holen (Änderungen an Anbieter-Angaben und Rechtstexten wirken sofort), ohne Internet aus dem Speicher */
 const FRESH = ['anbieter.js', 'datenschutz.html', 'impressum.html', 'nutzungsbedingungen.html', 'support.html'];

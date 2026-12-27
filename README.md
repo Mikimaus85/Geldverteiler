@@ -2,7 +2,7 @@
 
 **Wissen, was dir wirklich gehört: Einnahmen, Ausgaben, Rechnungen, Kassenbuch und Steuerrücklagen für Kleinunternehmer und Ein-Personen-Betriebe in Deutschland.**
 
-Version 61 · Deutsch · iPhone, iPad, Android, Windows, macOS, Linux · [English](README.en.md)
+Version 62 · Deutsch · iPhone, iPad, Android, Windows, macOS, Linux · [English](README.en.md)
 
 [**App öffnen**](https://mikimaus85.github.io/Geldverteiler/) · [Werbeseite](https://mikimaus85.github.io/Geldverteiler/werbung.html) · [Hilfe](https://mikimaus85.github.io/Geldverteiler/support.html) · [Datenschutz](https://mikimaus85.github.io/Geldverteiler/datenschutz.html) · [Impressum](https://mikimaus85.github.io/Geldverteiler/impressum.html)
 
@@ -13,7 +13,7 @@ Version 61 · Deutsch · iPhone, iPad, Android, Windows, macOS, Linux · [Englis
 | Bereich | Funktionen |
 |---|---|
 | **Privat verfügbar** | eine Zahl nach Umsatzsteuer, Einkommensteuer, Gewerbesteuer, Fixkosten und Reserve |
-| **Einnahmen** | bar, PayPal und Bank, eigene Bereiche je Branche, Gebühren, Quittungen |
+| **Einnahmen** | bar, PayPal und Bank, eigene Bereiche je Branche, Gebühren, auf Wunsch Quittungen für verbuchte Bareinnahmen |
 | **Ausgaben** | Belege als PDF oder Foto, erkennt Betrag, Datum, Händler und Umsatzsteuer, warnt vor Doppelbuchungen |
 | **Rechnungen** | alle Pflichtangaben, fortlaufende Nummer, Übertrag auf jeder Seite, QR-Code, Storno, Mahnung, E-Rechnung (XRechnung) |
 | **Konten** | Bank, Kasse, PayPal, Kontoauszug als CSV, Kassenbuch als PDF, Kassensturz |
@@ -49,9 +49,10 @@ Wer eigene Änderungen an `index.html` macht, muss in `sw.js` die Zeile `VERSION
 | `sw.js`, `manifest.webmanifest` | Offline-Betrieb und Symbol |
 | `anbieter.js` | Anbieter-Angaben für Impressum und Datenschutz |
 | `impressum.html`, `datenschutz.html`, `nutzungsbedingungen.html`, `support.html`, `werbung.html` | öffentliche Seiten |
-| `jspdf.umd.min.js`, `pdf.min.js`, `pdf.worker.min.js`, `LICENSE-*.txt` | PDF-Bibliotheken mit Lizenz, lokal eingebunden |
+| `jspdf.umd.min.js`, `pdf.min.js`, `pdf.worker.min.js`, `jbig2_nowasm_fallback.js`, `openjpeg_nowasm_fallback.js`, `LICENSE-*.txt` | PDF-Bibliotheken mit Lizenz, lokal eingebunden |
 | `icon-*.png`, `favicon-32.png`, `bild-*.jpg` | Symbole und Bilder für diese Seite |
-| `README*.md`, `CHANGELOG.md`, `LICENSE.md`, `SECURITY.md` | Dokumentation |
+| `build-app.yml`, `package.json`, `capacitor.config.json`, `PrivacyInfo.xcprivacy` | Bau der Android- und iOS-App |
+| `README*.md`, `CHANGELOG.md`, `LICENSE.md`, `SECURITY.md`, `sbom.json` | Dokumentation, Stückliste der Bausteine |
 
 ## Technik
 
