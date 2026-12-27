@@ -15,13 +15,14 @@ if(window.top!==window.self){document.documentElement.innerHTML='<body style="fo
 <meta name="apple-mobile-web-app-title" content="Geldverteiler">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f4f6f5">
+<script>try{var th=localStorage.getItem('gv_theme');if(th==='light'||th==='dark')document.documentElement.setAttribute('data-theme',th)}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <style>
 .stl{color:var(--mut);font-size:12px;padding:6px 2px;margin:10px 0}
 :root{--cin:#1f6fc5;--cex:#c25e00}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cin:#4a95e6;--cex:#d97a22}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cin:#4a95e6;--cex:#d97a22}}:root[data-theme="dark"]{--cin:#4a95e6;--cex:#d97a22}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
 .kpi span{display:block;color:var(--mut);font-size:13px}.kpi b{display:block;font-size:20px;margin-top:2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.kpi div{font-size:12px;color:var(--mut);margin-top:2px}
@@ -29,10 +30,10 @@ if(window.top!==window.self){document.documentElement.innerHTML='<body style="fo
 .hbr{margin:9px 0}.hbl{display:flex;justify-content:space-between;gap:10px;font-size:14px}.hbl span{min-width:0;overflow-wrap:anywhere}.hbl b{white-space:nowrap;font-variant-numeric:tabular-nums}.hbl small{color:var(--mut);font-weight:400}
 .hbt{height:8px;border-radius:4px;background:var(--line);margin-top:4px;overflow:hidden}.hbt i{display:block;height:100%;border-radius:4px}
 .pot{border-top:1px solid var(--line);padding:10px 0}.pot:first-of-type{border-top:0}.pot p{margin:4px 0 8px;font-size:14px}.pot button{width:auto;padding:8px 14px}
-.wzh{display:flex;gap:8px;justify-content:center;margin:6px 0 4px}.wzh span{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--mut)}.wzh span.on{background:var(--green);color:#fff;border-color:var(--green)}.wzh span.ok{background:var(--gbg);color:var(--green);border-color:var(--green)}
-:root{--bg:#f4f6f5;--card:#fff;--tx:#17211d;--mut:#5d6b65;--line:#dbe3df;--green:#0f7a4a;--gbg:#dff3e8;--orange:#b85c00;--obg:#fdecd6;--red:#b3261e;--rbg:#fbe0dd;--ink:#17211d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101613;--card:#18211d;--tx:#eaf1ed;--mut:#9aa9a2;--line:#2a3730;--green:#4cd08c;--gbg:#123524;--orange:#ffa94d;--obg:#3a2713;--red:#ff8a80;--rbg:#41201d;--ink:#eaf1ed;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101613;--card:#18211d;--tx:#eaf1ed;--mut:#9aa9a2;--line:#2a3730;--green:#4cd08c;--gbg:#123524;--orange:#ffa94d;--obg:#3a2713;--red:#ff8a80;--rbg:#41201d;--ink:#eaf1ed;color-scheme:dark}
+.wzh{display:flex;gap:8px;justify-content:center;margin:6px 0 4px}.wzh span{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--mut)}.wzh span.on{background:var(--green);color:var(--on);border-color:var(--green)}.wzh span.ok{background:var(--gbg);color:var(--green);border-color:var(--green)}
+:root{--on:#fff;--bg:#f4f6f5;--card:#fff;--tx:#17211d;--mut:#5d6b65;--line:#dbe3df;--green:#0f7a4a;--gbg:#dff3e8;--orange:#b85c00;--obg:#fdecd6;--red:#b3261e;--rbg:#fbe0dd;--ink:#17211d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--on:#0b1410;--bg:#101613;--card:#18211d;--tx:#eaf1ed;--mut:#9aa9a2;--line:#2a3730;--green:#4cd08c;--gbg:#123524;--orange:#ffa94d;--obg:#3a2713;--red:#ff8a80;--rbg:#41201d;--ink:#eaf1ed;color-scheme:dark}}:root[data-theme="dark"]{--on:#0b1410;--bg:#101613;--card:#18211d;--tx:#eaf1ed;--mut:#9aa9a2;--line:#2a3730;--green:#4cd08c;--gbg:#123524;--orange:#ffa94d;--obg:#3a2713;--red:#ff8a80;--rbg:#41201d;--ink:#eaf1ed;color-scheme:dark}
+:root[data-theme="dark"]{--on:#0b1410;--bg:#101613;--card:#18211d;--tx:#eaf1ed;--mut:#9aa9a2;--line:#2a3730;--green:#4cd08c;--gbg:#123524;--orange:#ffa94d;--obg:#3a2713;--red:#ff8a80;--rbg:#41201d;--ink:#eaf1ed;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 main{max-width:640px;margin:0 auto;padding:16px 16px 96px}
@@ -47,7 +48,7 @@ h1{font-size:22px;margin:4px 0 14px}h2{font-size:17px;margin:20px 0 8px}
 .o{color:var(--orange)}.g{color:var(--green)}.r{color:var(--red)}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 button,.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:16px;background:var(--ink);color:var(--bg);cursor:pointer;width:100%}
-button.gr{background:var(--green);color:#fff}button.or{background:var(--orange);color:#fff}button.sec{background:var(--card);color:var(--tx);border:1px solid var(--line)}
+button.gr{background:var(--green);color:var(--on)}button.or{background:var(--orange);color:var(--on)}button.sec{background:var(--card);color:var(--tx);border:1px solid var(--line)}
 label,h2,summary{scroll-margin-top:84px}
 button.sm{padding:8px 12px;width:auto;font-size:14px;min-height:44px;min-width:44px}
 .lz>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none;margin:-8px 0;font-size:16px}.lz>summary::-webkit-details-marker{display:none}.lz>summary::after{content:'›';margin-left:auto;font-size:22px;color:var(--mut);transition:transform .15s}.lz[open]>summary::after{transform:rotate(90deg)}.lzb:not(:empty){margin-top:12px}.lzb>h2:first-child{display:none}.lzb .card{border:0;padding:0;box-shadow:none;margin-left:0;margin-right:0}
@@ -92,7 +93,7 @@ img,table{max-width:100%}.sc{overflow-x:auto}
 .seg{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin:6px 0 12px;overflow-x:auto;scrollbar-width:none}
 .seg::-webkit-scrollbar{display:none}
 .seg button{flex:1 1 0!important;width:auto!important;min-width:0!important;margin:0!important;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;color:var(--mut);border:0;border-radius:10px;padding:7px 8px;font-size:12px;font-weight:700}
-.seg button i{font-style:normal;font-size:18px}.seg button.on{background:var(--green);color:#fff}
+.seg button i{font-style:normal;font-size:18px}.seg button.on{background:var(--green);color:var(--on)}
 .lsb{position:relative;margin:4px 0 8px}.lsb input{margin:0;-webkit-appearance:none;appearance:none}.lsb small{display:block;color:var(--mut);font-size:12px;margin:3px 2px 0;min-height:0}
 #fv{position:fixed;inset:0;z-index:65;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
 body.fvo{overflow:hidden}
@@ -129,7 +130,7 @@ nav button{flex:1 1 0!important;width:auto!important;min-width:0!important;paddi
 /* V47 */
 button{transition:transform .08s ease,filter .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent}
 button:not(:disabled):active{transform:scale(.97);filter:brightness(.93)}
-button.rd{background:var(--red,#c8402f);color:#fff}
+button.rd{background:var(--red,#c8402f);color:var(--on)}
 .rip{position:absolute;border-radius:50%;background:currentColor;opacity:.18;transform:scale(0);animation:rip .5s ease-out;pointer-events:none}
 @keyframes rip{to{transform:scale(2.4);opacity:0}}
 #toast{display:none;width:max-content;max-width:min(92vw,520px);text-align:left;padding:11px 16px 11px 40px;box-shadow:0 6px 24px rgba(0,0,0,.22);bottom:calc(90px + env(safe-area-inset-bottom,0px))}
@@ -166,6 +167,7 @@ button.rd{background:var(--red,#c8402f);color:#fff}
 .dikt-an{background:#b3261e!important;color:#fff!important;border-color:#b3261e!important}
 .ck input[type=checkbox]{flex:none}
 .seg.s7{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}@media(min-width:620px){.seg.s7{grid-template-columns:repeat(7,minmax(0,1fr))}}
+button{overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
 </style>
 <script>(function(){var sa=!(window.claude&&window.claude.use),C='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',L=sa?['jspdf.umd.min.js']:[C],i=0;
 function nx(){if(i>=L.length)return;var s=document.createElement('script');s.src=L[i++];s.onerror=function(){s.remove();nx()};document.head.appendChild(s)}nx();
@@ -280,6 +282,90 @@ var DIKT=(function(){
   c.tm=setTimeout(function(){if(!c.hit&&!c.fin){try{c.r.abort()}catch(e){}fail()}},12000);go()}
  return {start:start,stop:stop,an:function(){return !!cur}};
 })();
+</script>
+<script>
+/* ================= DATEV-Format (EXTF 700): schreiben und lesen =================
+   Buchungsstapel = Kategorie 21, Formatversion 13, 125 Felder. Debitoren/Kreditoren = Kategorie 16, Version 5.
+   Zeichensatz Windows-1252, Zeilenende CR LF. Quelle: DATEV-Dokument 1003221 und developer.datev.de */
+const DTV=(()=>{
+ const R2=x=>{x=+x||0;const s=x<0?-1:1;return s*Math.round(Math.abs(x)*100+1e-7)/100},P2=n=>String(n).padStart(2,'0');
+ const num=(p,n)=>{const o=[];for(let i=1;i<=n;i++)o.push(p.replace('#',i));return o};
+ const C21=['Umsatz (ohne Soll/Haben-Kz)','Soll/Haben-Kennzeichen','WKZ Umsatz','Kurs','Basis-Umsatz','WKZ Basis-Umsatz','Konto','Gegenkonto (ohne BU-Schlüssel)','BU-Schlüssel','Belegdatum','Belegfeld 1','Belegfeld 2','Skonto','Buchungstext','Postensperre','Diverse Adressnummer','Geschäftspartnerbank','Sachverhalt','Zinssperre','Beleglink']
+  .concat(...[1,2,3,4,5,6,7,8].map(i=>['Beleginfo - Art '+i,'Beleginfo - Inhalt '+i]),['KOST1 - Kostenstelle','KOST2 - Kostenstelle','Kost-Menge','EU-Land u. UStID (Bestimmung)','EU-Steuersatz (Bestimmung)','Abw. Versteuerungsart','Sachverhalt L+L','Funktionsergänzung L+L','BU 49 Hauptfunktionstyp','BU 49 Hauptfunktionsnummer','BU 49 Funktionsergänzung'],...num('#',20).map(i=>['Zusatzinformation - Art '+i,'Zusatzinformation- Inhalt '+i]),
+  ['Stück','Gewicht','Zahlweise','Forderungsart','Veranlagungsjahr','Zugeordnete Fälligkeit','Skontotyp','Auftragsnummer','Buchungstyp','USt-Schlüssel (Anzahlungen)','EU-Land (Anzahlungen)','Sachverhalt L+L (Anzahlungen)','EU-Steuersatz (Anzahlungen)','Erlöskonto (Anzahlungen)','Herkunft-Kz','Buchungs GUID','KOST-Datum','SEPA-Mandatsreferenz','Skontosperre','Gesellschaftername','Beteiligtennummer','Identifikationsnummer','Zeichnernummer','Postensperre bis','Bezeichnung SoBil-Sachverhalt','Kennzeichen SoBil-Buchung','Festschreibung','Leistungsdatum','Datum Zuord. Steuerperiode','Fälligkeit','Generalumkehr (GU)','Steuersatz','Land','Abrechnungsreferenz','BVV-Position','EU-Land u. UStID (Ursprung)','EU-Steuersatz (Ursprung)','Abw. Skontokonto']);
+ const C16=['Konto','Name (Adressattyp Unternehmen)','Unternehmensgegenstand','Name (Adressattyp natürl. Person)','Vorname (Adressattyp natürl. Person)','Name (Adressattyp keine Angabe)','Adressattyp','Kurzbezeichnung','EU-Land','EU-UStID','Anrede','Titel/Akad. Grad','Adelstitel','Namensvorsatz','Adressart','Straße','Postfach','Postleitzahl','Ort','Land','Versandzusatz','Adresszusatz','Abweichende Anrede','Abw. Zustellbezeichnung 1','Abw. Zustellbezeichnung 2','Kennz. Korrespondenzadresse','Adresse Gültig von','Adresse Gültig bis','Telefon','Bemerkung (Telefon)','Telefon GL','Bemerkung (Telefon GL)','E-Mail'];
+ /* Welche Felder sind Text und stehen in Anführungszeichen */
+ const Q21=new Set([1,2,5,8,10,11,13,15,19,...Array.from({length:16},(_,i)=>20+i),36,37,39,41,...Array.from({length:40},(_,i)=>47+i),94,96,101,102,104,106,108,110,117,119,120,122]);
+ const M={'€':0x80,'‚':0x82,'„':0x84,'…':0x85,'‘':0x91,'’':0x92,'“':0x93,'”':0x94,'–':0x96,'—':0x97,'Š':0x8a,'š':0x9a,'Ž':0x8e,'ž':0x9e};
+ const LAT={'č':'c','ć':'c','đ':'dj','Č':'C','Ć':'C','Đ':'Dj'};
+ const enc=s=>{s=String(s).replace(/[čćđČĆĐ]/g,c=>LAT[c]);const o=new Uint8Array(s.length);for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);o[i]=M[s[i]]!=null?M[s[i]]:c<256?c:63}return o};
+ const dec=u8=>{if(u8[0]===0xEF&&u8[1]===0xBB)return new TextDecoder('utf-8').decode(u8.subarray(3));try{return new TextDecoder('utf-8',{fatal:true}).decode(u8)}catch(e){return new TextDecoder('windows-1252').decode(u8)}};
+ const q=(s,n)=>'"'+String(s==null?'':s).replace(/"/g,"'").replace(/[\r\n;]+/g,' ').slice(0,n||60)+'"';
+ /* Belegfeld 1: nur Ziffern, Buchstaben ohne Umlaute und $ & % * + - / */
+ const bf=s=>String(s==null?'':s).replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/Ä/g,'Ae').replace(/Ö/g,'Oe').replace(/Ü/g,'Ue').replace(/ß/g,'ss').replace(/[^A-Za-z0-9$&%*+\-\/]/g,'').replace(/^[-+*\/]+|[-+*\/]+$/g,'').slice(0,36);
+ const am=n=>R2(Math.abs(n)).toFixed(2).replace('.',','),ddmm=d=>d.slice(8,10)+d.slice(5,7),ddmmyyyy=d=>d.slice(8,10)+d.slice(5,7)+d.slice(0,4),ymd=d=>d.replace(/-/g,'');
+ const wjs=(d,m)=>{m=Math.min(12,Math.max(1,+m||1));const y=+d.slice(0,4);return (+d.slice(5,7)>=m?y:y-1)+P2(m)+'01'};
+ const stamp=()=>{const n=new Date();return n.getFullYear()+P2(n.getMonth()+1)+P2(n.getDate())+P2(n.getHours())+P2(n.getMinutes())+P2(n.getSeconds())+String(n.getMilliseconds()).padStart(3,'0')};
+ const head=(cat,name,ver,o)=>['"EXTF"',700,cat,q(name),ver,stamp(),'','"RE"',q(o.by||'',25),'""',String(o.ber||'').replace(/\D/g,''),String(o.man||'').replace(/\D/g,''),wjs(o.from,o.wj),o.len||4,cat===21?ymd(o.from):'',cat===21?ymd(o.to):'',cat===21?q(o.label||'Buchungsstapel',30):'""','""',cat===21?1:'',cat===21?0:'',cat===21?0:'',cat===21?'"EUR"':'""','','""','','',q(o.skr||'03'),'','','""','""'].join(';');
+ const acc=(k,len)=>{k=String(k||'').replace(/\D/g,'');return k.length===4&&len>4?k.padEnd(len,'0'):k};
+ /* rows: {a,sh,k,g,bu,d,b1,b2,t,f} */
+ const stapel=(rows,o)=>{const L=[head(21,'Buchungsstapel',13,o),C21.join(';')];
+  rows.forEach(r=>{let a=R2(r.a),sh=r.sh||'S';if(!a)return;if(a<0){a=-a;sh=sh==='S'?'H':'S'}
+   const f=C21.map((_,i)=>Q21.has(i)?'""':'');f[0]=am(a);f[1]=q(sh);f[2]='"EUR"';f[6]=r.kp?r.k:acc(r.k,o.len);f[7]=r.gp?r.g:acc(r.g,o.len);f[8]=q(r.bu||'',4);f[9]=ddmm(r.d);f[10]=q(bf(r.b1)||ymd(r.d),36);f[11]=q(bf(r.b2),12);f[13]=q(r.t,60);f[113]=0;if(r.f)f[116]=ddmmyyyy(r.f);L.push(f.join(';'))});
+  return {u8:enc(L.join('\r\n')+'\r\n'),n:L.length-2}};
+ /* L: {no,name,street,zip,city,ust,tel,mail} */
+ const debitoren=(L,o)=>enc([head(16,'Debitoren/Kreditoren',5,o),C16.join(';')].concat(L.map(c=>{const f=C16.map(()=>'""');f[0]=c.no;f[1]=q(c.name,50);f[6]='"2"';f[7]=q(c.name,15);const u=/^([A-Z]{2})(.+)$/.exec(String(c.ust||'').replace(/\s/g,'').toUpperCase());if(u){f[8]=q(u[1]);f[9]=q(u[2],13)}f[14]='"STR"';f[15]=q(c.street,36);f[17]=q(c.zip,10);f[18]=q(c.city,30);f[19]='"DE"';f[25]='1';f[26]='';f[27]='';f[28]=q(c.tel,60);f[32]=q(c.mail,60);return f.join(';')})).join('\r\n')+'\r\n');
+ /* ---- Lesen ---- */
+ const split=t=>{const out=[];let row=[],c='',i=0,inq=false;const n=t.length;for(;i<n;i++){const ch=t[i];if(inq){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else inq=false}else c+=ch}else if(ch==='"')inq=true;else if(ch===';'){row.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(c);c='';if(row.length>1||row[0])out.push(row);row=[]}else c+=ch}if(c||row.length){row.push(c);out.push(row)}return out};
+ const pn=s=>{s=String(s||'').trim();return s.indexOf(',')>-1?parseFloat(s.replace(/\./g,'').replace(',','.'))||0:parseFloat(s)||0};
+ const read=u8=>{const t=dec(u8),R=split(t),h=R[0]||[];if(!/^(EXTF|DTVF)$/.test(String(h[0]).trim()))return null;const cat=+h[2],o={cat,name:h[3],ver:+h[4],ber:h[10]||'',man:h[11]||'',wj:h[12]||'',len:+h[13]||4,from:h[14]||'',to:h[15]||'',label:h[16]||'',skr:String(h[26]||''),rows:[]},cols=(R[1]||[]).map(x=>x.trim()),ix=(n,d)=>{const i=cols.indexOf(n);return i>-1?i:d},B=R.slice(2);
+  if(cat===21){const I={a:ix(C21[0],0),sh:ix(C21[1],1),k:ix('Konto',6),g:ix(C21[7],7),bu:ix(C21[8],8),d:ix(C21[9],9),b1:ix(C21[10],10),b2:ix(C21[11],11),sk:ix('Skonto',12),t:ix('Buchungstext',13),gu:ix('Generalumkehr (GU)',117),st:ix('Steuersatz',118)},wy=+o.wj.slice(0,4)||new Date().getFullYear(),wm=+o.wj.slice(4,6)||1;
+   B.forEach((r,i)=>{const dd=String(r[I.d]||'').replace(/\D/g,'').padStart(4,'0'),m=+dd.slice(2,4),y=m>=wm?wy:wy+1;if(!r[I.k]||!r[I.g]||!(m>=1&&m<=12))return;const gu=/^(1|G)$/i.test(String(r[I.gu]||''));let a=pn(r[I.a]),sh=String(r[I.sh]||'S').toUpperCase()==='H'?'H':'S';if(gu)a=-a;o.rows.push({i,a,sh,k:String(r[I.k]).trim(),g:String(r[I.g]).trim(),bu:String(r[I.bu]||'').trim().replace(/^0+/,''),d:y+'-'+P2(m)+'-'+dd.slice(0,2),b1:String(r[I.b1]||'').trim(),b2:String(r[I.b2]||'').trim(),sk:pn(r[I.sk]),t:String(r[I.t]||'').trim(),st:pn(r[I.st])})})}
+  else if(cat===16)B.forEach(r=>{if(r[0])o.rows.push({no:r[0].trim(),name:(r[1]||[r[4],r[3]].filter(Boolean).join(' ')||r[5]||'').trim(),pers:!r[1]&&!!r[3],ust:r[9]?(r[8]||'')+r[9]:'',street:r[15]||'',zip:r[17]||'',city:r[18]||'',tel:r[28]||'',mail:r[32]||''})});
+  else if(cat===20)B.forEach(r=>{if(r[0])o.rows.push({no:r[0].trim(),n:r[1]||r[3]||''})});
+  return o};
+ /* Konto auf vier Stellen zurückführen (84000 -> 8400), Personenkonten bleiben */
+ const k4=(k,len)=>k.length===len&&len>4?k.slice(0,4):k.length<4?k.padStart(4,'0'):k;
+ const isP=(k,len)=>k.length===len+1,isDeb=(k,len)=>isP(k,len)&&/^[1-6]/.test(k),isKre=(k,len)=>isP(k,len)&&/^[7-9]/.test(k);
+ const skrOf=f=>/4/.test(f.skr)?'04':/3/.test(f.skr)?'03':(()=>{let a=0,b=0;f.rows.forEach(r=>[r.k,r.g].forEach(k=>{if(isP(k,f.len))return;const x=k4(k,f.len);if(/^(12|8[34]|49|17|10)/.test(x))a++;if(/^(18|4[34]0|68|38|16)/.test(x))b++}));return b>a?'04':'03'})();
+ const buR=b=>/^(9|401|3|101)$/.test(b)?19:/^(8|402|2|102)$/.test(b)?7:/^(94|526)$/.test(b)?'rc':/^(91|527)$/.test(b)?'rc':/^40$/.test(b)?0:null;
+ /* Steuersatz aus Konto (Automatikkonten) */
+ const auR=(k,s)=>s==='04'?(/^(44\d\d|540\d|3272)$/.test(k)&&!/^44[1-3]/.test(k)?19:/^(430\d|530\d)$/.test(k)?7:/^(592\d|4337)$/.test(k)?'rc':null):(/^(840\d|340\d|1718)$/.test(k)?19:/^(830\d|330\d)$/.test(k)?7:/^(312\d|8337)$/.test(k)?'rc':null);
+ /* Bankbewegungen aus dem Stapel herausarbeiten. money: {konto4:'b'|'k'|'p'|'r'} */
+ const moves=(f,money)=>{const s=skrOf(f),L=f.len,out=[],cnt={},skip={n:0,L:[]},X=f.rows.map(r=>({r,D:r.sh==='S'?r.k:r.g,C:r.sh==='S'?r.g:r.k})),mk=k=>isP(k,L)?'':money[k4(k,L)]||'';
+  const byP={};X.forEach(x=>{[['D',x.D,x.C],['C',x.C,x.D]].forEach(([side,k,o])=>{if(isP(k,L)&&!isP(o,L)&&!mk(o))(byP[k]=byP[k]||[]).push({b1:x.r.b1,side,o:k4(o,L),bu:x.r.bu,a:x.r.a,d:x.r.d,st:x.r.st})})});
+  X.forEach(({r,D,C})=>{let a=r.a;if(a<0){a=-a;[D,C]=[C,D]}const md=mk(D),mc=mk(C);if(!md&&!mc){skip.n++;if(skip.L.length<200)skip.L.push(r);return}
+   const o={i:r.i,d:r.d,a:R2(a),t:r.t,b1:r.b1,key:['dv',f.man||'0',r.d,R2(a),D,C,r.b1,r.t].join('|')};{const kn=cnt[o.key]=(cnt[o.key]||0)+1;if(kn>1)o.key+='|'+kn}
+   if(md&&mc){out.push(Object.assign(o,{kind:'move',from:mc,to:md}));return}
+   const inn=!!md,cp=inn?C:D;o.dir=inn?'in':'out';o.m=md||mc;o.p=isP(cp,L)?cp:'';o.k=isP(cp,L)?cp:k4(cp,L);let k=o.k,bu=r.bu,st=r.st;
+   if(o.p){const c=(byP[cp]||[]).filter(z=>z.side===(inn?'D':'C')),h=c.find(z=>z.b1&&z.b1===r.b1)||(c.length&&new Set(c.map(z=>z.o)).size===1?c[0]:null);if(h){k=h.o;bu=h.bu;st=h.st;o.via=1;o.k2=k}else o.unk=1}
+   const br=buR(bu),ar=auR(k,s);o.r=br!=null?br:st?R2(st):ar!=null?ar:0;
+   const T=s==='04'?[/^38(0|1|2|3|4)\d$/,/^76[03]\d$/,/^76[14]\d$/]:[/^17([7-9])\d$/,/^22[0-1]\d$/,/^432\d$/];
+   o.kind=o.unk?(inn?'inc':'exp'):T[0].test(k)&&!/^(1718|3272)$/.test(k)?'pay':T[1].test(k)?'pay':T[2].test(k)?'pay':(s==='04'?/^2[01]\d\d$/:/^(18|19)\d\d$/).test(k)?'priv':(s==='04'?/^(0|1|2|3)/:/^(0|1|9)/).test(k)&&!/^(1718|1710|3272|3250)$/.test(k)?'move':inn?'inc':'exp';
+   if(o.kind==='pay')o.tax=T[0].test(k)?'v':T[1].test(k)?'k':'g';
+   /* Erstattung auf Aufwandskonto = negative Ausgabe */
+   if(o.kind==='inc'&&!o.unk&&(s==='04'?/^[567]/:/^[234]/).test(k)){o.kind='exp';o.neg=1}
+   if(o.kind==='exp'&&!o.unk&&(s==='04'?/^4/:/^8/).test(k)){o.kind='inc';o.neg=1}
+   out.push(o)});
+  return {skr:s,L:out,skip}};
+ const vatSplit=(a,v)=>{a=R2(a);v=R2(v);if(!v)return [{a,r:0}];const s=a<0?-1:1;if(Math.abs(v-R2(a*19/119))<0.016)return [{a,r:19}];if(Math.abs(v-R2(a*7/107))<0.016)return [{a,r:7}];const x=R2((v-a*7/107)/(19/119-7/107));if(x*s>0&&x*s<a*s)return [{a:x,r:19,mix:1},{a:R2(a-x),r:7,mix:1}];const y=R2(v*119/19);if(y*s<a*s)return [{a:y,r:19,mix:1},{a:R2(a-y),r:0,mix:1}];return [{a,r:0,bad:1}]};
+ return {stapel,debitoren,read,moves,k4,isDeb,isKre,isP,skrOf,vatSplit,bf,enc,dec,acc,C21}})();
+
+/* ================= E-Mail mit Anhang =================
+   Handy: Teilen-Menü (Mail wählen, Anhang ist drin). Rechner: fertiger E-Mail-Entwurf (.eml) mit Anhang. */
+const MAILX=(()=>{
+ const b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)},T=new TextEncoder(),w=s=>s.replace(/(.{76})/g,'$1\r\n'),h=s=>/^[\x20-\x7e]*$/.test(s)?s:String(s).match(/.{1,30}/gsu).map(x=>'=?UTF-8?B?'+b64(T.encode(x))+'?=').join('\r\n ');
+ const mime=n=>/\.pdf$/i.test(n)?'application/pdf':/\.zip$/i.test(n)?'application/zip':/\.xml$/i.test(n)?'application/xml':/\.csv$/i.test(n)?'text/csv':'application/octet-stream',cl=s=>String(s||'').replace(/[\r\n]+/g,' ').trim();
+ const eml=o=>{const b='=_gv_'+Date.now().toString(36)+Math.random().toString(36).slice(2);return T.encode(['To: '+cl(o.to),'Subject: '+h(cl(o.subj)),'X-Unsent: 1','MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+b+'"','','--'+b,'Content-Type: text/plain; charset=utf-8','Content-Transfer-Encoding: base64','',w(b64(T.encode(String(o.body||'').replace(/\r?\n/g,'\r\n'))))].concat(...(o.files||[]).map(f=>['--'+b,'Content-Type: '+mime(f.name)+'; name="'+f.name.replace(/[^\x20-\x7e]|"/g,'_')+'"','Content-Transfer-Encoding: base64','Content-Disposition: attachment; filename="'+f.name.replace(/[^\x20-\x7e]|"/g,'_')+'"','',w(b64(f.u8))]),['--'+b+'--','']).join('\r\n'))};
+ const files=o=>(o.files||[]).map(f=>{try{return new File([f.u8],f.name,{type:mime(f.name)})}catch(e){return null}}).filter(Boolean);
+ const mob=()=>/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||''));
+ const can=o=>{try{return mob()&&!!navigator.canShare&&navigator.canShare({files:files(o)})}catch(e){return false}};
+ const cap=()=>{const C=window.Capacitor&&window.Capacitor.Plugins;return C&&C.Filesystem&&C.Share?C:null};
+ const share=async o=>{try{if(navigator.clipboard&&o.to)navigator.clipboard.writeText(o.to).catch(()=>{})}catch(e){}const C=cap();try{if(C){const L=[];for(const f of o.files){const r=await C.Filesystem.writeFile({path:f.name,data:b64(f.u8),directory:'CACHE'});L.push(r.uri)}await C.Share.share({title:o.subj,text:o.body,files:L})}else await navigator.share({files:files(o),title:o.subj,text:o.body});return true}catch(e){if(e&&(e.name==='AbortError'||/cancel/i.test(String(e.message))))return false;throw e}};
+ const mailto=o=>{const a=document.createElement('a');a.href='mailto:'+encodeURIComponent(cl(o.to)).replace(/%40/g,'@').replace(/%2C/g,',')+'?subject='+encodeURIComponent(cl(o.subj))+'&body='+encodeURIComponent(o.body||'').replace(/%0A/g,'%0D%0A');document.body.appendChild(a);a.click();a.remove()};
+ const ok=m=>/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(String(m||'').trim());
+ return {eml,can:o=>!!cap()||can(o),share,mailto,ok}})();
+
 </script>
 <script>
 var K='geldverteiler_v1';
@@ -446,6 +532,7 @@ function stbZip(per){
  toast('Paket für '+rg[2]+' wird erstellt …');
  return docFiles(inP,base,sub,F,M,miss,idx).then(function(){
   kbFiles(inP,add,'');
+  try{var DV=dvFiles(rg[0],rg[1]);if(DV.n)DV.files.forEach(function(f){add('07_DATEV/'+f.name,f.data)})}catch(e){}
   var bw=csvZahl(inP);if(bw)add('06_Zahlungen/Steuern_Entnahmen_Umbuchungen_'+tg+'.csv',bw);
   var si=0,su=0,se=0,sv=0,nb=noBel(inP);S.inc.forEach(function(e){if(inP(e.d)){si+=e.a;su+=R?e.a*(+e.r||0)/(100+(+e.r||0)):0}});S.exp.forEach(function(e){if(inP(e.d)){se+=e.a;sv+=R&&e.ded?(e.v||0):0}});
   var notes=S.inc.concat(S.exp).filter(function(e){return inP(e.d)&&e.sn}).map(function(e){return '- '+dt(e.d)+' '+eur(e.a)+': '+e.sn}),cn=function(d){return F.filter(function(x){return x.name.indexOf(base+d)===0}).length},ln=function(d,t){var n=cn(d);return n?(d+'                              ').slice(0,26)+n+(n===1?' Datei':' Dateien')+' · '+t:null};
@@ -456,13 +543,13 @@ function stbZip(per){
    'Unternehmen: '+[co.name,co.owner].filter(Boolean).join(', '),'Anschrift: '+[co.street,co.city].filter(Boolean).join(', '),'Steuernummer: '+(co.stnr||'–')+(co.ustid?' · USt-IdNr.: '+co.ustid:''),'Umsatzsteuer: '+(R?'Regelbesteuerung ('+(S.set.vm==='soll'?'Soll':'Ist')+'-Versteuerung)':'Kleinunternehmer nach § 19 UStG'),'',
    'SUMMEN IM ZEITRAUM','Einnahmen brutto: '+eur(si)+(R?' · darin Umsatzsteuer: '+eur(su):''),'Ausgaben brutto: '+eur(se)+(R?' · darin Vorsteuer (abzugsfähig): '+eur(sv):''),R?'Umsatzsteuer minus Vorsteuer (Planwert): '+eur(su-sv):null,'',
    'ORDNER','00_Uebersicht             dieses Protokoll, alle Buchungen und die Belegliste als CSV'+(multi&&tg.length===4?', Jahresbericht als PDF':''),
-   ln('01_Eingangsrechnungen','Belege zu Ausgaben'),ln('02_Ausgangsrechnungen','eigene Rechnungen als PDF, bei Geschäftskunden zusätzlich die E-Rechnung (XML ist das Original)'),ln('03_Quittungen','erstellte Quittungen'),ln('04_Einnahmen-Belege','Belege zu Einnahmen, z. B. Provisionsabrechnungen'),ln('05_Kassenbuch','Kassenbuch je Monat (Bargeld)'),ln('06_Zahlungen','Steuerzahlungen, Rücklagen, Entnahmen, Umbuchungen'),'Leere Ordner entfallen.'+(multi?' In 01 bis 04 gibt es je Monat einen Unterordner (JJJJ-MM).':''),'',
+   ln('01_Eingangsrechnungen','Belege zu Ausgaben'),ln('02_Ausgangsrechnungen','eigene Rechnungen als PDF, bei Geschäftskunden zusätzlich die E-Rechnung (XML ist das Original)'),ln('03_Quittungen','erstellte Quittungen'),ln('04_Einnahmen-Belege','Belege zu Einnahmen, z. B. Provisionsabrechnungen'),ln('05_Kassenbuch','Kassenbuch je Monat (Bargeld)'),ln('06_Zahlungen','Steuerzahlungen, Rücklagen, Entnahmen, Umbuchungen'),ln('07_DATEV','Buchungen im DATEV-Format, direkt einlesbar'),'Leere Ordner entfallen.'+(multi?' In 01 bis 04 gibt es je Monat einen Unterordner (JJJJ-MM).':''),'',
    'DATEINAMEN','Nummer_Datum_Art_Name, Datum als TTMMJJJJ. Beispiel: 26-014_13122026_Rechnung_Anna-Beispiel.pdf','Hat ein Beleg keine Nummer, beginnt der Name mit Beleg.','Mehrere Seiten zu einem Beleg enden auf _Teil1, _Teil2.','',
    nb.length?'ACHTUNG: '+nb.length+' abzugsfähige Ausgabe(n) ohne Beleg, siehe Fehlende_Belege_'+tg+'.csv.':'Alle abzugsfähigen Ausgaben haben einen Beleg.',miss.length?'ACHTUNG: '+miss.length+' Datei(en) fehlen oder sind unvollständig, siehe Fehlende_Belege_'+tg+'.csv.':null,notes.length?'\r\nNOTIZEN AN DIE STEUERBERATUNG\r\n'+notes.join('\r\n'):null,'','Die ZIP ist nicht verschlüsselt. Bitte nur auf einem Weg senden, der mit dem Steuerbüro abgestimmt ist.'].filter(function(x){return x!==null}).join('\r\n'));
   return ZIPW.build(F).then(function(z){return zipChk(z,F.length).then(function(){return z})});
  }).then(function(z){
   var de=rg[1]<addD(today(),-1)?rg[1]:addD(today(),-1);
-  fv({name:root+'.zip',data:z,list:zList(F,base),title:'Steuerbüro: '+rg[2]+' · '+mbT(z.length)+' · geprüft',done:function(ok){if(ok){if(de>(S.set.stbDone||''))S.set.stbDone=de;save();if(tab==='dash')draw()}}});
+  fv({name:root+'.zip',data:z,list:zList(F,base),title:'Steuerbüro: '+rg[2]+' · '+mbT(z.length)+' · geprüft',mail:stbMail('Unterlagen '+rg[2]),done:function(ok){if(ok){if(de>(S.set.stbDone||''))S.set.stbDone=de;save();if(tab==='dash')draw()}}});
   if(miss.length)toast(miss.length+' Datei(en) fehlen, siehe Fehlende_Belege');
  }).catch(function(){toast('Paket konnte nicht erstellt werden')});
 }
@@ -1106,6 +1193,7 @@ function twinAsk(t,cb){var o=document.createElement('div');o.id='cfm';o.setAttri
  document.body.appendChild(o);var end=function(v){o.remove();cb(v)};o.querySelector('#twn').onclick=function(){end(false)};o.querySelector('#twy').onclick=function(){end(true)}}
 function bankTwin(e){if((e.k||'b')!=='b')return null;var nk=bkNorm(e.lf||e.n).slice(0,6),rk=bkNorm(e.rn),day=function(d){return Date.parse(d+'T12:00:00Z')/864e5};return S.exp.filter(function(x){if(!x.bank||(x.fl&&x.fl.length)||!sameMoney(x.a,e.a))return false;var dd=Math.round(day(x.d)-day(e.d)),h=bkNorm((x.lf||'')+' '+(x.n||'')+' '+(x.rn||'')),hit=(nk.length>=4&&h.indexOf(nk)>-1)||(rk.length>=3&&h.indexOf(rk)>-1);return dd>=-5&&dd<=(hit?120:14)})[0]||null}
 function expSave(){var a=p($('a').value);if(a<=0){toast('Bitte Betrag eingeben');return}
+ if(CATUNS&&!confirm('Kategorie nicht sicher erkannt.\n\nPasst „'+$('c').value+'“ zu diesem Beleg?'))return;
  if($('c').value==='Arbeitsgeräte'&&a-expVat()>tp(($('d').value||today()).slice(0,4)).gwg&&!confirm('Arbeitsgeräte über '+eur(tp(($('d').value||today()).slice(0,4)).gwg)+' netto sind meist Anlagegüter und werden über mehrere Jahre abgeschrieben, nicht sofort als Ausgabe. Bitte mit dem Steuerberater klären. Trotzdem als Ausgabe speichern?'))return;
  var bw=bwData();if(bw){if(!bw.an||!bw.te||!bw.or){toast('Bewirtung: Anlass, Personen und Restaurant bitte ausfüllen');return}}
  var e={id:id(),d:$('d').value||today(),a:a,c:$('c').value,v:expVat(),ded:$('ded').checked,n:$('n').value,sn:$('sn').value.trim(),k:$('ek').value};if($('lf')){var lf=$('lf').value.trim(),rn=$('rn').value.trim();if(lf)e.lf=lf;if(rn)e.rn=rn}if(bw){e.bw=bw;e.nd=e.ded?bwNd():0}if(closedChk(e.d))return;var ed=EDIT&&EDIT.t==='exp';var _o=ed?byId(S.exp,EDIT.id):null;if(_o&&closedChk(_o.d))return;if(_o){var _df=audDiff(_o,Object.assign({},e,{fl:ATT.old.concat(ATT.add)}));if(_df&&!confirm('Änderung speichern?\n\n'+_df.split('; ').join('\n')+'\n\nDie Änderung wird im Protokoll festgehalten.'))return}else{var _du=dupExp(e);if(_du.length&&!confirm(dupMsg('exp',_du)))return;var _bh=ATT.add.map(function(f){return f._h}).filter(Boolean),_bd=_bh.length?S.exp.concat(S.inc).filter(function(x){return (x.fl||[]).some(function(f){return _bh.indexOf(f.h)>-1})}):[];if(_bd.length&&!confirm('Mögliche Doppelbuchung!\n\nDieser Beleg ist bereits bei der Buchung vom '+dt(_bd[0].d)+' über '+eur(_bd[0].a)+' gespeichert.\n\nTrotzdem noch einmal buchen?'))return}logAdd(_o?'Ausgabe geändert (alt)':'Ausgabe neu',_o||e);if(ed){e.id=EDIT.id;var old=S.exp.filter(function(x){return x.id===e.id})[0];if(old)['auto','bt','bank','pd','rd','fx'].forEach(function(k){if(old[k]!=null)e[k]=old[k]})}
@@ -1186,7 +1274,7 @@ VIEWS.rep=function(){
  h+='<div class="card"><b>Einnahmen nach Bereich (brutto)</b>'+(Object.keys(bs).map(function(k){return row(k,eur(bs[k]))}).join('')||'<p class="note">Noch keine Einnahmen.</p>')+'</div>';
  h+='<div class="card"><b>Ausgaben nach Kategorie (brutto)</b>'+(Object.keys(bc).map(function(k){return row(k,eur(bc[k]))}).join('')||'<p class="note">Noch keine Ausgaben.</p>')+'</div>';
  h+='<h2>Weitere Auswertungen</h2>'+lz('mon','Monatsübersicht',function(){return monthBox(y)})+lz('yrs','Jahresübersicht',yearsBox)+(S.exp.some(function(e){return e.bw&&e.d.slice(0,4)===y})?lz('bw','Bewirtungsbelege',function(){return bwBox(y)}):'')+lz('vat','Umsatzsteuer-Übersicht',function(){return vatBox(y)})+lz('bkl','Alle Buchungen',function(){return '<input aria-label="Buchungen suchen" placeholder="Suchen: Kundin, Kategorie, Betrag" value="'+esc(BS)+'" oninput="BS=this.value;deb(\'bk\',function(){var e=$(\'bkl\');if(e)e.innerHTML=bkList()})"><div id="bkl">'+bkList()+'</div>'})+lz('erw','Erweitert (optional): Monatsabschluss und Änderungsprotokoll',function(){return closeBox()+logBox()});
- h+='<h2>Export für den Steuerberater</h2>'+stbInfo(y)+'<div class="btns"><button class="gr" onclick="dlCsv()">CSV herunterladen</button><button class="or" onclick="dlPdf()">PDF herunterladen</button></div><div class="card" style="margin-bottom:10px"><b>Paket für die Steuerberatung (ZIP)</b><p class="note" style="margin:4px 0 8px">Fertig sortiert in Ordnern: <b>00_Uebersicht</b> (Protokoll, Buchungen, Belegliste, fehlende Belege), <b>01_Eingangsrechnungen</b>, <b>02_Ausgangsrechnungen</b> (PDF und E-Rechnung), <b>03_Quittungen</b>, <b>04_Einnahmen-Belege</b>, <b>05_Kassenbuch</b> und <b>06_Zahlungen</b>. Leere Ordner entfallen.</p>'+fld('Zeitraum',stbOpts())+'<button class="gr" style="margin-top:8px" onclick="stbZip()">Paket erstellen</button></div><button class="sec" onclick="go(\'print\')">Druckansicht</button>'+lz('csv','CSV-Text zum Kopieren',function(){return '<p class="note">Text markieren, kopieren und in eine Datei oder Mail einfügen (Trennzeichen Semikolon).</p><textarea readonly onclick="this.select()">'+csvText(y).replace(/</g,'&lt;')+'</textarea>'});
+ h+='<h2>Export für den Steuerberater</h2>'+stbInfo(y)+'<div class="btns"><button class="gr" onclick="dlCsv()">CSV herunterladen</button><button class="or" onclick="dlPdf()">PDF herunterladen</button></div><div class="card" style="margin-bottom:10px"><b>Paket für die Steuerberatung (ZIP)</b><p class="note" style="margin:4px 0 8px">Fertig sortiert in Ordnern: <b>00_Uebersicht</b> (Protokoll, Buchungen, Belegliste, fehlende Belege), <b>01_Eingangsrechnungen</b>, <b>02_Ausgangsrechnungen</b> (PDF und E-Rechnung), <b>03_Quittungen</b>, <b>04_Einnahmen-Belege</b>, <b>05_Kassenbuch</b>, <b>06_Zahlungen</b> und <b>07_DATEV</b>. Leere Ordner entfallen.</p>'+fld('Zeitraum',stbOpts())+'<button class="gr" style="margin-top:8px" onclick="stbZip()">Paket erstellen</button></div>'+dvCard()+'<button class="sec" onclick="go(\'print\')">Druckansicht</button>'+lz('csv','CSV-Text zum Kopieren',function(){return '<p class="note">Text markieren, kopieren und in eine Datei oder Mail einfügen (Trennzeichen Semikolon).</p><textarea readonly onclick="this.select()">'+csvText(y).replace(/</g,'&lt;')+'</textarea>'});
  return h;
 };
 
@@ -1213,7 +1301,7 @@ function tpSave(){
 }
 
 /* ===== Info & Rechtliches ===== */
-var APPV='60';
+var APPV='61';
 /* Für eine veröffentlichte Version (App Store, Google Play, Webseite) hier die Anbieterangaben eintragen: */
 
 function infoSec(t,body,open){return '<details class="card"'+(open?' open':'')+'><summary><b>'+t+'</b></summary><div class="note" style="color:var(--tx);font-size:14px;line-height:1.5">'+body+'</div></details>'}
@@ -1225,6 +1313,7 @@ VIEWS.info=function(){
  +'<p><b>Wo gespeichert?</b> Im Speicher dieses Geräts (Browser-Speicher). Mit Passwortschutz verschlüsselt die App die Daten mit AES-256-GCM; der Schlüssel wird aus deinem Passwort abgeleitet (PBKDF2, 600.000 Durchläufe) und verlässt das Gerät nie.</p>'
  +(SA?'<p><b>KI-Unterstützung (nur mit eigenem Schlüssel):</b> Trägst du einen Schlüssel von Anthropic ein und stimmst zu, überträgt die App je nach Funktion Belege, unklare Bankumsätze (Datum, Betrag, Name, Verwendungszweck), deine Fragen und zusammengefasste Zahlen an Anthropic (Vertragspartner in der EU: Anthropic Ireland Limited; Verarbeitung auch in den USA auf Grundlage der EU-Standardvertragsklauseln). Namen gespeicherter Kundinnen ersetzt die App bei Bankumsätzen und Fragen durch Platzhalter, IBANs entfernt sie dort. Belege gehen unverändert. Ohne Schlüssel findet keine Übertragung statt.</p><p><b>Internetverbindungen:</b> Nur beim ersten Öffnen und bei Updates lädt das Gerät die App samt PDF-Bibliotheken vom Webserver (GitHub Pages'+(A.web?', '+esc(A.web):'')+'). Dabei wird technisch bedingt deine IP-Adresse an GitHub übermittelt. Deine eingetragenen Daten werden dabei nicht übertragen. Die App lädt keine Dienste Dritter (keine Schriften, keine Statistik, kein CDN). Danach arbeitet sie ohne Internet.</p>'+(gdOn()?'<p><b>Abgleich über Google Drive:</b> Du hast den Abgleich zwischen deinen Geräten eingeschaltet. Dafür meldest du dich bei Google an; die App speichert eine mit deinem Abgleich-Passwort verschlüsselte Kopie (AES-256-GCM) '+(gdFold()?'im gemeinsamen Drive-Ordner, den du eingetragen hast. Wer den Ordner freigibt, entscheidet, wer Zugriff hat':'in einem versteckten App-Ordner deines Google Drive')+'. Google kann den Inhalt nicht lesen. Ausschalten und Löschen: Einstellungen → Daten.</p>':'')
      :'<p><b>Betrieb über Claude:</b> Die App läuft auf claude.ai (Anthropic) und setzt ein Claude-Konto voraus. Die optionale Cloud-Kopie liegt in einem privaten, nur für dein Konto lesbaren Speicher bei Anthropic, mit Passwortschutz verschlüsselt. Tippst du auf „Daten aus Beleg auslesen“, wird dieser eine Beleg zur Auswertung an Claude übermittelt. Es gelten zusätzlich die Datenschutzbestimmungen von Anthropic.</p>')
+ +'<p><b>Versand per E-Mail und DATEV-Dateien:</b> Die App bereitet E-Mails nur vor, verschickt wird über dein eigenes E-Mail-Programm. DATEV-Dateien und Pakete für das Steuerbüro sind nicht verschlüsselt. Sende sie nur auf einem Weg, der mit dem Steuerbüro abgesprochen ist.</p>'
  +'<p><b>Daten deiner Kundinnen:</b> Für diese Daten bist du als Unternehmerin verantwortlich (DSGVO). Name und Anschrift für Rechnungen sind durch die Rechnungspflicht gedeckt. Hinweise zu Allergien oder Gesundheit sind besonders geschützte Daten: nur mit ausdrücklicher Einwilligung der Kundin notieren.</p>'
  +'<p><b>Aufbewahren und Löschen:</b> Rechnungen und Belege müssen in der Regel 8 Jahre, Aufzeichnungen wie das Kassenbuch 10 Jahre aufbewahrt werden (bitte mit der Steuerberatung abstimmen). Alles löschen: Einstellungen → Daten → „Gerät komplett bereinigen“.</p>'
  +'<p><b>Deine Rechte:</b> Da der Anbieter keine Daten von dir erhält, liegen alle Daten allein bei dir. Fragen zum Datenschutz'+(hasA?': '+esc(A.email):' richtest du an den Anbieter (siehe Impressum).')+'</p>';
@@ -1241,14 +1330,14 @@ VIEWS.set=function(){
  '<label class="ck" style="margin-top:16px"><input type="checkbox" id="s_gew"'+(S.set.gew?' checked':'')+'>Gewerbesteuer berechnen (Einzelunternehmen, Freibetrag 24.500 €)</label>';
  SET.forEach(function(q){h+=fld(q[1],'<input id="s_'+q[0]+'" inputmode="decimal" value="'+String(S.set[q[0]]||'').replace('.',',')+'">')});h+=fld('BKK-Abbuchung automatisch buchen ab Monat','<input type="month" id="s_bks" value="'+(S.set.bks||'')+'">');
  h+='<p class="note">Einkommensteuer-Satz, Hebesatz und weitere Prozentwerte findest du unten unter „Steuerwerte pro Jahr“.</p><button class="gr" style="margin-top:16px" onclick="setSave()">Einstellungen speichern</button></div>';
- P.t=h+tpCard()+'<p class="note">Fehlt der Hebesatz, wird keine Gewerbesteuer berechnet. Die Werte sind Planungsannahmen und ersetzen keine Steuerberatung.</p>';P.r=brCard()+invSettings();P.f=fxSettings();P.c=kalCard();h='';
+ P.t=h+tpCard()+dvSettings()+'<p class="note">Fehlt der Hebesatz, wird keine Gewerbesteuer berechnet. Die Werte sind Planungsannahmen und ersetzen keine Steuerberatung.</p>';P.r=brCard()+invSettings();P.f=fxSettings();P.c=kalCard();h='';
  h+='<h2>Speicher</h2><div class="card" id="stm"></div>'+(SA?'':'<div class="card"><b>Cloud-Kopie (privat)</b><p class="note">Zusätzlich zum Gerät speichert die App eine Kopie in deinem privaten App-Speicher. Sie ist nur für dich lesbar. Ist ein Passwort gesetzt, liegt sie verschlüsselt dort. Geht der Gerätespeicher verloren, stellt die App die Daten selbst wieder her. Belege (lokale Dateien) sind nicht enthalten.</p><div id="cl2" class="hint"></div><button class="sec" style="margin-top:10px" onclick="cloudNow()">Jetzt in die Cloud speichern</button></div>');
  h+=gdCard()+dsCard();
  h+='<h2>Datensicherung (verschlüsselt)</h2><p class="note"><b>Letzte Sicherung: '+bkInfo()+'.</b> Die Daten liegen nur auf diesem Gerät. Erstelle regelmäßig eine verschlüsselte Sicherung: Passwort eingeben, Sicherung erstellen, Text kopieren und in Notizen oder Dateien ablegen. Lokale Belege sind nicht enthalten.</p>'+fld('Passwort der Sicherung (mind. 10 Zeichen)','<input type="password" id="bkpw" autocomplete="off">')+'<div class="btns"><button class="gr" onclick="bkMake()">Sicherung erstellen</button><button class="sec" onclick="bkLoad()">Sicherung einlesen</button></div><div class="btns"><button class="sec" onclick="bkCopy()">Text kopieren</button><button class="sec" onclick="bkShare()">Teilen (Notizen, Mail)</button></div><textarea id="bk" onclick="this.select()" placeholder="Hier erscheint die verschlüsselte Sicherung. Zum Einlesen den Text hier einfügen."></textarea><div class="card" style="margin-top:10px"><b>Sicherung als Datei</b><p class="note" style="margin:4px 0 8px">Mit allen Belegen, verschlüsselt mit dem Passwort oben. Ideal zum Ablegen in iCloud Drive oder zum Umziehen auf ein anderes Gerät.</p><div class="btns"><button class="gr" onclick="bkFile()">Als Datei speichern</button><label class="sec fbtn" style="justify-content:center">Datei einlesen<input type="file" class="vh" accept=".gvb,application/octet-stream" onchange="bkFileLoad(this)"></label></div></div>'+remSettings()+logSettings()+'<div class="card" style="margin-top:10px"><b>Sicherung als ZIP oder JSON</b><p class="note" style="margin:4px 0 8px"><b>ZIP:</b> alle Daten und alle Belege, verschlüsselt'+(META?' mit deinem App-Passwort':'. Die App fragt nach einem Passwort')+'. Lässt sich nur mit der App öffnen. <b>JSON:</b> nur die Daten, ohne Belege und <b>nicht verschlüsselt</b> – nur an einem sicheren Ort ablegen.</p><div class="btns"><button class="gr" onclick="bkZip()">ZIP (alles)</button><button class="gr" onclick="bkJson()">JSON (nur Daten)</button></div><label class="sec fbtn" style="justify-content:center">Sicherung einlesen<input type="file" class="vh" onchange="bkAnyLoad(this)"></label><p class="note" style="margin:8px 0 0">Geht mit der ZIP, mit der entpackten Datei (.gvz) und mit JSON.</p></div><div class="card" style="margin-top:10px"><b>Lesbares Gesamtarchiv</b><p class="note" style="margin:4px 0 8px">Alle Belege, Rechnungen, Quittungen, Kassenbücher und Listen in Ordnern nach Jahr und Monat. <b>Nicht verschlüsselt</b>, zum Ansehen und Aufbewahren, nicht zum Wiederherstellen.</p><button class="sec" onclick="archZip()">Gesamtarchiv als Ordner (ZIP)</button></div><div class="btns"><button class="sec" onclick="bkReset()">Daten zurücksetzen</button><button class="sec" onclick="wipeAll()">Gerät komplett bereinigen</button></div>';
  P.d=SICH.card()+h;P.k='<h2>KI-Unterstützung (optional)</h2>'+aiCard()+'<button class="sec" onclick="go(\'ki\')">KI-Assistent öffnen</button>';
  var T=[['s','🔒','Sicherheit'],['t','🧮','Steuern'],['r','🧾','Rechnung'],['f','📅','Fixkosten'],['c','🗓️','Kalender'],['k','🤖','KI'],['d','💾','Daten']];
  if(!P[SETTAB])SETTAB='s';
- return '<h1>Einstellungen</h1><div class="seg s7" role="tablist">'+T.map(function(q){return '<button role="tab" class="'+(q[0]===SETTAB?'on':'')+'" onclick="setTab(\''+q[0]+'\')"><i>'+q[1]+'</i>'+q[2]+'</button>'}).join('')+'</div>'+P[SETTAB];
+ P.s=thmCard()+P.s;return '<h1>Einstellungen</h1><div class="seg s7" role="tablist">'+T.map(function(q){return '<button role="tab" class="'+(q[0]===SETTAB?'on':'')+'" onclick="setTab(\''+q[0]+'\')"><i>'+q[1]+'</i>'+q[2]+'</button>'}).join('')+'</div>'+P[SETTAB];
 };
 var SETTAB='s';
 function goTo(x){if(x.indexOf('set:')===0){SETTAB=x.slice(4);x='set'}go(x)}
@@ -1341,9 +1430,9 @@ function fv(o){
  fvClose();
  return Promise.resolve(o.data instanceof Blob?o.data.arrayBuffer():o.data).then(function(ab){
   var u8=ab instanceof Uint8Array?ab:new Uint8Array(ab),t=sniff(u8,o.type||(/\.csv$/i.test(o.name)?'text/csv':/\.txt$/i.test(o.name)?'text/plain':/\.xml$/i.test(o.name)?'application/xml':''));
-  var url=URL.createObjectURL(new Blob([u8],{type:t||'application/octet-stream'}));FV={url:url,name:o.name,u8:u8,act:o.act||null,done:o.done||null};
+  var url=URL.createObjectURL(new Blob([u8],{type:t||'application/octet-stream'}));FV={url:url,name:o.name,u8:u8,act:o.act||null,done:o.done||null,mail:o.mail||null,mailId:o.mailId||''};
   var d=document.createElement('div');d.id='fv';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Vorschau '+o.name);
-  d.innerHTML='<div class="fvh"><div class="fvn"><b>'+esc(o.title||'Vorschau')+'</b><small>'+esc(o.name)+'</small></div><div class="fvb">'+(o.act?'<button class="gr sm" onclick="fvAct()">'+esc(o.act.label)+'</button>':'')+(o.save!==false?'<button class="'+(o.act?'sec':'gr')+' sm" onclick="fvSave()">Speichern</button>':'')+'<button class="sec sm" onclick="fvClose()" aria-label="Vorschau schließen">✕</button></div></div><div class="fvc" id="fvc"><p class="note">Vorschau wird geladen …</p></div>';
+  d.innerHTML='<div class="fvh"><div class="fvn"><b>'+esc(o.title||'Vorschau')+'</b><small>'+esc(o.name)+'</small></div><div class="fvb">'+(o.act?'<button class="gr sm" onclick="fvAct()">'+esc(o.act.label)+'</button>':'')+(o.mail||(o.mailId&&byId(S.inv,o.mailId))?'<button class="sec sm" onclick="fvMail()">E-Mail</button>':'')+(o.save!==false?'<button class="'+(o.act?'sec':'gr')+' sm" onclick="fvSave()">Speichern</button>':'')+'<button class="sec sm" onclick="fvClose()" aria-label="Vorschau schließen">✕</button></div></div><div class="fvc" id="fvc"><p class="note">Vorschau wird geladen …</p></div>';
   document.body.appendChild(d);document.body.classList.add('fvo');
   var c=$('fvc');
   if(o.html)c.innerHTML=o.html;
@@ -1368,6 +1457,7 @@ function fvPdf(u8,c,url){
  }).catch(function(){c.innerHTML='<iframe title="PDF-Vorschau" src="'+url+'"></iframe><p class="note">Falls hier nichts erscheint: „Speichern“ tippen und die Datei öffnen.</p>'});
 }
 function fvSave(){if(!FV)return;var f=FV;dl(f.name,f.u8.byteLength===f.u8.buffer.byteLength?f.u8.buffer:f.u8.slice().buffer).then(function(ok){if(ok&&f.done){var d=f.done;f.done=null;d(true);if(FV===f)fvClose()}})}
+function fvMail(){if(!FV)return;var f=FV;if(f.mailId){fvClose();invMail(f.mailId);return}var m=f.mail;mailUI({to:m.to,subj:m.subj,body:m.body,files:[{name:f.name,u8:f.u8}]}).then(function(r){if(!r)return;m.done(r);if(f.done){var d=f.done;f.done=null;d(true)}if(FV===f)fvClose();toast('Versand vermerkt')})}
 function fvAct(){if(FV&&FV.act){var a=FV.act,u=FV.u8,n=FV.name;fvClose();a.fn(u,n)}}
 function fvClose(){var e=$('fv');if(e)e.remove();if(FV){var f=FV;FV=null;try{URL.revokeObjectURL(f.url)}catch(x){}if(f.done){var d=f.done;f.done=null;d(false)}}document.body.classList.remove('fvo')}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('fv'))fvClose()});
@@ -1661,7 +1751,7 @@ function invStorno(i){
  if(!confirm('Eine Stornorechnung mit neuer Nummer erstellen? Die ursprüngliche Rechnung bleibt unverändert.'))return;
  var d=today(),n={id:id(),no:nextInvNo(d),d:d,ls:v.ls,days:0,cno:v.cno,cn:v.cn,cs:v.cs,cc:v.cc,L:v.L.map(function(l){return {n:l.n,u:l.u,q:-l.q,p:l.p}}),net:-v.net,vat:-v.vat,gross:-v.gross,rate:v.rate,notes:['Storno zu Rechnung '+v.no+' vom '+dt(v.d)+'.'],co:v.co,lock:1,stornoOf:v.no};
  if(v.b2b){n.b2b=1;n.cm=v.cm;n.cv=v.cv;n.cr=v.cr}
- S.inv.push(n);v.storno=n.no;
+ S.inv.push(n);v.storno=n.no;v.lock=1;
  var iid=v.incId||v.payInc;if(iid){var ie=byId(S.inc,iid);S.inc.push({id:id(),d:d,a:-v.gross,s:ie?ie.s:'Sonstige Einnahmen',z:'Überweisung',r:v.rate,f:0,iv:1,n:'Storno Rechnung '+v.no})}
  save();toast('Stornorechnung '+n.no+' erstellt');invPdf(n);draw();
 }
@@ -1680,14 +1770,16 @@ function invPdf(inv){
  y=90;d.setFont('helvetica','bold');d.setFontSize(15);tx((inv.stornoOf?'Stornorechnung Nr. ':'Rechnung Nr. ')+inv.no,L,y);y+=10;
  var hd=function(){d.setFont('helvetica','bold');d.setFontSize(9);tx('Pos.',L,y);tx('Bezeichnung',24,y);tx('Menge',128,y,{align:'right'});tx('Einheit',131,y);tx('Preis netto',165,y,{align:'right'});tx('Summe netto',R,y,{align:'right'});d.line(L,y+2,R,y+2);y+=7};
  hd();
+ /* Übertrag: Zwischensumme unten auf der Seite und oben auf der nächsten */
+ var run=0,ueb=function(){var pg=d.getNumberOfPages();if(run){d.setFont('helvetica','bold');d.setFontSize(9);d.setDrawColor(160);d.line(120,y-2,R,y-2);tx('Übertrag',125,y+2.5);tx(m(r2(run)),R,y+2.5,{align:'right'})}d.addPage();y=20;hd();if(run){d.setFont('helvetica','bold');d.setFontSize(9);tx('Übertrag von Seite '+pg,24,y);tx(m(r2(run)),R,y,{align:'right'});d.setDrawColor(200);d.line(L,y+2,R,y+2);d.setDrawColor(0);y+=7}};
  inv.L.forEach(function(l,i){
   d.setFont('helvetica','normal');d.setFontSize(9);
   var nm=d.splitTextToSize(pf(l.n),92);
-  if(y+nm.length*4.5>250){d.addPage();y=20;hd();d.setFont('helvetica','normal');d.setFontSize(9)}
+  if(y+nm.length*4.5>248){ueb();d.setFont('helvetica','normal');d.setFontSize(9)}
   tx(String(i+1),L,y);d.text(nm,24,y);tx(String(l.q).replace('.',','),128,y,{align:'right'});tx(l.u,131,y);tx(m(l.p),165,y,{align:'right'});tx(m(r2(l.q*l.p)),R,y,{align:'right'});
-  y+=nm.length*4.5+1.5;
+  y+=nm.length*4.5+1.5;run+=r2(l.q*l.p);
  });
- if(y>240){d.addPage();y=20}
+ if(y>232)ueb();
  y+=1;d.line(120,y,R,y);y+=6;d.setFont('helvetica','normal');d.setFontSize(10);
  tx('Zwischensumme netto',125,y);tx(m(inv.net),R,y,{align:'right'});y+=5.5;
  if(inv.rate){tx('Umsatzsteuer '+inv.rate+' %',125,y);tx(m(inv.vat),R,y,{align:'right'});y+=5.5}
@@ -1702,10 +1794,9 @@ function invPdf(inv){
  var qm=invQr(inv);if(qm){if(y+30>258){d.addPage();y=20}GIRO.pdf(d,qm,L-2,y-2,30);d.setFont('helvetica','bold');d.setFontSize(9);tx('Bequem bezahlen mit der Banking-App',L+32,y+5);d.setFont('helvetica','normal');d.setFontSize(8.5);tx('QR-Code scannen: Empfänger, IBAN, Betrag und',L+32,y+10);tx('Rechnungsnummer sind schon ausgefüllt.',L+32,y+14);tx('Betrag: '+eur(inv.gross)+'  |  Verwendungszweck: Rechnung '+inv.no,L+32,y+20);d.setFontSize(9);y+=32}
  var sg=sigBy(inv.sig);if(sg){var sw=48,sh=sw*sg.h/sg.w;if(sh>18){sh=18;sw=sh*sg.w/sg.h}if(y+sh+10>258){d.addPage();y=20}y+=3;try{d.addImage(sg.u,'PNG',L,y,sw,sh)}catch(e){}y+=sh+1;d.setDrawColor(120);d.line(L,y,L+60,y);d.setFontSize(8);tx(co.owner||co.name||'',L,y+3.5);d.setFontSize(9);y+=8}
  var fy=270;
- d.setDrawColor(150);d.line(L,fy-5,R,fy-5);d.setFontSize(8);
  var C1=[co.name,co.owner,co.street,co.city,co.phone,co.mail,co.web],C2=[co.stnr?'Steuernummer: '+co.stnr:'',co.ustid?'USt-IdNr.: '+co.ustid:''],C3=[co.bank,co.holder?'Inhaberin: '+co.holder:'',co.iban?'IBAN: '+co.iban:'',co.bic?'BIC: '+co.bic:''];
- [[C1,L],[C2,85],[C3,130]].forEach(function(c){c[0].filter(Boolean).forEach(function(s,i){d.setFont('helvetica',i===0&&c[1]===L?'bold':'normal');tx(s,c[1],fy+i*3.6)})});
- fv({name:invFile(inv),data:d.output('arraybuffer'),type:'application/pdf',title:(inv.stornoOf?'Stornorechnung ':'Rechnung ')+inv.no});
+ var pn=d.getNumberOfPages();for(var pi=1;pi<=pn;pi++){d.setPage(pi);d.setDrawColor(150);d.line(L,fy-5,R,fy-5);d.setFontSize(8);[[C1,L],[C2,85],[C3,130]].forEach(function(c){c[0].filter(Boolean).forEach(function(s,i){d.setFont('helvetica',i===0&&c[1]===L?'bold':'normal');tx(s,c[1],fy+i*3.6)})});if(pn>1){d.setFont('helvetica','normal');d.setFontSize(7.5);tx('Rechnung '+inv.no+' · Seite '+pi+' von '+pn,R,fy-7,{align:'right'})}}
+ fv({name:invFile(inv),data:d.output('arraybuffer'),type:'application/pdf',title:(inv.stornoOf?'Stornorechnung ':'Rechnung ')+inv.no,mailId:inv.id});
 }
 
 /* Druckansicht */
@@ -1726,6 +1817,91 @@ VIEWS.invp=function(){
  h+='<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #999;margin-top:22px;padding-top:8px;font-size:11px"><div>'+[co.name,co.owner,co.street,co.city,co.phone,co.mail,co.web].filter(Boolean).map(esc).join('<br>')+'</div><div>'+[co.stnr?'Steuernummer: '+co.stnr:'',co.ustid?'USt-IdNr.: '+co.ustid:''].filter(Boolean).map(esc).join('<br>')+'</div><div>'+[co.bank,co.holder?'Inhaberin: '+co.holder:'',co.iban?'IBAN: '+co.iban:'',co.bic?'BIC: '+co.bic:''].filter(Boolean).map(esc).join('<br>')+'</div></div></div>';
  return h;
 };
+
+/* ===== DATEV: Konten, Export, Übernahme ===== */
+var DVACC={bank:['1200','1800','Bankkonto'],kasse:['1000','1600','Kasse (Bargeld)'],pp:['1210','1810','PayPal'],rk:['1220','1820','Rücklagenkonto'],e19:['8400','4400','Erlöse 19 % USt'],e7:['8300','4300','Erlöse 7 % USt'],e0:['8200','4200','Erlöse ohne Umsatzsteuer'],ek:['8195','4185','Erlöse als Kleinunternehmer (§ 19 UStG)'],fee:['4970','6855','Gebühren (PayPal, Zahlungsverkehr)'],b30:['4654','6644','Bewirtung, nicht abzugsfähiger Teil'],pe:['1800','2100','Privatentnahmen'],pi:['1890','2180','Privateinlagen'],est:['1810','2150','Einkommensteuer (privat)'],ust:['1780','3820','Umsatzsteuer-Vorauszahlungen'],gew:['4320','7610','Gewerbesteuer'],kv:['1820','2200','Eigene Krankenversicherung (privat)'],df:['1590','1370','Kassen- und Kontendifferenzen']};
+var DVCAT=[[/kosmetik|nagelprod|material|wareneinkauf|verbrauch/i,'3400','5400'],[/fremdleist/i,'3100','5900'],[/arbeitsger|werkzeug/i,'4985','6845'],[/werbung|marketing/i,'4600','6600'],[/software|abonn/i,'4964','6837'],[/telefon|internet/i,'4920','6805'],[/fahrt/i,'4673','6673'],[/krankenvers|bkk/i,'kv','kv'],[/versicher/i,'4360','6400'],[/miete/i,'4210','6310'],[/steuerberat/i,'4950','6825'],[/bewirt/i,'4650','6640'],[/nicht abzugsf/i,'pe','pe']];
+function dvS(){var d=S.set.dv||(S.set.dv={ber:'',man:'',skr:'03',len:'4',wj:'1',acc:{}});d.acc=d.acc||{};return d}
+function dvA(k){var d=dvS(),v=d.acc[k],i=d.skr==='04'?1:0;if(v!=null&&String(v).trim())return String(v).trim();if(k.indexOf('cat:')===0){var c=k.slice(4),m=DVCAT.filter(function(x){return x[0].test(c)})[0],r=m?m[1+i]:(i?'6300':'4900');return DVACC[r]?dvA(r):r}return DVACC[k]?DVACC[k][i]:''}
+function dvMon(k){return dvA(k==='k'?'kasse':k==='p'?'pp':'bank')}
+function dvCost(acc,r){var s4=dvS().skr==='04',a=DTV.k4(acc,+dvS().len||4);if(s4?/^540/.test(a):/^340/.test(a))return r===19?{g:acc}:r===7?{g:s4?'5300':'3300'}:{g:s4?'5200':'3200'};return {g:acc,bu:r===19?'9':r===7?'8':''}}
+function dvRows(from,to){var L=[],W=[],R=S.set.vat==='regel',inP=function(d){return d>=from&&d<=to},add=function(o){if(o.a)L.push(o)};
+ S.inc.forEach(function(e){if(!inP(e.d))return;var v=S.inv.filter(function(q){return q.incId===e.id||q.payInc===e.id})[0],t=[e.n||e.s,e.n&&e.n.indexOf(e.s)<0?e.s:''].filter(Boolean).join(' · '),m=dvMon(zacc(e.z));add({a:e.a,sh:'S',k:m,g:!R?dvA('ek'):+e.r===19?dvA('e19'):+e.r===7?dvA('e7'):dvA('e0'),d:e.d,b1:v?v.no:e.rq||'',t:t});if(e.f)add({a:e.f,sh:'H',k:m,g:dvA('fee'),d:e.d,b1:v?v.no:e.rq||'',t:'Gebühr: '+t});if(v&&v.incId===e.id&&!v.paid&&!v.storno)W.push(dt(e.d)+' Rechnung '+v.no+': als Einnahme gebucht, aber noch nicht als bezahlt markiert')});
+ S.exp.forEach(function(e){var k=e.k||'b',d=k==='b'&&e.pd?e.pd:e.d;if(!inP(d))return;var t=[e.lf,e.n&&e.n!==e.lf?e.n:'',e.c].filter(Boolean).join(' · '),no=e.rn||'',m=dvMon(k),own=dvA('cat:'+e.c),priv=/^(1[89]\d\d|2[12]\d\d)$/.test(DTV.k4(own,+dvS().len||4)),sp=e.ded&&R&&!priv?DTV.vatSplit(e.a,+e.v||0):[{a:e.a,r:0}];
+  if(sp.some(function(x){return x.bad}))W.push(dt(e.d)+' '+t+': Vorsteuer passt zu keinem Steuersatz');if(sp.some(function(x){return x.mix}))W.push(dt(e.d)+' '+t+': Beleg mit mehreren Steuersätzen, in zwei Buchungen geteilt');
+  sp.forEach(function(x){var c=dvCost(own,x.r);if(e.bw&&e.ded&&+e.nd){var net=e.a-(R?+e.v||0:0),q=net>0?(+e.nd)/net:0,nn=r2(x.a*q);add(Object.assign({a:r2(x.a-nn),sh:'H',k:m,d:d,b1:no,t:t},c));add(Object.assign({a:nn,sh:'H',k:m,d:d,b1:no,t:'nicht abzugsfähig: '+t},c,{g:dvA('b30')}))}else add(Object.assign({a:x.a,sh:'H',k:m,d:d,b1:no,t:t},c))});
+  if(e.ded&&!(e.fl&&e.fl.length)&&!e.auto)W.push(dt(e.d)+' '+t+': kein Beleg hinterlegt')});
+ S.wd.forEach(function(e){if(inP(e.d))add({a:e.a,sh:'H',k:dvMon(e.k||'b'),g:dvA('pe'),d:e.d,t:'Privatentnahme'+(e.n?' '+e.n:'')})});
+ S.umb.forEach(function(e){if(inP(e.d))add({a:e.a,sh:'S',k:dvMon(e.t),g:dvMon(e.f),d:e.d,t:'Umbuchung'+(e.n?' '+e.n:'')})});
+ S.kd.forEach(function(e){if(inP(e.d))add({a:e.a,sh:'S',k:dvMon(e.k),g:/einlage/i.test(e.n||'')?dvA('pi'):dvA('df'),d:e.d,t:e.n||'Korrektur'})});
+ S.tr.forEach(function(e){if(inP(e.d))add({a:e.a,sh:'S',k:dvA('rk'),g:dvA('bank'),d:e.d,t:'Rücklage Steuern'})});
+ S.pay.forEach(function(e){if(inP(e.d))add({a:e.a,sh:'H',k:e.src==='tr'?dvA('rk'):dvA('bank'),g:dvA(e.p==='v'?'ust':e.p==='g'?'gew':'est'),d:e.d,b2:e.yr,t:({v:'Umsatzsteuer',e:'Einkommensteuer',g:'Gewerbesteuer'}[e.p]||'Steuer')+' '+e.yr})});
+ L.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});return {L:L,W:W}}
+function dvEnd(d){var y=+d.slice(0,4),m=+d.slice(5,7),x=new Date(y,m,0).getDate();return +d.slice(8,10)>x?d.slice(0,8)+x:d}
+function dvFiles(a,b){b=dvEnd(b);var s=dvS(),R=dvRows(a,b),wj=Math.min(12,Math.max(1,+s.wj||1)),z=function(n){return ('0'+n).slice(-2)},H={ber:s.ber,man:s.man,wj:wj,len:Math.max(4,Math.min(8,+s.len||4)),skr:s.skr==='04'?'04':'03',by:(S.set.co||{}).name||'',label:'GV '+dt(a)+'-'+dt(b)},wy=function(d){return +d.slice(5,7)>=wj?+d.slice(0,4):+d.slice(0,4)-1},G={},F=[],n=0,nm=function(d){return d.replace(/-/g,'')};
+ R.L.forEach(function(x){(G[wy(x.d)]=G[wy(x.d)]||[]).push(x)});
+ Object.keys(G).sort().forEach(function(y){var w0=y+'-'+z(wj)+'-01',w1=addD((+y+1)+'-'+z(wj)+'-01',-1),f=a>w0?a:w0,t=b<w1?b:w1,r=DTV.stapel(G[y],Object.assign({},H,{from:f,to:t}));n+=r.n;F.push({name:'EXTF_Buchungsstapel_'+nm(f)+'_'+nm(t)+'.csv',data:r.u8})});
+ if(n)F.push({name:'Hinweise_DATEV.txt',data:new TextEncoder().encode('\ufeff'+['DATEV-Übergabe von '+((S.set.co||{}).name||''),'Zeitraum '+dt(a)+' bis '+dt(b)+', erstellt mit Mein Geldverteiler '+APPV,'','Format: DATEV-Format (EXTF 700), Buchungsstapel Version 13, Zeichensatz Windows-1252','Berater '+(s.ber||'(fehlt)')+', Mandant '+(s.man||'(fehlt)')+', SKR'+H.skr+', Sachkontenlänge '+H.len,n+' Buchungen, nicht festgeschrieben','Buchungsart: Einnahmen und Ausgaben bei Zahlung (Einnahmen-Überschuss-Rechnung)','','Einlesen in DATEV Kanzlei-Rechnungswesen: Bestand > Importieren > ASCII-Daten importieren','','So bucht die App:','- Bruttobeträge. Vorsteuer über BU-Schlüssel 9 (19 %) und 8 (7 %), Wareneingang über Automatikkonten',S.set.vat==='regel'?'- Umsatzsteuer über die Automatikkonten der Erlöse':'- Kleinunternehmer nach § 19 UStG: keine Umsatzsteuer, keine Vorsteuer','- Bank, Kasse und PayPal sind eigene Geldkonten',S.set.vm==='soll'?'- Achtung: In der App ist Soll-Versteuerung eingestellt. Der Stapel enthält nur Zahlungen; offene Rechnungen bitte aus der Buchungsliste ergänzen.':null,''].concat(R.W.length?['Bitte prüfen ('+R.W.length+'):'].concat(R.W.slice(0,200).map(function(x){return '- '+x})):['Keine Auffälligkeiten.']).filter(function(x){return x!==null}).join('\r\n'))});
+ return {files:F,n:n,W:R.W}}
+function dvZip(){var per=$('stbp')?$('stbp').value:today().slice(0,7),rg=perRange(per),s=dvS(),go=function(){var D=dvFiles(rg[0],rg[1]);if(!D.n){toast('Keine Buchungen in diesem Zeitraum');return}
+  ZIPW.build(D.files).then(function(z){fv({name:pkNm('DATEV',perTag(per))+'.zip',data:z,list:D.files.map(function(f){return f.name+(/Buch/.test(f.name)?' ('+D.n+' Buchungen)':'')}).concat(D.W.length?['Zum Prüfen: '+D.W.length+' Hinweise (siehe Hinweise_DATEV.txt)']:[]),title:'DATEV: '+rg[2],mail:stbMail('DATEV-Buchungen '+rg[2])});audLog('DATEV-Export','Export',rg[2],null,D.n+' Buchungen');save()})};
+ if(!s.ber||!s.man)askC('Berater- und Mandantennummer fehlen.\n\nDATEV ordnet die Datei darüber deinem Betrieb zu. Du bekommst beide Nummern vom Steuerbüro (Einstellungen → Steuern → DATEV).\n\nTrotzdem exportieren?').then(function(y){if(y)go()});else go()}
+function dvSet(k,v){dvS()[k]=v;save();if(k==='skr')draw()}
+function dvSetA(k,v){var a=dvS().acc;if(String(v).trim())a[k]=String(v).trim();else delete a[k];save()}
+function dvSettings(){var s=dvS(),I=function(k,l,x){return fld(l,'<input inputmode="numeric" value="'+esc(s[k]||'')+'" onchange="dvSet(\''+k+'\',this.value.trim())"'+(x||'')+'>')},r=function(k,t){return '<tr><td>'+esc(t)+'</td><td><input style="width:96px;margin:0;padding:8px;display:inline-block" inputmode="numeric" value="'+esc(s.acc[k]||'')+'" placeholder="'+esc(dvA(k))+'" aria-label="Konto '+esc(t)+'" data-k="'+esc(k)+'" onchange="dvSetA(this.dataset.k,this.value)"></td></tr>'};
+ return '<details class="card" style="margin-top:16px"><summary><b>DATEV für das Steuerbüro</b></summary><p class="note">Beide Nummern bekommst du vom Steuerbüro. Die Konten sind Vorschläge, bitte vom Steuerbüro bestätigen lassen.</p>'+I('ber','Beraternummer')+I('man','Mandantennummer')+fld('Kontenrahmen','<select onchange="dvSet(\'skr\',this.value)">'+opts([['03','SKR03'],['04','SKR04']],s.skr)+'</select>')+I('len','Sachkontenlänge')+I('wj','Wirtschaftsjahr ab Monat')+fld('E-Mail des Steuerbüros','<input type="email" value="'+esc(S.set.stbMail||'')+'" placeholder="kanzlei@beispiel.de" onchange="S.set.stbMail=this.value.trim();save()">')+'<details style="margin-top:12px"><summary>Konten anpassen</summary><div class="sc"><table><tr><th>Buchung</th><th>Konto</th></tr>'+Object.keys(DVACC).map(function(k){return r(k,DVACC[k][2])}).join('')+CATS.map(function(c){return r('cat:'+c,'Ausgabe: '+c)}).join('')+'</table></div></details></details>'}
+function dvCard(){return '<div class="card" style="margin-bottom:10px"><b>DATEV für das Steuerbüro</b><p class="note" style="margin:4px 0 8px">Alle Buchungen des oben gewählten Zeitraums im DATEV-Format, mit Konto, Steuerschlüssel und Belegnummer. Das Steuerbüro liest die Datei ein und muss nichts abtippen.</p><button class="gr" onclick="dvZip()">Für DATEV exportieren</button><details style="margin-top:12px"><summary>Daten vom Steuerbüro übernehmen</summary><p class="note">Bitte das Steuerbüro um den Export <b>DATEV-Format, Buchungsstapel</b> (Datei beginnt mit EXTF oder DTVF). Die App zeigt alles vorher an und bucht nichts doppelt. Eine DATEV-Bestandssicherung ist verschlossen und nur in DATEV lesbar.</p><label class="sec fbtn" style="justify-content:center">Datei wählen (CSV oder ZIP)<input type="file" class="vh" multiple accept=".csv,.txt,.zip" onchange="dvPick(this)"></label></details><div id="dvi">'+dvView()+'</div></div>'}
+var DVI=null,DVF='neu';
+async function dvPick(inp){var fs=[].slice.call(inp.files||[]),F=[];inp.value='';for(var i=0;i<fs.length;i++){try{var u=new Uint8Array(await fs[i].arrayBuffer());if(u[0]===0x50&&u[1]===0x4b){var z=await ZIPW.open(u);Object.keys(z.f).forEach(function(n){if(/\.(csv|txt)$/i.test(n)){var r=DTV.read(z.f[n]);if(r)F.push(r)}})}else{var r=DTV.read(u);if(r)F.push(r)}}catch(e){}}
+ if(!F.length){pick('Keine Datei im DATEV-Format','Die Datei muss mit EXTF oder DTVF beginnen. Eine DATEV-Bestandssicherung kann keine andere Software öffnen.\n\nBitte das Steuerbüro um den Export „DATEV-Format, Buchungsstapel“.',[]);return}dvPrep(F);dvDraw()}
+function dvDraw(){var e=$('dvi');if(e)e.innerHTML=dvView();else draw()}
+function dvCatOf(k,t){var L=+dvS().len||4,H=CATS.filter(function(c){return DTV.k4(dvA('cat:'+c),L)===k&&String(t||'').indexOf(c)>-1})[0];if(H)return H;var C=CATS.filter(function(c){return DTV.k4(dvA('cat:'+c),L)===k})[0]||CATS.filter(function(c){return DTV.k4(dvA('cat:'+c),L).slice(0,3)===k.slice(0,3)})[0];return C||''}
+function dvPrep(F){var L=+dvS().len||4,out={mv:[],cu:[],skip:0,info:[]},seen={};(S.set.dvh||[]).forEach(function(h){seen[h]=1});var dn=function(d){return Date.parse(d+'T12:00:00Z')/864e5},near=function(l,x,f){return l.some(function(e){return Math.abs(f(e)-x.a)<0.011&&Math.abs(dn(e.pd||e.d)-dn(x.d))<=4})};
+ F.forEach(function(f){if(f.cat===16)f.rows.forEach(function(r){if(!DTV.isDeb(r.no,f.len)||!r.name)return;var h=S.cust.some(function(c){return kkey(c.name)===kkey(r.name)});out.cu.push(Object.assign({on:!h,has:h},r))});
+  if(f.cat!==21)return;var s=DTV.skrOf(f),own=s===(dvS().skr==='04'?'04':'03'),i=s==='04'?1:0,m={},a=function(k){return own?DTV.k4(dvA(k),L):DVACC[k][i]};m[a('bank')]='b';m[a('kasse')]='k';m[a('pp')]='p';m[a('rk')]='r';var R=DTV.moves(f,m);
+  if(!R.L.length){var c={};f.rows.forEach(function(r){[r.k,r.g].forEach(function(k){if(DTV.isP(k,f.len))return;var x=DTV.k4(k,f.len);if((s==='04'?/^18\d\d$/:/^12\d\d$/).test(x))c[x]=(c[x]||0)+1})});var tk=Object.keys(c).sort(function(x,y){return c[y]-c[x]})[0];if(tk){var mm={};mm[tk]='b';R=DTV.moves(f,mm);out.info.push('Bankkonto in DATEV: '+tk)}}
+  out.info.push('SKR'+s+(f.man?', Mandant '+f.man:'')+', '+f.rows.length+' Buchungen');if(f.man&&dvS().man&&+f.man!==+dvS().man)out.bad='Die Datei gehört zu Mandant '+f.man+', eingestellt ist '+dvS().man+'.';out.skip+=R.skip.n;
+  R.L.forEach(function(x){if(x.neg)x.a=-x.a;x.k0=x.k2||x.k;if((x.k0===a('est'))&&x.kind==='priv'){x.kind='pay';x.tax='e'}if(x.k0===a('kv')&&x.dir==='out'){x.kind='exp';x.cat=CATS.filter(function(c){return /krankenvers/i.test(c)})[0]||''}if(x.k0===a('df'))x.kind='diff';if(x.k0===a('fee')&&x.kind==='exp')x.fee=1;x.b30=x.k0===a('b30');if(x.kind==='exp'&&!x.cat)x.cat=x.b30?BW:x.fee?'Sonstige Betriebsausgaben':dvCatOf(x.k0,x.t);
+   x.old=!!seen[x.key]||(x.kind==='inc'?near(S.inc,x,function(e){return e.a}):x.kind==='exp'?near(S.exp,x,function(e){return e.a})||(x.fee&&S.inc.some(function(e){return Math.abs(e.f-x.a)<0.011&&e.d===x.d})):x.kind==='pay'?near(S.pay,x,function(e){return e.a}):x.kind==='priv'?near(x.dir==='in'?S.kd:S.wd,x,function(e){return Math.abs(e.a)}):near(S.umb.concat(S.tr,S.kd),x,function(e){return Math.abs(e.a)}));
+   x.lock=closed(x.d);x.ask=!x.old&&((x.kind==='exp'&&!x.cat)||!!x.unk);x.on=!x.old&&!x.lock&&!x.ask;out.mv.push(x)})});
+ out.mv.sort(function(x,y){return x.d<y.d?-1:x.d>y.d?1:0});out.mv.forEach(function(x,i){x.n=i});DVI=out;DVF='neu'}
+var DVK={inc:'Einnahme',exp:'Ausgabe',pay:'Steuerzahlung',priv:'Privat',move:'Umbuchung',diff:'Korrektur'};
+function dvView(){var D=DVI;if(!D)return '';var N=function(f){return D.mv.filter(f).length},L=D.mv.filter(function(x){return DVF==='alt'?x.old:!x.old});
+ return '<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><b>Vorschau: noch nichts übernommen</b>'+(D.bad?'<div class="warn">'+esc(D.bad)+'</div>':'')+'<p class="note">'+D.info.map(esc).join('<br>')+'</p>'+row('Werden übernommen',N(function(x){return x.on}),'g')+row('Bitte entscheiden',N(function(x){return x.ask&&!x.on}))+row('Schon in der App',N(function(x){return x.old}))+(N(function(x){return x.lock})?row('Im abgeschlossenen Monat',N(function(x){return x.lock})):'')+(D.cu.length?row('Neue Kundinnen',D.cu.filter(function(c){return c.on}).length+' von '+D.cu.length):'')+(D.skip?row('Ohne Geldbewegung (nicht übernommen)',D.skip):'')+
+ '<div class="btns"><button class="'+(DVF==='neu'?'gr':'sec')+' sm" onclick="DVF=\'neu\';dvDraw()">Neu</button><button class="'+(DVF==='alt'?'gr':'sec')+' sm" onclick="DVF=\'alt\';dvDraw()">Schon da</button></div>'+L.slice(0,300).map(function(x){return '<div class="bk" style="flex-wrap:wrap"><label class="ck" style="margin:0;flex:1 1 200px"><input type="checkbox"'+(x.on?' checked':'')+(x.lock?' disabled':'')+' onchange="dvOn('+x.n+',this)"><span>'+dt(x.d)+' · '+DVK[x.kind]+'<br><small>'+esc([x.t,x.b1].filter(Boolean).join(' · '))+' · Konto '+esc(x.k)+(+x.r?' · '+x.r+' %':'')+'</small></span></label><b class="'+(x.dir==='in'?'g':'')+'">'+(x.dir==='out'?'−':'')+eur(x.a)+'</b>'+(x.kind==='exp'?'<select style="flex:1 1 100%;margin-top:4px;padding:8px" aria-label="Kategorie" onchange="dvC('+x.n+',this.value)"><option value="">Kategorie wählen …</option>'+opts(CATS.map(function(c){return [c,c]}),x.cat)+'</select>':x.unk?'<select style="flex:1 1 100%;margin-top:4px;padding:8px" aria-label="Umsatzsteuer" onchange="dvU('+x.n+',this.value)">'+opts([['','Steuersatz wählen …'],['19','19 %'],['7','7 %'],['0','ohne']],x.pick||'')+'</select>':'')+'</div>'}).join('')+(L.length>300?'<p class="note">Angezeigt werden 300 von '+L.length+'. Übernommen werden alle ausgewählten.</p>':'')+'<div class="btns" style="margin-top:12px"><button class="sec" onclick="DVI=null;dvDraw()">Verwerfen</button><button class="gr" onclick="dvBook()">Übernehmen</button></div></div>'}
+function dvOn(i,el){var x=DVI.mv[i];if(el.checked&&((x.kind==='exp'&&!x.cat)||(x.unk&&x.kind==='inc'&&!x.pick))){el.checked=false;toast('Bitte zuerst eine Auswahl treffen');return}x.on=el.checked}
+function dvC(i,v){var x=DVI.mv[i];x.cat=v;x.on=!!v&&!x.lock;dvDraw()}
+function dvU(i,v){var x=DVI.mv[i];x.pick=v;x.r=+v||0;x.on=v!==''&&!x.lock;dvDraw()}
+function dvBook(){var D=DVI,M=D.mv.filter(function(x){return x.on&&!x.lock}),C=D.cu.filter(function(c){return c.on&&!c.has});if(!M.length&&!C.length){toast('Nichts ausgewählt');return}
+ askC(M.length+' Buchungen und '+C.length+' Kundinnen übernehmen?\n\nVorher legt die App einen Wiederherstellungspunkt an. Unter Einstellungen → Daten kommst du zurück.').then(function(y){if(!y)return;Promise.resolve(SICH.point?SICH.point('vor DATEV-Übernahme'):0).catch(function(){}).then(function(){
+ var R=S.set.vat==='regel',H=S.set.dvh=(S.set.dvh||[]).slice();C.forEach(function(c){var d=today();S.cust.push({id:id(),ym:yy(d)+d.slice(5,7),no:nextCustNo(d),name:c.name,street:c.street,city:(c.zip+' '+c.city).trim(),mail:c.mail,tel:c.tel,ustid:c.ust})});
+ M.forEach(function(x){var t=(x.t||'DATEV').slice(0,90)+' (DATEV)',Z={b:'Überweisung',k:'Bar',p:'PayPal'},r=+x.r||0,v=r2(x.a*r/(100+r));
+  if(x.kind==='inc')S.inc.push({id:id(),d:x.d,a:x.a,s:SRC().filter(function(q){return (x.t||'').indexOf(q)>-1})[0]||'Sonstige Einnahmen',z:Z[x.m]||'Überweisung',r:R?r:0,f:0,n:t,rq:x.b1,dv:1});
+  else if(x.kind==='exp'){var ded=!/nicht abzugsf|krankenvers/i.test(x.cat),e={id:id(),d:x.d,a:x.a,c:x.cat,v:R&&ded?v:0,ded:ded,n:t,k:x.m==='r'?'b':x.m,rn:x.b1,dv:1};if(x.cat===BW)e.nd=x.b30?r2(x.a-e.v):D.mv.some(function(q){return q.b30})?0:r2((x.a-e.v)*(100-tp(x.d.slice(0,4)).bw)/100);S.exp.push(e)}
+  else if(x.kind==='pay')S.pay.push({id:id(),d:x.d,a:x.dir==='in'?-x.a:x.a,p:x.tax==='k'?'e':x.tax,src:x.m==='r'?'tr':'b',yr:x.d.slice(0,4),n:t});
+  else if(x.kind==='priv'&&x.dir==='out')S.wd.push({id:id(),d:x.d,a:x.a,k:x.m==='r'?'b':x.m,n:t});
+  else if(x.kind==='move'&&x.from){if(x.from==='b'&&x.to==='r')S.tr.push({id:id(),d:x.d,a:x.a,p:'v',yr:x.d.slice(0,4)});else if(x.from==='r'&&x.to==='b')S.tr.push({id:id(),d:x.d,a:-x.a,p:'v',yr:x.d.slice(0,4)});else S.umb.push({id:id(),d:x.d,a:x.a,f:x.from,t:x.to,n:t})}
+  else S.kd.push({id:id(),d:x.d,a:x.dir==='in'?x.a:-x.a,k:x.m==='r'?'b':x.m,n:(x.kind==='priv'?'Einlage: ':'')+t});
+  H.push(x.key)});
+ S.set.dvh=H.slice(-20000);audLog('DATEV-Übernahme','Import','',null,M.length+' Buchungen, '+C.length+' Kundinnen');DVI=null;save();draw();toast(M.length+' Buchungen übernommen')})})}
+
+/* ===== Versand per E-Mail ===== */
+function mailUI(o,done){return new Promise(function(res){var mob=MAILX.can(o),sz=sum(o.files,function(f){return f.u8.length}),d=document.createElement('div');d.id='mlw';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Per E-Mail senden');d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:65;display:flex;align-items:center;justify-content:center;padding:16px';
+ d.innerHTML='<div class="card" style="max-width:520px;width:100%;margin:0;max-height:90vh;overflow:auto"><b>Per E-Mail senden</b>'+fld('An','<input type="email" id="ml_to" autocomplete="email" placeholder="name@beispiel.de" value="'+esc(o.to||'')+'">')+fld('Betreff','<input id="ml_s" value="'+esc(o.subj)+'">')+fld('Text','<textarea id="ml_b" style="min-height:150px;font:15px/1.4 inherit;font-family:inherit">'+esc(o.body)+'</textarea>')+'<p class="note" style="overflow-wrap:anywhere">📎 '+o.files.map(function(f){return esc(f.name)}).join('<br>📎 ')+' ('+mbT(sz)+')</p>'+(sz>2e7?'<div class="warn">Der Anhang ist größer als 20 MB. Viele Postfächer lehnen das ab.</div>':'')+'<p class="note">'+(mob?'Im nächsten Schritt „Mail“ wählen. Der Anhang ist schon dabei, die Adresse liegt zum Einfügen in der Zwischenablage.':'Es wird ein fertiger E-Mail-Entwurf mit Anhang gespeichert. Öffne ihn, prüfe ihn und sende ihn ab.')+'</p><button class="gr" data-v="1">'+(mob?'Mit Anhang senden':'Entwurf erstellen')+'</button><div class="btns"><button class="sec" data-v="0">Abbrechen</button><button class="sec" data-v="2">Ohne Anhang</button></div></div>';
+ document.body.appendChild(d);d.onclick=async function(ev){var b=ev.target.closest('[data-v]');if(!b)return;var v=+b.dataset.v;if(!v){d.remove();res(null);return}o.to=$('ml_to').value.trim();o.subj=$('ml_s').value;o.body=$('ml_b').value;if(o.to&&!MAILX.ok(o.to)){toast('E-Mail-Adresse bitte prüfen');return}
+  try{if(v===2)MAILX.mailto(o);else if(mob){if(!await MAILX.share(o))return}else if(!await dl(o.subj.replace(/[^\wäöüÄÖÜß -]+/g,'').replace(/\s+/g,' ').trim().slice(0,60)+'.eml',MAILX.eml(o)))return}catch(e){toast('Teilen nicht möglich. Bitte die Datei speichern und selbst anhängen.');return}
+  d.remove();pick('Hast du die E-Mail abgeschickt?',done||'Die App merkt sich Datum und Empfänger.',[['Ja, gesendet','gr',1]],'Noch nicht').then(function(y){res(y?{to:o.to}:null)})}})}
+function mailSign(){var c=S.set.co||{};return ['Mit freundlichen Grüßen',c.owner||'',c.name||'',c.phone?'Tel. '+c.phone:''].filter(Boolean).join('\n')}
+function stbMail(t){return {to:S.set.stbMail||'',subj:t+' – '+((S.set.co||{}).name||''),body:'Guten Tag,\n\nanbei die Unterlagen für die Buchhaltung.\nWas noch fehlt, steht in der Übersicht.\n\n'+mailSign(),done:function(r){if(r.to)S.set.stbMail=r.to;audLog('Per E-Mail gesendet','Export',t,null,r.to||'');save()}}}
+function invMail(i){var v=byId(S.inv,i);if(!v)return;var c=capPdf(function(){invPdf(v)}),u=capU8(c);if(!u){toast('PDF konnte nicht erstellt werden');return}var F=[{name:invFile(v),u8:u}];if(v.b2b&&!einvCheck(v).length)try{F.push({name:einvName(v),u8:new TextEncoder().encode(einvXml(v))})}catch(e){}
+ var k=S.cust.filter(function(x){return x.no===v.cno})[0]||{},st=!!v.stornoOf;mailUI({to:v.cm||k.mail||'',subj:(st?'Stornorechnung ':'Rechnung ')+v.no+' – '+((S.set.co||{}).name||''),body:'Guten Tag,\n\n'+(st?'anbei die Stornorechnung '+v.no+' zur Rechnung '+v.stornoOf+'.':'anbei die Rechnung '+v.no+' über '+eur(v.gross)+'. Bitte den Betrag bis zum '+dt(addDays(v.d,+v.days||0))+' überweisen.')+'\n\nVielen Dank.\n\n'+mailSign(),files:F},(v.lock?'':'Die Rechnung wird dann festgeschrieben und lässt sich nur noch über ein Storno ändern. ')+'Die App merkt sich Datum und Empfänger.').then(function(r){if(!r)return;v.sentAt=lstamp();v.sentBy=devNm();v.lock=1;if(r.to&&k.id&&!k.mail)k.mail=r.to;audLog('Rechnung gesendet','Rechnung',v.no,v.gross,r.to||'');save();draw();toast('Versand vermerkt')})}
+
+/* ===== Darstellung ===== */
+function thmGet(){try{return localStorage.getItem('gv_theme')||'auto'}catch(e){return 'auto'}}
+function thmSet(v){try{localStorage.setItem('gv_theme',v)}catch(e){}if(v==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',v);thmBar();draw()}
+function thmBar(){var c=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();[].forEach.call(document.querySelectorAll('meta[name="theme-color"]'),function(m){if(c)m.setAttribute('content',c)})}
+function thmCard(){var t=thmGet();return '<div class="card"><b>Darstellung</b><div class="btns" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 0">'+[['auto','Auto'],['light','Hell'],['dark','Dunkel']].map(function(x){return '<button class="'+(t===x[0]?'gr':'sec')+' sm" aria-pressed="'+(t===x[0])+'" onclick="thmSet(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div><p class="note">Auto folgt der Einstellung des Geräts.</p></div>'}
+thmBar();try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',thmBar)}catch(e){}
 
 /* ===== Belege zu Ausgaben ===== */
 var ATT={old:[],add:[],del:[]},AS=null;
@@ -2610,7 +2786,10 @@ function localParse(t){
  var LS=T.split(/\n| {3,}/).map(function(x){return x.trim()}).filter(function(x){return x.length>2&&!/rechnung|beleg|seite|datum|\d{2}\.\d{2}\.|\d[.,]\d{2}|€|\bEUR\b|netto|brutto|summe|mwst|ust-id|steuernummer|\b\d{5}\b/i.test(x)}),first=LS.filter(function(x){return /\b(gmbh|ag|kg|e\.\s?k\.?|ug|ohg|gbr)\b/i.test(x)&&!(S.set.co.name&&x.indexOf(S.set.co.name)>-1)})[0]||LS[0];if(first)r.lieferant=first.slice(0,60);
  return (r.brutto||r.datum)?r:null;
 }
+/* Rubrik: erst der bekannte Lieferant, sonst nachfragen statt raten */
+var CATUNS=0;document.addEventListener('change',function(e){if(e.target&&e.target.id==='c')CATUNS=0});
 function aiFill(r){
+ CATUNS=0;if($('c')&&$('vr')){if(CATS.indexOf(r.kategorie)<0&&r.lieferant){var kn=S.exp.filter(function(x){return x.lf&&kkey(x.lf)===kkey(r.lieferant)}).pop();if(kn&&CATS.indexOf(kn.c)>-1)r.kategorie=kn.c}if(CATS.indexOf(r.kategorie)<0)CATUNS=1}
  var mk=function(i){var e=$(i);if(e)e.classList.add('ai')},num=function(x){x=typeof x==='string'?p(x):+x;return isFinite(x)?x:0};
  document.querySelectorAll('.ai').forEach(function(e){e.classList.remove('ai')});
  var dtm=/^(\d{4})-(\d{2})-\d{2}$/.exec(r.datum||'');
@@ -3011,7 +3190,7 @@ var INVN=50;function invList(){
  var LN=L.length;L=L.slice(0,INVN);
  return row(LN+' Rechnung'+(LN===1?'':'en'),eur(sum))+(L.map(function(v){
   var s=invStat(v),pay=(v.stornoOf||v.storno)?'':(v.paid?B('Zahlung zurücknehmen','invUnpaid',v.id):B('Bezahlt','invPaid',v.id)+(s.key==='ueberfaellig'?' '+B('Mahnen','invMahn',v.id):''));
-  return '<div style="border-bottom:1px solid var(--line);padding:8px 0"><b>'+esc(v.no)+'</b> '+dt(v.d)+'<br><small>'+esc(v.cn)+' / '+eur(v.gross)+'</small><br><small class="'+s.cls+'"><b>'+s.txt+'</b>'+(v.sentAt?' · gesendet '+v.sentAt.slice(8,10)+'.'+v.sentAt.slice(5,7)+'.':'')+(v.stornoOf||v.storno?'':(v.lock?' · festgeschrieben':' · Entwurf'+(v.hist&&v.hist.length?', '+v.hist.length+'x geändert':'')))+'</small><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">'+B('PDF','invPdfId',v.id)+(v.b2b?B('E-Rechnung','einvDlId',v.id):(v.stornoOf||v.cn==='Gelöscht'?'':B('E-Rechnung','einvSet',v.id)))+B('Bild','invImg',v.id)+B('Druck','invPrint',v.id)+pay+(v.lock?(v.storno||v.stornoOf?'':B('Storno','invStorno',v.id)):B('Bearbeiten','invEdit',v.id)+B('Festschreiben','invLock',v.id)+B('Löschen','invDel',v.id))+'</div></div>';
+  return '<div style="border-bottom:1px solid var(--line);padding:8px 0"><b>'+esc(v.no)+'</b> '+dt(v.d)+'<br><small>'+esc(v.cn)+' / '+eur(v.gross)+'</small><br><small class="'+s.cls+'"><b>'+s.txt+'</b>'+(v.sentAt?' · gesendet '+v.sentAt.slice(8,10)+'.'+v.sentAt.slice(5,7)+'.':'')+(v.stornoOf||v.storno?'':(v.lock?' · festgeschrieben':' · Entwurf'+(v.hist&&v.hist.length?', '+v.hist.length+'x geändert':'')))+'</small><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">'+B('PDF','invPdfId',v.id)+(v.cn==='Gelöscht'?'':B(v.sentAt?'E-Mail ✓':'E-Mail','invMail',v.id))+pay+(v.lock?'':B('Bearbeiten','invEdit',v.id))+'</div><details><summary style="min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;cursor:pointer">Weitere</summary><div style="display:flex;gap:6px;flex-wrap:wrap">'+(v.b2b?B('E-Rechnung','einvDlId',v.id):(v.stornoOf||v.cn==='Gelöscht'?'':B('E-Rechnung','einvSet',v.id)))+B('Bild','invImg',v.id)+B('Druck','invPrint',v.id)+(v.lock?(v.storno||v.stornoOf?'':B('Storno','invStorno',v.id)):B('Festschreiben','invLock',v.id)+B('Löschen','invDel',v.id))+'</div></details><div></div></div>';
  }).join('')||'<p class="note">Keine Rechnung gefunden.</p>')+(LN>L.length?'<button class="sec" style="margin-top:10px" onclick="INVN+=100;invRefresh()">Weitere '+Math.min(100,LN-L.length)+' von '+(LN-L.length)+' anzeigen</button>':'');
 }
 function invPaid(i){
