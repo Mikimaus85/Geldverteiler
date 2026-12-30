@@ -2,7 +2,7 @@
 
 **Know what is really yours: income, expenses, invoices, cash book and tax reserves for sole traders and small businesses in Germany.**
 
-Version 62 · App language: German · iPhone, iPad, Android, Windows, macOS, Linux · [Deutsch](README.md)
+Version 63 · App language: German · iPhone, iPad, Android, Windows, macOS, Linux · [Deutsch](README.md)
 
 [**Open the app**](https://mikimaus85.github.io/Geldverteiler/) · [Product page](https://mikimaus85.github.io/Geldverteiler/werbung.html) · [Support](https://mikimaus85.github.io/Geldverteiler/support.html)
 

@@ -1,5 +1,13 @@
 # Änderungen / Changelog
 
+## 63 – 30.12.2026
+
+**Neu**
+- Bank: Kontoauszug als PDF einlesen (Volksbank/Atruvia und ähnliche Text-PDFs), nicht nur CSV. Mit Summenprüfung (alter Stand + Umsätze = neuer Stand) und Anzeige des Kontoinhabers.
+- Automatische Zuordnung: Überweisungen ans eigene Konto (Privatentnahme/-einlage), Bareinzahlung und Abhebung am Automaten (Umbuchung Kasse ↔ Bank), Steuerzahlungen mit Steuerjahr aus dem Verwendungszweck, Bankgebühren und Kontoabschluss, Umsatzsteuer auf Bankgebühren als Vorsteuer, Porto, Rückzahlung Soforthilfe, Online-Einkäufe (Klarna, Temu …) zum Prüfen.
+- Zurückgegebene Lastschriften: Abbuchung und Rückgabe heben sich auf und werden nicht gebucht.
+- Schutz vor Doppelungen auch zwischen PDF und CSV desselben Zeitraums.
+
 ## 62 – 27.12.2026
 
 **Sicherheit**
