@@ -2,7 +2,7 @@
 
 **Wissen, was dir wirklich gehört: Einnahmen, Ausgaben, Rechnungen, Kassenbuch und Steuerrücklagen für Kleinunternehmer und Ein-Personen-Betriebe in Deutschland.**
 
-Version 63 · Deutsch · iPhone, iPad, Android, Windows, macOS, Linux · [English](README.en.md)
+Version 64 · Deutsch · iPhone, iPad, Android, Windows, macOS, Linux · [English](README.en.md)
 
 [**App öffnen**](https://mikimaus85.github.io/Geldverteiler/) · [Werbeseite](https://mikimaus85.github.io/Geldverteiler/werbung.html) · [Hilfe](https://mikimaus85.github.io/Geldverteiler/support.html) · [Datenschutz](https://mikimaus85.github.io/Geldverteiler/datenschutz.html) · [Impressum](https://mikimaus85.github.io/Geldverteiler/impressum.html)
 

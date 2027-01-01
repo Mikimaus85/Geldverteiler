@@ -1,5 +1,20 @@
 # Änderungen / Changelog
 
+## 64 – 01.01.2027
+
+**Neu**
+- Rechnung: Knopf „Vorschau“ oben, jederzeit erreichbar. Er zeigt alle Positionen mit Menge × Preis, die Summe und was vor dem Speichern noch fehlt (z. B. „Pos. 2: Preis 0 €“, „Anschrift fehlt“). Tipp auf eine Position springt zurück an die Stelle, ✕ entfernt sie (mit „Rückgängig“). „So sieht das PDF aus“ zeigt das echte PDF ohne zu speichern, „Weiter bearbeiten“ führt zurück.
+- Eingefügte Positionen sind voll änderbar: Bezeichnung, Menge, Einheit und Preis, Reihenfolge mit ↑ ↓.
+- „In Positionsliste speichern“ bzw. „aktualisieren“ direkt aus der Rechnung (mit Rückfrage, bestehende Rechnungen bleiben unverändert).
+- Rückmeldung bei Zahlen: ungültige Eingaben (z. B. „12,5,3“) werden rot markiert und gemeldet, „1.5“ wird als 1,5 übernommen mit Hinweis. Übernommene Werte werden mit „✓ Übernommen“ bzw. „✓ Gespeichert“ bestätigt.
+- Kontoauszug als PDF: Passt die Summe nicht, nennt die App jetzt die Differenz und die Zeilen, die sie nicht lesen konnte (mit Seite, die passende zuerst), statt nur „bitte melden“.
+
+**Geprüft**
+- Alle 20 Seiten in 9 Bildschirmgrößen (auch quer), 136 Knöpfe einzeln angetippt: alle mit sichtbarer Rückmeldung.
+
+**Rechtliches**
+- Datenschutzerklärung: neuer Abschnitt 6b zu Kontoauszügen (PDF und CSV); Stand Januar 2027.
+
 ## 63 – 30.12.2026
 
 **Neu**
